@@ -57,12 +57,15 @@ namespace ModelsEditor {
 
 			std::shared_ptr<Anubis::Model3D> model = ModelsEditor::editor->_model_panel->_model;
 			model->_name = ModelsEditor::editor->_name_panel->_name->getText();
-			Anubis::models_manager->_models[index] = model;
 
-			ModelsEditor::editor->_model_panel->_model = std::make_shared<Anubis::Model3D>(*model);
+			std::shared_ptr<Anubis::Model3D> oldModel = Anubis::models_manager->_models[index];
+			int oldID = oldModel->_id;
+			*oldModel = *model;
+			oldModel->_id = oldID;
+
+			ModelsEditor::editor->_model_panel->_model = std::make_shared<Anubis::Model3D>(*oldModel);
 			ModelsEditor::editor->_list_panel->loadList();
 			ModelsEditor::editor->_list_panel->selectItem(index);
-
 		};
 
 		_addBtn->_onclick_func = []() {

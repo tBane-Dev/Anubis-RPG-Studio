@@ -134,7 +134,7 @@ int main() {
     settings.minorVersion = 3;
     settings.attributeFlags = sf::ContextSettings::Debug;
 
-    Anubis::render_window = std::make_unique<sf::RenderWindow>(sf::VideoMode(sf::Vector2u(1920, 1080), 32u), "Anubis-RPG-Studio", sf::State::Fullscreen, settings);
+    Anubis::render_window = std::make_unique<sf::RenderWindow>(sf::VideoMode(sf::Vector2u(1920, 1080), 32u), "Anubis-RPG-Studio", sf::State::Windowed, settings);
     
     ShowWindow(Anubis::render_window->getNativeHandle(), SW_MAXIMIZE);
 
