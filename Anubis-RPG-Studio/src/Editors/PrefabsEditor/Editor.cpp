@@ -16,7 +16,6 @@ namespace PrefabsEditor {
 
 		_object = std::weak_ptr<GameObject>();
 		_collider = nullptr;
-		_mesh = nullptr;
 	}
 
 	Editor::~Editor() {

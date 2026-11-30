@@ -27,17 +27,6 @@ namespace PrefabsEditor {
 
 		setButtonsActivity();
 
-		_mesh = std::make_shared<Mesh>(2.0f, 1.0f);
-		_mesh->addShape(std::make_shared<Shape>());
-
-		if (!PrefabsEditor::editor->_object.expired()) {
-			_mesh = std::make_shared<Mesh>(*PrefabsEditor::editor->_object.lock()->getMesh());
-
-			if (_mesh == nullptr) {
-				_mesh = std::make_shared<Mesh>(2.0f, 1.0f);
-				_mesh->addShape(std::make_shared<Shape>());
-			}
-		}
 	}
 
 	MeshPanel::~MeshPanel() {

@@ -109,12 +109,6 @@ namespace PrefabsEditor {
 					editor->_collider_panel->_w->setText(std::to_wstring(collider->_radiusX*2));
 					editor->_collider_panel->_h->setText(std::to_wstring(collider->_radiusY*2));
 				}
-				
-				std::shared_ptr<Mesh> mesh = std::make_shared<Mesh>(2.0f, 1.0f);
-				if(!prefab.expired() && prefab.lock()->_mesh)
-					mesh = std::make_shared<Mesh>(*prefab.lock()->_mesh);
-
-				editor->_mesh = mesh;
 
 				editor->_main_panel->setButtonsActivity();
 				editor->_main_panel->setTooltips();

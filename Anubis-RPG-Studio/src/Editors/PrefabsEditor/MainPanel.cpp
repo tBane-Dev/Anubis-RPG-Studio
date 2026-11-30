@@ -96,8 +96,6 @@ namespace PrefabsEditor {
 					);
 			}
 
-			std::shared_ptr<Mesh> mesh = std::make_shared<Mesh>(*PrefabsEditor::editor->_mesh);
-
 			auto oldPrefab = PrefabsEditor::editor->_object.lock();
 
 			if (!oldPrefab)
@@ -111,7 +109,6 @@ namespace PrefabsEditor {
 					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
 					4,
 					collider,
-					mesh,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
@@ -120,7 +117,6 @@ namespace PrefabsEditor {
 					_name->getText(),
 					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
 					collider,
-					mesh,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
@@ -169,8 +165,6 @@ namespace PrefabsEditor {
 				);
 			}
 
-			std::shared_ptr<Mesh> mesh = std::make_shared<Mesh>(*PrefabsEditor::editor->_mesh);
-
 			std::shared_ptr<GameObject> prefab;
 
 			if (_type->getText() == L"Monster") {
@@ -179,7 +173,6 @@ namespace PrefabsEditor {
 					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
 					4,
 					collider,
-					mesh,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
@@ -188,7 +181,6 @@ namespace PrefabsEditor {
 					_name->getText(),
 					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
 					collider,
-					mesh,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
@@ -245,7 +237,6 @@ namespace PrefabsEditor {
 					editor->_collider_panel->_y->setText(L"");
 					editor->_collider_panel->_w->setText(L"");
 					editor->_collider_panel->_h->setText(L"");
-					editor->_mesh = nullptr;
 
 
 					if (newID >= 0) {
@@ -275,8 +266,6 @@ namespace PrefabsEditor {
 							editor->_collider_panel->_w->setText(std::to_wstring(collider->_radiusX * 2));
 							editor->_collider_panel->_h->setText(std::to_wstring(collider->_radiusY * 2));
 						}
-
-						editor->_mesh = (newObject->getMesh()) ? std::make_shared<Mesh>(*newObject->getMesh()) : std::make_shared<Mesh>(2.0f, 1.0f);
 
 					}
 
@@ -311,15 +300,6 @@ namespace PrefabsEditor {
 			return false;
 
 		if (WStringToObjectType(_type->getText()) == ObjectType::None)
-			return false;
-
-		if (!PrefabsEditor::editor->_mesh)
-			return false;
-
-		if (PrefabsEditor::editor->_mesh->_shapes.empty())
-			return false;
-
-		if(!PrefabsEditor::editor->_mesh->everyShapeIsComplete())
 			return false;
 
 		// name
@@ -381,33 +361,6 @@ namespace PrefabsEditor {
 				return true;
 		}
 
-		
-
-		// mesh
-
-		const auto editedMesh = PrefabsEditor::editor->_mesh;
-		const auto objectMesh = object->getMesh();
-
-		if (objectMesh == nullptr && editedMesh->everyShapeIsComplete())
-			return true;
-
-		if (editedMesh->_shapes.size() != objectMesh->_shapes.size())
-			return true;
-
-		for (std::size_t i = 0; i < editedMesh->_shapes.size(); ++i) {
-			const auto& editedShape = editedMesh->_shapes[i];
-			const auto& objectShape = objectMesh->_shapes[i];
-
-			if (static_cast<bool>(editedShape) != static_cast<bool>(objectShape))
-				return true;
-
-			if (!editedShape)
-				continue;
-
-			if (editedShape->_points != objectShape->_points)
-				return true;
-		}
-
 		return false;
 	}
 
@@ -429,8 +382,7 @@ namespace PrefabsEditor {
 		if (
 			!editor ||
 			!editor->_main_panel ||
-			WStringToObjectType(_type->getText()) == ObjectType::None ||
-			!editor->_mesh || !editor->_mesh->everyShapeIsComplete()
+			WStringToObjectType(_type->getText()) == ObjectType::None
 			) {
 
 			_add_prefab->setActive(false);
@@ -455,7 +407,6 @@ namespace PrefabsEditor {
 		else if (
 			!editor->_object.expired() &&
 			editor->_palette->_slots->_selectedSlotId >= 0 &&
-			editor->_mesh && editor->_mesh->everyShapeIsComplete() &&
 			!edited()
 			) {
 			_save_prefab->setTooltip(256, L"Cannot Save Prefab", L"There are no changes to save");
@@ -472,9 +423,6 @@ namespace PrefabsEditor {
 
 			if (!editor->_main_panel || WStringToObjectType(editor->_main_panel->_type->getText()) == ObjectType::None)
 				tooltipDesc += L"-The Type is valid\n";
-			
-			if(!editor->_mesh || !editor->_mesh->everyShapeIsComplete())
-				tooltipDesc += L"-The Mesh is complete\n";
 
 			tooltipDesc.pop_back(); // remove last newline character
 			_save_prefab->setTooltip(256, tooltipTitle, tooltipDesc);
@@ -492,10 +440,6 @@ namespace PrefabsEditor {
 
 			if (!editor->_main_panel || WStringToObjectType(editor->_main_panel->_type->getText()) == ObjectType::None)
 				tooltipDesc += L"-The Type is valid\n";
-
-			if(!editor->_mesh || !editor->_mesh->everyShapeIsComplete())
-				tooltipDesc += L"-The Mesh is complete\n";
-
 
 			tooltipDesc.pop_back(); // remove last newline character
 			_add_prefab->setTooltip(256, tooltipTitle, tooltipDesc);
