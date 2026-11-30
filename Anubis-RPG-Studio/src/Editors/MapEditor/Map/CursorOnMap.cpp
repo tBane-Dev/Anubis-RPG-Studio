@@ -617,7 +617,7 @@ namespace MapEditor {
 	sf::Vector2i CursorOnMap::getPlacementPosition(std::shared_ptr<GameObject> prefab) {
 
 		// Where the model / sprite stands, relative to the object's position.
-		sf::Vector3f anchor = PlacedGameObjects::getModelPosition(prefab, sf::Vector2i(0, 0));
+		sf::Vector3f anchor = sf::Vector3f(0, MapEditor::editor->_map->getHeight(0, 0), 0);
 
 		// The anchor follows the cursor; the object's position snaps to the terrain tile grid.
 		float x = _worldPosition.x - anchor.x;
@@ -1090,7 +1090,7 @@ namespace MapEditor {
 
 		std::shared_ptr<Anubis::Scene> scene = MapEditor::editor->_scene;
 		sf::Vector2i position = getPlacementPosition(prefab);
-		sf::Vector3f anchor = PlacedGameObjects::getModelPosition(prefab, position);
+		sf::Vector3f anchor = sf::Vector3f(position.x, MapEditor::editor->_map->getHeight(position.x, position.y), position.y);
 
 		// Recreate the preview model when the prefab changes.
 		if (_previewPrefab.lock() != prefab) {
