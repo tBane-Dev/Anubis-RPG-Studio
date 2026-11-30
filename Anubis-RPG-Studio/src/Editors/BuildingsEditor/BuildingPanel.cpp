@@ -31,7 +31,7 @@ namespace BuildingsEditor {
 	void BuildingPanel::update() {
 		Components::Panel::update();
 		
-		for (auto& object : _game_objects->_visiblePlacedGameObjects) {
+		for (auto& object : _game_objects->_placedGameObjectsOnScreen) {
 			object->update();
 		}
 	}

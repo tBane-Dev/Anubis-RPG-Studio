@@ -7,7 +7,7 @@
 namespace BuildingsEditor {
 
 	PlacedGameObjects::PlacedGameObjects() {
-		_visiblePlacedGameObjects.clear();
+		_placedGameObjectsOnScreen.clear();
 	}
 
 	PlacedGameObjects::~PlacedGameObjects() {
@@ -16,7 +16,7 @@ namespace BuildingsEditor {
 
 	void PlacedGameObjects::addGameObject(std::weak_ptr<PlacedGameObject> placedGameObject) {
 
-		_visiblePlacedGameObjects.push_back(placedGameObject.lock());
+		_placedGameObjectsOnScreen.push_back(placedGameObject.lock());
 	}
 
 	void PlacedGameObjects::removeGameObject(std::weak_ptr<PlacedGameObject> placedGameObject) {
@@ -25,7 +25,7 @@ namespace BuildingsEditor {
 		if (!objectToRemove)
 			return;
 
-		std::erase_if(_visiblePlacedGameObjects,
+		std::erase_if(_placedGameObjectsOnScreen,
 			[&](const std::shared_ptr<PlacedGameObject>& object) {
 				return object == objectToRemove;
 			});
@@ -34,7 +34,7 @@ namespace BuildingsEditor {
 
 	void PlacedGameObjects::update() {
 
-		for (auto& object : _visiblePlacedGameObjects) {
+		for (auto& object : _placedGameObjectsOnScreen) {
 			object->update();
 		}
 	}

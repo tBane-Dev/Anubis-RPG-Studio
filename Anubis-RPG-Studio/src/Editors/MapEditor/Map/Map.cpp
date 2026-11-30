@@ -475,7 +475,7 @@ namespace MapEditor {
 			chunk->_isVisible = false;
 
 		_visibleChunks.clear();
-		MapEditor::editor->_game_objects->_visiblePlacedGameObjects.clear();
+		MapEditor::editor->_game_objects->_placedGameObjectsOnScreen.clear();
 
 		MapEditor::editor->_scene->setProjection();
 		MapEditor::editor->_scene->setCamera();
@@ -738,7 +738,7 @@ namespace MapEditor {
 		_visibleChunks.clear();
 		_chunks.clear();
 		_waters.clear();
-		MapEditor::editor->_game_objects->_visiblePlacedGameObjects.clear();
+		MapEditor::editor->_game_objects->_placedGameObjectsOnScreen.clear();
 
 		int chunksCount = loader->counts.chunksCount;
 

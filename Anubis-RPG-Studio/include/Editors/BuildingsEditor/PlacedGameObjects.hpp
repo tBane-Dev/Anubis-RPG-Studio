@@ -5,7 +5,7 @@
 namespace BuildingsEditor {
     class PlacedGameObjects {
     public:
-        std::vector<std::shared_ptr<PlacedGameObject>> _visiblePlacedGameObjects;
+        std::vector<std::shared_ptr<PlacedGameObject>> _placedGameObjectsOnScreen;
 
         PlacedGameObjects();
         ~PlacedGameObjects();

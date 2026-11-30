@@ -74,7 +74,7 @@ namespace MapEditor {
 
 	std::shared_ptr<PlacedGameObject> CursorOnMap::getObjectUnderCursor() {
 
-		std::vector<std::shared_ptr<PlacedGameObject>>& objects = MapEditor::editor->_game_objects->_visiblePlacedGameObjects;
+		std::vector<std::shared_ptr<PlacedGameObject>>& objects = MapEditor::editor->_game_objects->_placedGameObjectsOnScreen;
 
 		// Only 3D models are selectable. Picking returns the model nearest to the camera.
 		int id = MapEditor::editor->_scene->getHoveredModelId(_position);
@@ -100,7 +100,7 @@ namespace MapEditor {
 		// 3D models touching the screen rect (also ones hidden behind other models).
 		std::vector<std::shared_ptr<Anubis::Model3D>> models = MapEditor::editor->_scene->getModelsInRect(_selectionRect);
 
-		for (auto& object : MapEditor::editor->_game_objects->_visiblePlacedGameObjects) {
+		for (auto& object : MapEditor::editor->_game_objects->_placedGameObjectsOnScreen) {
 
 			if (!object || !object->_model) continue;
 
