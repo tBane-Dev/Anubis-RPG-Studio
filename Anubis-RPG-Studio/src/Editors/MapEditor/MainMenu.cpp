@@ -146,10 +146,10 @@ namespace MapEditor {
 				std::ofstream file;
 				file.open(save_window->getPathFile(), std::ios::out | std::ios::trunc | std::ios::binary);
 				saveTheObjectsCount(file);
-				Anubis::models_manager->saveFromProject(file);
-				Anubis::prefabs_manager->saveFromProject(file);
-				MapEditor::editor->_map->saveFromProject(file);
-				MapEditor::editor->_game_objects->saveFromProject(file);
+				Anubis::models_manager->saveToProject(file);
+				Anubis::prefabs_manager->saveToProject(file);
+				MapEditor::editor->_map->saveToProject(file);
+				MapEditor::editor->_game_objects->saveToProject(file);
 				file.close();
 
 			};

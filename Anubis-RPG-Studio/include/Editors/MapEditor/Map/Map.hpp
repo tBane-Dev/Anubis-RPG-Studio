@@ -73,7 +73,7 @@ namespace MapEditor {
 		float getDistance(sf::Vector2f position);
 		float getDistanceToWater(sf::Vector2f position, int kind, sf::Vector2f& nearest);
 
-		void saveFromProject(std::ofstream& file);
+		void saveToProject(std::ofstream& file);
 		void loadFromProject(std::ifstream& file, std::shared_ptr<Anubis::Loader>& loader);
 
 		void cursorHover();

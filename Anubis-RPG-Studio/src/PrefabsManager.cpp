@@ -79,7 +79,7 @@ namespace Anubis {
         *it = newPrefab;
     }
 
-    void PrefabsManager::saveFromProject(std::ofstream& file) {
+    void PrefabsManager::saveToProject(std::ofstream& file) {
 
         BinaryWriter writer(file);
 

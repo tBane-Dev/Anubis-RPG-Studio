@@ -690,7 +690,7 @@ namespace MapEditor {
 		return best;
 	}
 
-	void Map::saveFromProject(std::ofstream& file) {
+	void Map::saveToProject(std::ofstream& file) {
 		BinaryWriter writer(file);
 
 		// chunks

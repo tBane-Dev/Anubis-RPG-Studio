@@ -235,7 +235,7 @@ namespace MapEditor {
 		
 	}
 
-	void PlacedGameObjects::saveFromProject(std::ofstream& file) {
+	void PlacedGameObjects::saveToProject(std::ofstream& file) {
 
 		BinaryWriter writer(file);
 
@@ -263,9 +263,10 @@ namespace MapEditor {
 					if (monster) {
 						writer.write_int8((int8_t)monster->_type);
 						writer.write_wstring((!monster->_prefab.expired()) ? monster->_prefab.lock()->_name : L"");
-						writer.write_Vector2i(sf::Vector2i(monster->_basePosition));
 						writer.write_Vector2i(sf::Vector2i(monster->getPosition()));
-						writer.write_int8((int)monster->_direction);
+						writer.write_Vector2i(sf::Vector2i(monster->_basePosition));
+						writer.write_float(monster->_angle);
+						writer.write_float(monster->_timer);
 						writer.write_int8((int)monster->_state);
 					}
 				}
@@ -304,6 +305,7 @@ namespace MapEditor {
 				
 				if (prefab) {
 					nature->_model = std::make_shared<Anubis::Model3D>(*prefab->_model.lock());
+					nature->_model->_scale = getModelScale(prefab);
 					nature->_model->_position.x = nature->getPosition().x;
 					nature->_model->_position.y = MapEditor::editor->_map->getHeight(nature->getPosition().x, nature->getPosition().y);
 					nature->_model->_position.z = nature->getPosition().y;
@@ -318,18 +320,20 @@ namespace MapEditor {
 				loader->nextStep(prefabName);
 				std::shared_ptr<GameObject> prefab = Anubis::prefabs_manager->getPrefab(prefabName);
 				std::shared_ptr<Monster> monster = std::make_shared<Monster>(prefab);
-				monster->_basePosition = sf::Vector2f(reader.read_Vector2i());
 				monster->setPosition(sf::Vector2f(reader.read_Vector2i()));
-
+				monster->_basePosition = sf::Vector2f(reader.read_Vector2i());
+				monster->_angle = reader.read_float();
+				monster->_timer = reader.read_float();
+				monster->_state = (MonsterState)reader.read_int8();
+				
 				if (prefab) {
 					monster->_model = std::make_shared<Anubis::Model3D>(*prefab->_model.lock());
+					monster->_model->_scale = getModelScale(prefab);
 					monster->_model->_position.x = monster->getPosition().x;
 					monster->_model->_position.y = 0;
 					monster->_model->_position.z = monster->getPosition().y;
 				}
 
-				monster->_direction = (Direction)reader.read_int8();
-				monster->_state = (MonsterState)reader.read_int8();
 				std::shared_ptr<Chunk> chunk = MapEditor::editor->_map->getChunkByGlobalPosition(sf::Vector2i(monster->_basePosition));
 				if (chunk) chunk->addPlacedGameObject(monster);
 			}

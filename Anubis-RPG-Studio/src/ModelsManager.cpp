@@ -75,7 +75,7 @@ namespace Anubis {
 
 
 
-	void ModelsManager::saveFromProject(std::ofstream& file) {
+	void ModelsManager::saveToProject(std::ofstream& file) {
 
 		BinaryWriter writer(file);
 
