@@ -134,9 +134,6 @@ namespace Anubis {
                 DebugStat(name);
             }
 
-
-
-
         }
     }
 
