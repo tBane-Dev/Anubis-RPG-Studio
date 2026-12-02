@@ -66,6 +66,31 @@ namespace ModelsEditor {
 			ModelsEditor::editor->_model_panel->_model = std::make_shared<Anubis::Model3D>(*oldModel);
 			ModelsEditor::editor->_list_panel->loadList();
 			ModelsEditor::editor->_list_panel->selectItem(index);
+
+			for (auto& chunk : MapEditor::editor->_map->_chunks) {
+				for (auto& object : chunk->_gameObjectsOnMap) {
+
+					std::shared_ptr<GameObject> prefab = object->_prefab.lock();
+					if (!prefab || prefab->_model.lock() != oldModel) continue;
+
+					
+
+					if (object->_model)
+						MapEditor::editor->_scene->removeModel(object->_model);
+
+					object->_model = std::make_shared<Anubis::Model3D>(*oldModel);
+
+					Anubis::Quaternion rotation = (object->_model) ? object->_model->_rotation : model->_rotation;
+					object->_model->_rotation = rotation;
+
+					bool onScreen = std::find(MapEditor::editor->_game_objects->_placedGameObjectsOnScreen.begin(), MapEditor::editor->_game_objects->_placedGameObjectsOnScreen.end(), object) != MapEditor::editor->_game_objects->_placedGameObjectsOnScreen.end();
+
+					if (onScreen) {
+						MapEditor::editor->_game_objects->updateModelTransform(object);
+						MapEditor::editor->_scene->addModel(object->_model);
+					}
+				}
+			}
 		};
 
 		_addBtn->_onclick_func = []() {

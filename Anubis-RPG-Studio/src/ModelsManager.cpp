@@ -73,8 +73,6 @@ namespace Anubis {
 		return (int)_models.size();
 	}
 
-
-
 	void ModelsManager::saveToProject(std::ofstream& file) {
 
 		BinaryWriter writer(file);
