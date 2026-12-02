@@ -326,7 +326,7 @@ namespace MapEditor {
 					monster->_model = std::make_shared<Anubis::Model3D>(*prefab->_model.lock());
 					monster->_model->_scale = getModelScale(prefab);
 					monster->_model->_position.x = monster->getPosition().x;
-					monster->_model->_position.y = 0;
+					monster->_model->_position.y = MapEditor::editor->_map->getHeight(monster->getPosition().x, monster->getPosition().y);
 					monster->_model->_position.z = monster->getPosition().y;
 				}
 
