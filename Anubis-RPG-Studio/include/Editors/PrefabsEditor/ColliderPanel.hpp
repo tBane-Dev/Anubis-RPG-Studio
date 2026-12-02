@@ -2,7 +2,6 @@
 #include "Components/Panel.hpp"
 #include "Controls/TextInput.hpp"
 #include "Controls/NumberInput.hpp"
-#include "Objects/Collider.hpp"
 
 namespace PrefabsEditor {
 	class ColliderPanel : public Components::Panel {

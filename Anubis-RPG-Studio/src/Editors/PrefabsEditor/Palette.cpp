@@ -90,25 +90,7 @@ namespace PrefabsEditor {
 				editor->_main_panel->_name->setText(prefab.lock()->_name);
 				editor->_main_panel->_type->setText(ObjectTypeToWString(prefab.lock()->_type));
 
-				if (prefab.lock()->_collider->_type == ColliderType::Rectangular) {
-					std::shared_ptr<RectangularCollider> collider = std::dynamic_pointer_cast<RectangularCollider>(prefab.lock()->_collider);
-					editor->_collider = collider;
-					editor->_collider_panel->_type->setText(L"Rectangular");
-					editor->_collider_panel->_x->setText(std::to_wstring(collider->_rect.position.x));
-					editor->_collider_panel->_y->setText(std::to_wstring(collider->_rect.position.y));
-					editor->_collider_panel->_w->setText(std::to_wstring(collider->_rect.size.x));
-					editor->_collider_panel->_h->setText(std::to_wstring(collider->_rect.size.y));
-					
-				}
-				else if (prefab.lock()->_collider->_type == ColliderType::Circular) {
-					std::shared_ptr<CircularCollider> collider = std::dynamic_pointer_cast<CircularCollider>(prefab.lock()->_collider);
-					editor->_collider = collider;
-					editor->_collider_panel->_type->setText(L"Circular");
-					editor->_collider_panel->_x->setText(std::to_wstring(collider->_x));
-					editor->_collider_panel->_y->setText(std::to_wstring(collider->_y));
-					editor->_collider_panel->_w->setText(std::to_wstring(collider->_radiusX*2));
-					editor->_collider_panel->_h->setText(std::to_wstring(collider->_radiusY*2));
-				}
+				// TO-DO - here early exists colliders 2D
 
 				editor->_main_panel->setButtonsActivity();
 				editor->_main_panel->setTooltips();

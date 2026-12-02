@@ -78,23 +78,7 @@ namespace PrefabsEditor {
 			if (PrefabsEditor::editor->_object.expired())
 				return;
 
-			std::shared_ptr<Collider> collider;
-			if (PrefabsEditor::editor->_collider_panel->_type->getText() == L"Rectangular") {
-				collider = std::make_shared<RectangularCollider>(
-					PrefabsEditor::editor->_collider_panel->_x->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_y->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_w->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_h->getNumber()
-				);
-			}
-			else if (PrefabsEditor::editor->_collider_panel->_type->getText() == L"Circular") {
-				collider = std::make_shared<CircularCollider>(
-					PrefabsEditor::editor->_collider_panel->_x->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_y->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_w->getNumber() / 2, 
-					PrefabsEditor::editor->_collider_panel->_h->getNumber() / 2
-					);
-			}
+			
 
 			auto oldPrefab = PrefabsEditor::editor->_object.lock();
 
@@ -106,17 +90,13 @@ namespace PrefabsEditor {
 			if (_type->getText() == L"Monster") {
 				prefab = std::make_shared<MonsterPrefab>(
 					_name->getText(),
-					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
 					4,
-					collider,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
 			else if (_type->getText() == L"Nature") {
 				prefab = std::make_shared<NaturePrefab>(
 					_name->getText(),
-					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
-					collider,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
@@ -147,40 +127,20 @@ namespace PrefabsEditor {
 
 		_add_prefab->_onclick_func = [this]() {
 
-			std::shared_ptr<Collider> collider;
-			if (PrefabsEditor::editor->_collider_panel->_type->getText() == L"Rectangular") {
-				collider = std::make_shared<RectangularCollider>(
-					PrefabsEditor::editor->_collider_panel->_x->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_y->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_w->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_h->getNumber()
-				);
-			}
-			else if (PrefabsEditor::editor->_collider_panel->_type->getText() == L"Circular") {
-				collider = std::make_shared<CircularCollider>(
-					PrefabsEditor::editor->_collider_panel->_x->getNumber(),
-					PrefabsEditor::editor->_collider_panel->_y->getNumber(), 
-					PrefabsEditor::editor->_collider_panel->_w->getNumber() / 2, 
-					PrefabsEditor::editor->_collider_panel->_h->getNumber() / 2
-				);
-			}
+			
 
 			std::shared_ptr<GameObject> prefab;
 
 			if (_type->getText() == L"Monster") {
 				prefab = std::make_shared<MonsterPrefab>(
 					_name->getText(),
-					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
 					4,
-					collider,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
 			else if (_type->getText() == L"Nature") {
 				prefab = std::make_shared<NaturePrefab>(
 					_name->getText(),
-					sf::Vector2i(PrefabsEditor::editor->_collider_panel->_x->getNumber(), PrefabsEditor::editor->_collider_panel->_y->getNumber()),
-					collider,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
@@ -231,13 +191,6 @@ namespace PrefabsEditor {
 					editor->_object = std::weak_ptr<GameObject>();
 					editor->_main_panel->_name->setText(L"");
 					editor->_main_panel->_type->setText(L"");
-					editor->_collider = nullptr;
-					editor->_collider_panel->_type->setText(L"");
-					editor->_collider_panel->_x->setText(L"");
-					editor->_collider_panel->_y->setText(L"");
-					editor->_collider_panel->_w->setText(L"");
-					editor->_collider_panel->_h->setText(L"");
-
 
 					if (newID >= 0) {
 						// load all stuff
@@ -247,25 +200,6 @@ namespace PrefabsEditor {
 
 						editor->_main_panel->_name->setText(newObject->_name);
 						editor->_main_panel->_type->setText(ObjectTypeToWString(newObject->_type));
-
-						if (newObject->_collider->_type == ColliderType::Rectangular) {
-							std::shared_ptr<RectangularCollider> collider = std::dynamic_pointer_cast<RectangularCollider>(newObject->_collider);
-							editor->_collider = collider;
-							editor->_collider_panel->_type->setText(L"Rectangular");
-							editor->_collider_panel->_x->setText(std::to_wstring(collider->_rect.position.x));
-							editor->_collider_panel->_y->setText(std::to_wstring(collider->_rect.position.y));
-							editor->_collider_panel->_w->setText(std::to_wstring(collider->_rect.size.x));
-							editor->_collider_panel->_h->setText(std::to_wstring(collider->_rect.size.y));
-						}
-						else if (newObject->_collider->_type == ColliderType::Circular) {
-							std::shared_ptr<CircularCollider> collider = std::dynamic_pointer_cast<CircularCollider>(newObject->_collider);
-							editor->_collider = collider;
-							editor->_collider_panel->_type->setText(L"Circular");
-							editor->_collider_panel->_x->setText(std::to_wstring(collider->_x));
-							editor->_collider_panel->_y->setText(std::to_wstring(collider->_y));
-							editor->_collider_panel->_w->setText(std::to_wstring(collider->_radiusX * 2));
-							editor->_collider_panel->_h->setText(std::to_wstring(collider->_radiusY * 2));
-						}
 
 					}
 
@@ -309,57 +243,6 @@ namespace PrefabsEditor {
 		// object type
 		if (ObjectTypeToWString(object->_type) != _type->getText())
 			return true;
-
-		// collider
-		std::shared_ptr<Collider> collider = object->getCollider();
-
-		if (!collider)
-			return false;
-
-		if (collider->_type == ColliderType::Rectangular) {
-
-			if (PrefabsEditor::editor->_collider_panel->_type->getText() != L"Rectangular")
-				return true;
-
-			std::shared_ptr<RectangularCollider> rectCollider = std::dynamic_pointer_cast<RectangularCollider>(collider);
-
-			if (!rectCollider)
-				return false;
-
-			if (rectCollider->_rect.position.x != PrefabsEditor::editor->_collider_panel->_x->getNumber())
-				return true;
-
-			if (rectCollider->_rect.position.y != PrefabsEditor::editor->_collider_panel->_y->getNumber())
-				return true;
-
-			if (rectCollider->_rect.size.x != PrefabsEditor::editor->_collider_panel->_w->getNumber())
-				return true;
-
-			if (rectCollider->_rect.size.y != PrefabsEditor::editor->_collider_panel->_h->getNumber())
-				return true;
-		}
-		else if (collider->_type == ColliderType::Circular) {
-
-			if (PrefabsEditor::editor->_collider_panel->_type->getText() != L"Circular")
-				return true;
-
-			std::shared_ptr<CircularCollider> circCollider = std::dynamic_pointer_cast<CircularCollider>(collider);
-
-			if (!circCollider)
-				return false;
-
-			if (circCollider->_x != PrefabsEditor::editor->_collider_panel->_x->getNumber())
-				return true;
-
-			if (circCollider->_y != PrefabsEditor::editor->_collider_panel->_y->getNumber())
-				return true;
-
-			if (circCollider->_radiusX * 2 != PrefabsEditor::editor->_collider_panel->_w->getNumber())
-				return true;
-
-			if (circCollider->_radiusY * 2 != PrefabsEditor::editor->_collider_panel->_h->getNumber())
-				return true;
-		}
 
 		return false;
 	}

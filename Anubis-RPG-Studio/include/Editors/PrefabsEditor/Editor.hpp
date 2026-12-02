@@ -21,7 +21,6 @@ namespace PrefabsEditor {
 		std::shared_ptr<Palette> _palette;
 
 		std::weak_ptr<GameObject> _object;
-		std::shared_ptr<Collider> _collider;
 
 		std::shared_ptr<MainPanel> _main_panel;
 		std::shared_ptr<AnimationPanel> _animation_panel;

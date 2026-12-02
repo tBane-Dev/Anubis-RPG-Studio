@@ -15,7 +15,6 @@ namespace PrefabsEditor {
 		_title->setPosition(sf::Vector2f(32, 48));
 
 		_object = std::weak_ptr<GameObject>();
-		_collider = nullptr;
 	}
 
 	Editor::~Editor() {

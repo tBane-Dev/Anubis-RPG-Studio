@@ -209,7 +209,7 @@ namespace MapEditor {
 
 				if (currentPrefab->_type == ObjectType::Monster) {
 					auto monster = std::dynamic_pointer_cast<Monster>(objectOnMap);
-					position = sf::Vector2i(monster->_basePosition) - monster->_prefab.lock()->getOrigin();
+					position = sf::Vector2i(monster->_basePosition);
 				}
 
 
@@ -221,11 +221,7 @@ namespace MapEditor {
 				else newObjectOnMap = std::make_shared<PlacedGameObject>(newPrefab);
 
 				// set the position
-				if (newObjectOnMap->_type == ObjectType::Monster) {
-					newObjectOnMap->setPosition(sf::Vector2f(position + newPrefab->getOrigin()));
-				}
-				else
-					newObjectOnMap->setPosition(sf::Vector2f(position));
+				newObjectOnMap->setPosition(sf::Vector2f(position));
 
 				objectOnMap = newObjectOnMap;
 			}
@@ -238,7 +234,7 @@ namespace MapEditor {
 	void PlacedGameObjects::saveToProject(std::ofstream& file) {
 
 		BinaryWriter writer(file);
-
+		 
 		for (auto& chunk : MapEditor::editor->_map->_chunks) {
 			for (auto& object : chunk->_gameObjectsOnMap) {
 
