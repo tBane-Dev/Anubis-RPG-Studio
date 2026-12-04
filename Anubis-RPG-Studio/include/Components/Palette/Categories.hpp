@@ -7,7 +7,17 @@ public:
 	std::shared_ptr<Texture> _categoryTexture;
 	ObjectType _type;
 
-	CategoryButton(ObjectType type, std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> categoryTexture, sf::Vector2i position = sf::Vector2i(0, 0));
+	CategoryButton(
+		ObjectType type, 
+		std::shared_ptr<Texture> texture, 
+		std::shared_ptr<Texture> hoverTexture, 
+		std::shared_ptr<Texture> pressTexture, 
+		std::shared_ptr<Texture> selectedTexture,
+		std::shared_ptr<Texture> selectedHoverTexture,
+		std::shared_ptr<Texture> selectedPressTexture,
+		std::shared_ptr<Texture> categoryTexture, 
+		sf::Vector2i position = sf::Vector2i(0, 0)
+	);
 	~CategoryButton();
 
 	void cursorHover();
@@ -36,7 +46,16 @@ public:
 
 	sf::Vector2i getPosition();
 	sf::Vector2i getSize();
-	void addCategory(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> categoryTexture, ObjectType type, std::function<void()> function);
+	void addCategory(
+		std::shared_ptr<Texture> texture, 
+		std::shared_ptr<Texture> hoverTexture, 
+		std::shared_ptr<Texture> pressTexture, 
+		std::shared_ptr<Texture> selectedTexture,
+		std::shared_ptr<Texture> selectedHoverTexture,
+		std::shared_ptr<Texture> selectedPressTexture,
+		std::shared_ptr<Texture> categoryTexture, 
+		ObjectType type, 
+		std::function<void()> function);
 	std::shared_ptr<CategoryButton> getCategory(ObjectType type);
 	void setCategory(ObjectType type);
 	void setPosition(sf::Vector2i position);

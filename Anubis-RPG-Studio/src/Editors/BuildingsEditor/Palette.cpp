@@ -12,6 +12,9 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\walls.png"),
 			ObjectType::None,
 			[this]() { loadAll(ObjectType::None); }
@@ -22,6 +25,9 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\floors.png"),
 			ObjectType::None,
 			[this]() { loadAll(ObjectType::None); }
@@ -31,6 +37,9 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\doors.png"),
 			ObjectType::None,
 			[this]() { loadAll(ObjectType::None); }
@@ -40,6 +49,9 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\windows.png"),
 			ObjectType::None,
 			[this]() { loadAll(ObjectType::None); }
@@ -49,6 +61,9 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\wall_mounted.png"),
 			ObjectType::None,
 			[this]() { loadAll(ObjectType::None); }

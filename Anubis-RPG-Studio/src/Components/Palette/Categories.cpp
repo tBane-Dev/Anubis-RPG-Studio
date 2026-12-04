@@ -6,7 +6,7 @@
 #include "Editors/BuildingsEditor/Editor.hpp"
 
 
-CategoryButton::CategoryButton(ObjectType type, std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> categoryTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, nullptr, position) {
+CategoryButton::CategoryButton(ObjectType type, std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> categoryTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
 	_type = type;
 	_categoryTexture = categoryTexture;
 }
@@ -80,8 +80,8 @@ sf::Vector2i Categories::getSize() {
 	return _rect.size;
 }
 
-void Categories::addCategory(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> categoryTexture, ObjectType type, std::function<void()> function) {
-	std::shared_ptr<CategoryButton> categoryButton = std::make_shared<CategoryButton>(type, texture, hoverTexture, pressTexture, categoryTexture);
+void Categories::addCategory(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> categoryTexture, ObjectType type, std::function<void()> function) {
+	std::shared_ptr<CategoryButton> categoryButton = std::make_shared<CategoryButton>(type, texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, categoryTexture);
 	categoryButton->_onclick_func = function;
 	_categories.push_back(categoryButton);
 }
@@ -97,9 +97,7 @@ std::shared_ptr<CategoryButton> Categories::getCategory(ObjectType type) {
 void Categories::setCategory(ObjectType type) {
 
 	if (_selectedCategory) {
-		_selectedCategory->_texture = textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png");
-		_selectedCategory->_hoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png");
-		_selectedCategory->_pressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png");
+		_selectedCategory->_isSelected = false;
 	}
 
 	_selectedType = type;
@@ -112,9 +110,7 @@ void Categories::setCategory(ObjectType type) {
 
 	if (_selectedCategory) {
 
-		_selectedCategory->_texture = textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png");
-		_selectedCategory->_hoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png");
-		_selectedCategory->_pressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png");
+		_selectedCategory->_isSelected = true;
 
 		if (MapEditor::editor && Main::editor_manager->get_back() == MapEditor::editor && MapEditor::editor->_palette) {
 			MapEditor::editor->_palette->addTools();
