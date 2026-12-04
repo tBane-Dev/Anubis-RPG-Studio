@@ -113,10 +113,18 @@ namespace PrefabsEditor {
 			
 			Anubis::prefabs_manager->replacePrefab(oldPrefab, prefab);
 
-			MapEditor::editor->_palette->loadAll(MapEditor::editor->_palette->_categories->_selectedType);
+			if (MapEditor::editor->_palette->_categories->_selectedType != prefab->_type)
+				MapEditor::editor->_palette->loadAll(MapEditor::editor->_palette->_categories->getCategoryIndex(prefab->_type));
+			else
+				MapEditor::editor->_palette->loadAll(MapEditor::editor->_palette->_categories->_selectedCategory);
 
 			PrefabsEditor::editor->_object = prefab;
-			PrefabsEditor::editor->_palette->loadAll(prefab->_type);
+
+			if (PrefabsEditor::editor->_palette->_categories->_selectedType != prefab->_type)
+				PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->getCategoryIndex(prefab->_type));
+			else
+				PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->_selectedCategory);
+
 			PrefabsEditor::editor->_palette->_slots->selectSlot(index);
 			PrefabsEditor::editor->_palette->_slots->_scrollbar->setValue(PrefabsEditor::editor->_palette->_slots->_scrollbar->_max_value);
 			PrefabsEditor::editor->_palette->_slots->updateObjects();
@@ -150,7 +158,12 @@ namespace PrefabsEditor {
 
 			Anubis::prefabs_manager->addPrefab(prefab);
 			PrefabsEditor::editor->_object = prefab;
-			PrefabsEditor::editor->_palette->loadAll(prefab->_type);
+
+			if (PrefabsEditor::editor->_palette->_categories->_selectedType != prefab->_type)
+				PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->getCategoryIndex(prefab->_type));
+			else
+				PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->_selectedCategory);
+
 			PrefabsEditor::editor->_palette->_slots->selectLastSlot();
 			PrefabsEditor::editor->_palette->_slots->_scrollbar->setValue(PrefabsEditor::editor->_palette->_slots->_scrollbar->_max_value);
 			PrefabsEditor::editor->_palette->_slots->updateObjects();
@@ -179,7 +192,10 @@ namespace PrefabsEditor {
 					Anubis::prefabs_manager->removePrefab(object);
 
 					// reload Prefabs Editor Palette
-					PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->_selectedType);
+					if (PrefabsEditor::editor->_palette->_categories->_selectedType != object->_type)
+						PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->getCategoryIndex(object->_type));
+					else
+						PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->_selectedCategory);
 					int newID = objectID;
 					
 					if (newID >= Anubis::prefabs_manager->getPrefabs(PrefabsEditor::editor->_palette->_categories->_selectedType).size())
@@ -204,7 +220,7 @@ namespace PrefabsEditor {
 					}
 
 					// reload Map Editor Palette
-					MapEditor::editor->_palette->loadAll(ObjectType::Terrain);
+					MapEditor::editor->_palette->loadAll(MapEditor::editor->_palette->_categories->_selectedCategory);
 					MapEditor::editor->_palette->_slots->_scrollbar->setValue(0);
 					MapEditor::editor->_palette->_slots->updateObjects();
 

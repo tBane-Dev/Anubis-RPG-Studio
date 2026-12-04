@@ -12,7 +12,7 @@ namespace MapEditor {
 
 		virtual void addTools();
 		void selectFirstSlot();
-		virtual void loadAll(ObjectType type);
+		virtual void loadAll(int index);
 
 		virtual void cursorHover();
 		virtual void handleEvent(const sf::Event& event);

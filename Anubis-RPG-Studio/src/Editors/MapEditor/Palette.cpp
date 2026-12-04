@@ -18,7 +18,7 @@ namespace MapEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\terrain.png"),
 			ObjectType::Terrain,
 			[this]() {
-				loadAll(ObjectType::Terrain); // TO-DO - must be - selectCategory
+				loadAll(0);
 			}
 		);
 
@@ -31,7 +31,7 @@ namespace MapEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\waters.png"),
 			ObjectType::Water,
-			[this]() { loadAll(ObjectType::Water); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(1); }
 		);
 
 		_categories->addCategory(
@@ -43,7 +43,7 @@ namespace MapEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\buildings.png"),
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(2); }
 		);
 
 		_categories->addCategory(
@@ -55,7 +55,7 @@ namespace MapEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\natures.png"),
 			ObjectType::Nature,
-			[this]() { loadAll(ObjectType::Nature); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(3); }
 		);
 
 
@@ -68,7 +68,7 @@ namespace MapEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\monsters.png"),
 			ObjectType::Monster,
-			[this]() { loadAll(ObjectType::Monster); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(4); }
 		);
 
 		
@@ -76,7 +76,7 @@ namespace MapEditor {
 		_slots = std::make_shared<Slots>();
 
 		// set the active group
-		loadAll(ObjectType::Terrain); // TO-DO - must be - selectCategory
+		loadAll(0);
 
 		std::shared_ptr<ToolsTerrain> t = std::dynamic_pointer_cast<ToolsTerrain>(_tools);
 		t->setTool(t->_tools[0], ToolTerrainType::None);
@@ -89,7 +89,7 @@ namespace MapEditor {
 
 	void Palette::addTools() {
 
-		if (!_categories || !_categories->_selectedCategory) return;
+		if (!_categories || _categories->_selectedCategory < 0 || _categories->_selectedCategory >= (int)_categories->_categories.size()) return;
 
 		// same tools are ignored
 		if (_categories->_selectedType == _toolsCategory && _tools)
@@ -98,7 +98,7 @@ namespace MapEditor {
 		// new tools
 		_tools = nullptr;
 		_toolsCategory = _categories->_selectedType;
-
+ 
 		if(_categories->_selectedType == ObjectType::Terrain) {
 			std::shared_ptr<ToolsTerrain> t = std::make_shared<ToolsTerrain>();
 			_tools = t;
@@ -280,18 +280,17 @@ namespace MapEditor {
 		}
 	}
 
-	void Palette::loadAll(ObjectType type) {
-		_categories->setCategory(type);
+	void Palette::loadAll(int index) {
+		_categories->setCategory(index);
 		addTools();
 		
-
 		if (auto tools = std::dynamic_pointer_cast<ToolsTerrain>(_tools); tools) {
 			if (tools->_toolType == ToolTerrainType::None) {
 				tools->setTool(tools->_tools[0], ToolTerrainType::None);
 			}
 		}
 
-		_slots->setCategory(type);
+		_slots->setCategory(_categories->_selectedType);
 
 		if (_categories->_selectedType == ObjectType::Terrain) {
 

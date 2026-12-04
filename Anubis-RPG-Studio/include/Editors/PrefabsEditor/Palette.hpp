@@ -8,7 +8,7 @@ namespace PrefabsEditor {
 		Palette();
 		~Palette();
 		
-		virtual void loadAll(ObjectType type);
+		virtual void loadAll(int index);
 		virtual void draw();
 
 	};

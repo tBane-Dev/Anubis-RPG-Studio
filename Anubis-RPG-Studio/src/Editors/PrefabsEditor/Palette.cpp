@@ -16,7 +16,7 @@ namespace PrefabsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\natures.png"),
 			ObjectType::Nature,
-			[this]() { loadAll(ObjectType::Nature); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(0); }
 		);
 
 
@@ -29,7 +29,7 @@ namespace PrefabsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\monsters.png"),
 			ObjectType::Monster,
-			[this]() { loadAll(ObjectType::Monster); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(1); }
 		);
 
 		_categories->addCategory(
@@ -41,7 +41,7 @@ namespace PrefabsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr,
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(2); }
 		);
 
 		_categories->addCategory(
@@ -53,7 +53,7 @@ namespace PrefabsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr,
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(3); }
 		);
 
 		_categories->addCategory(
@@ -65,7 +65,7 @@ namespace PrefabsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr,
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); } // TO-DO - must be - selectCategory
+			[this]() { loadAll(4); }
 		);
 
 		_tools = nullptr;
@@ -75,7 +75,7 @@ namespace PrefabsEditor {
 		setPosition(sf::Vector2i(_rect.position));
 
 		// set the active group
-		loadAll(ObjectType::Nature); // TO-DO - must be - selectCategory
+		loadAll(0); // TO-DO - must be - selectCategory
 
 		//_slots->setCategory(ObjectType::Terrain);
 	}
@@ -84,15 +84,15 @@ namespace PrefabsEditor {
 
 	}
 
-	void Palette::loadAll(ObjectType type) {
-		_categories->setCategory(type);
+	void Palette::loadAll(int index) {
+		_categories->setCategory(index);
 
 		sf::Vector2i slotsPosition = sf::Vector2i(_rect.position.x, _categories->getPosition().y + _categories->getSize().y);
 		if (_tools != nullptr) {
 			slotsPosition.y += _tools->getSize().y + 16;
 		}
 		_slots->setPosition(slotsPosition);
-		_slots->setCategory(type);
+		_slots->setCategory(_categories->_selectedType);
 
 		_slots->setFunction(
 			[this](std::shared_ptr<Slot> slot, int selectedSlotId) {

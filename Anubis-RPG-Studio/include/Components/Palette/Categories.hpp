@@ -38,7 +38,7 @@ public:
 	
 	std::shared_ptr<ButtonWithSprite> _prev, _next;
 	std::vector<std::shared_ptr<CategoryButton>> _categories;
-	std::shared_ptr<CategoryButton> _selectedCategory = nullptr;
+	int _selectedCategory = -1;
 	ObjectType _selectedType = ObjectType::None;
 
 	Categories();
@@ -57,7 +57,8 @@ public:
 		ObjectType type, 
 		std::function<void()> function);
 	std::shared_ptr<CategoryButton> getCategory(ObjectType type);
-	void setCategory(ObjectType type);
+	int getCategoryIndex(ObjectType type);
+	void setCategory(int index);
 	void setPosition(sf::Vector2i position);
 
 	void cursorHover();

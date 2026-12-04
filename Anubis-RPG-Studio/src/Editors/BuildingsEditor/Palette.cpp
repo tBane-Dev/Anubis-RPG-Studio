@@ -17,7 +17,7 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\walls.png"),
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); }
+			[this]() { loadAll(0); }
 		);
 
 
@@ -30,7 +30,7 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\floors.png"),
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); }
+			[this]() { loadAll(1); }
 		);
 
 		_categories->addCategory(
@@ -42,7 +42,7 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\doors.png"),
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); }
+			[this]() { loadAll(2); }
 		);
 
 		_categories->addCategory(
@@ -54,7 +54,7 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\windows.png"),
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); }
+			[this]() { loadAll(3); }
 		);
 
 		_categories->addCategory(
@@ -66,7 +66,7 @@ namespace BuildingsEditor {
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\wall_mounted.png"),
 			ObjectType::None,
-			[this]() { loadAll(ObjectType::None); }
+			[this]() { loadAll(4); }
 		);
 
 		_tools = std::make_shared<ToolsTerrain>();
@@ -74,7 +74,7 @@ namespace BuildingsEditor {
 
 
 		// set the active group
-		loadAll(ObjectType::None);
+		loadAll(0);
 		//_slots->setCategory(ObjectType::None);
 	}
 
@@ -87,18 +87,17 @@ namespace BuildingsEditor {
 		_tools = nullptr;
 	}
 
-	void Palette::loadAll(ObjectType type) {
-		_categories->setCategory(type);
+	void Palette::loadAll(int index) {
+		_categories->setCategory(index);
 		addTools();
 		
-
 		if(auto tools = std::dynamic_pointer_cast<ToolsTerrain>(_tools); tools) {
 			if (tools->_toolType == ToolTerrainType::None) {
 				tools->setTool(tools->_tools[0], ToolTerrainType::None);
 			}
 		}
 
-		_slots->setCategory(type);
+		_slots->setCategory(_categories->_selectedType);
 
 		_slots->setFunction(
 			[this](std::shared_ptr<Slot> slot, int selectedSlotId) {

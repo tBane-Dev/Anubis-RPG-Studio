@@ -33,7 +33,7 @@ namespace Components {
 		sf::Vector2i getPosition();
 		sf::Vector2i getSize();
 		virtual void addTools();
-		virtual void loadAll(ObjectType type);
+		virtual void loadAll(int index);
 		void setPosition(sf::Vector2i position);
 
 		virtual void cursorHover();

@@ -9,7 +9,7 @@ namespace BuildingsEditor {
 		~Palette();
 
 		virtual void addTools();
-		virtual void loadAll(ObjectType type);
+		virtual void loadAll(int index);
 		virtual void draw();
 
 	};

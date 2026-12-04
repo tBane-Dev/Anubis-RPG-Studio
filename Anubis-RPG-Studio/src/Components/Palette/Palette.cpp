@@ -55,7 +55,7 @@ namespace Components {
 			nullptr,
 			ObjectType::None,
 			[this]() {
-				loadAll(ObjectType::None);
+				loadAll(0);
 			}
 		);
 
@@ -69,7 +69,7 @@ namespace Components {
 			nullptr, 
 			ObjectType::None,
 			[this]() {
-				loadAll(ObjectType::None);
+				loadAll(1);
 			}
 		);
 
@@ -83,7 +83,7 @@ namespace Components {
 			nullptr, 
 			ObjectType::None,
 			[this]() {
-				loadAll(ObjectType::None);
+				loadAll(2);
 			}
 		);
 
@@ -97,7 +97,7 @@ namespace Components {
 			nullptr, 
 			ObjectType::None,
 			[this]() {
-				loadAll(ObjectType::None);
+				loadAll(3);
 			}
 		);
 
@@ -111,12 +111,12 @@ namespace Components {
 			nullptr,
 			ObjectType::None,
 			[this]() {
-				loadAll(ObjectType::None);
+				loadAll(4);
 			}
 		);
 
 		// set the active group
-		loadAll(ObjectType::None);
+		loadAll(0);
 
 		if (auto tools = std::dynamic_pointer_cast<ToolsTerrain>(_tools)) {
 			tools->setTool(nullptr, ToolTerrainType::None);
@@ -139,12 +139,12 @@ namespace Components {
 		_tools = nullptr;
 	}
 
-	void Palette::loadAll(ObjectType type) {
-		_categories->setCategory(type);
+	void Palette::loadAll(int index) {
+		_categories->setCategory(index);
 		addTools();
 		
 
-		_slots->setCategory(type);
+		_slots->setCategory(_categories->_selectedType);
 		
 		setPosition(getPosition());
 	}

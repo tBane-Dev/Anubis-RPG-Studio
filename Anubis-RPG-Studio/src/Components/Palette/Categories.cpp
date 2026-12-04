@@ -64,7 +64,7 @@ Categories::Categories() {
 	_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - _prev->getSize().x - _next->getSize().x - 5 * 64) / 6;
 	_rect.size = sf::Vector2i(600 - 2 * _main_margin, 64 + 2 * _main_margin + _top_margin + _inner_margin);
 
-	_selectedCategory = nullptr;
+	_selectedCategory = -1;
 	_selectedType = ObjectType::None;
 }
 
@@ -94,38 +94,42 @@ std::shared_ptr<CategoryButton> Categories::getCategory(ObjectType type) {
 	return nullptr;
 }
 
-void Categories::setCategory(ObjectType type) {
+int Categories::getCategoryIndex(ObjectType type) {
 
-	if (_selectedCategory) {
-		_selectedCategory->_isSelected = false;
-	}
-
-	_selectedType = type;
-	
+	int index = 0;
 	for (auto& category : _categories) {
-		category->setSelect(category->_type == type);
+		if (category->_type == type)
+			return index;
+
+		index += 1;
 	}
-	
-	_selectedCategory = getCategory(type);
 
-	if (_selectedCategory) {
-
-		_selectedCategory->_isSelected = true;
-
-		if (MapEditor::editor && Main::editor_manager->get_back() == MapEditor::editor && MapEditor::editor->_palette) {
-			MapEditor::editor->_palette->addTools();
-			MapEditor::editor->_palette->setPosition(MapEditor::editor->_palette->getPosition());
-		}
-
-		if (BuildingsEditor::editor && Main::editor_manager->get_back() == BuildingsEditor::editor && BuildingsEditor::editor->_palette) {
-			BuildingsEditor::editor->_palette->addTools();
-			BuildingsEditor::editor->_palette->setPosition(BuildingsEditor::editor->_palette->getPosition());
-		}
-			
-	}
-	
+	return -1;
 }
 
+void Categories::setCategory(int index) {
+
+	if (_categories.empty())
+		return;
+
+	if (_selectedCategory >= 0 && _selectedCategory < (int)_categories.size())
+		_categories[_selectedCategory]->_isSelected = false;
+
+	_selectedCategory = std::clamp(index, 0, (int)_categories.size() - 1);
+	_selectedType = _categories[_selectedCategory]->_type;
+
+	_categories[_selectedCategory]->_isSelected = true;
+
+	if (MapEditor::editor && Main::editor_manager->get_back() == MapEditor::editor && MapEditor::editor->_palette) {
+		MapEditor::editor->_palette->addTools();
+		MapEditor::editor->_palette->setPosition(MapEditor::editor->_palette->getPosition());
+	}
+
+	if (BuildingsEditor::editor && Main::editor_manager->get_back() == BuildingsEditor::editor && BuildingsEditor::editor->_palette) {
+		BuildingsEditor::editor->_palette->addTools();
+		BuildingsEditor::editor->_palette->setPosition(BuildingsEditor::editor->_palette->getPosition());
+	}
+}
 
 void Categories::setPosition(sf::Vector2i position) {
 
