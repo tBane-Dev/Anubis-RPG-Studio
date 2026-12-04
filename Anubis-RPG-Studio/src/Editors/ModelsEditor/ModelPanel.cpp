@@ -3,7 +3,6 @@
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 #include "DebugLog.hpp"
-#include "Objects/Monster.hpp"
 #include "PrefabsManager.hpp"
 #include "ShadersManager.hpp"
 #include "Windows/FileDialog/FileDialog.hpp"

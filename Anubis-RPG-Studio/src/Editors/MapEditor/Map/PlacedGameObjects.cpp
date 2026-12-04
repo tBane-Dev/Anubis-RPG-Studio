@@ -1,7 +1,7 @@
 #include "Editors/MapEditor/Map/PlacedGameObjects.hpp"
 #include "DebugLog.hpp"
-#include "Objects/Nature.hpp"
-#include "Objects/Monster.hpp"
+#include "Editors/MapEditor/Map/Objects/Nature.hpp"
+#include "Editors/MapEditor/Map/Objects/Monster.hpp"
 #include "Editors/MapEditor/Editor.hpp"
 #include <typeinfo>
 #include "PrefabsManager.hpp"

@@ -1,6 +1,5 @@
 ﻿#include "Components/Palette/Palette.hpp"
 #include "Editors/MapEditor/Editor.hpp"
-#include "Objects/Monster.hpp"
 #include "PrefabsManager.hpp"
 #include "RenderWindow.hpp"
 #include "Cursor.hpp"

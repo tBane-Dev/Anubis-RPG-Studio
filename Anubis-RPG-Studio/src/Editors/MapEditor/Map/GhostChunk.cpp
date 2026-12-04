@@ -4,7 +4,6 @@
 #include "Editors/MapEditor/Map/Map.hpp"
 #include "Editors/MapEditor/Editor.hpp"
 #include "Editors/MapEditor/Map/CursorOnMap.hpp"
-#include "Objects/Monster.hpp"
 #include "DebugLog.hpp"
 #include "Cursor.hpp"
 #include "RenderWindow.hpp"
@@ -278,13 +277,6 @@ namespace MapEditor {
 						if (offsetX != 0) pos.x += pixelOffsetX;
 						if (offsetY != 0) pos.y += pixelOffsetY;
 						go->setPosition(sf::Vector2f(pos));
-
-						if (go->_type == ObjectType::Monster) {
-							std::shared_ptr<Monster> monster = std::dynamic_pointer_cast<Monster>(go);
-							monster->_position.x += pixelOffsetX;
-							monster->_position.y += pixelOffsetY;
-						}
-
 					}
 				}
 

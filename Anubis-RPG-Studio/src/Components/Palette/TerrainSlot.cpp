@@ -1,6 +1,6 @@
 ﻿#include "Components/Palette/TerrainSlot.hpp"
 #include "Objects/Terrain.hpp"
-#include "Objects/WaterPrefab.hpp"
+#include "Prefabs/Water.hpp"
 #include "ShadersManager.hpp"
 #include "Time.hpp"
 #include "RenderWindow.hpp"
@@ -35,7 +35,7 @@ void TerrainSlot::draw() {
 	sf::Vector2f offset((160.f - size.x) / 2.f, (160.f - size.y) / 2.f);
 
 	// waters (category Waters): animated preview from assets\tex\palette\waters.png
-	if (std::shared_ptr<WaterPrefab> water = std::dynamic_pointer_cast<WaterPrefab>(_object.lock())) {
+	if (std::shared_ptr<Prefabs::Water> water = std::dynamic_pointer_cast<Prefabs::Water>(_object.lock())) {
 		states.shader = &*Anubis::shaders_manager->terrain2D_shader;
 		Anubis::shaders_manager->terrain2D_shader->setUniform("startPos", sf::Vector2f(_rect.position));
 		std::shared_ptr<Texture> waterTexture = textures_manager->getTexture(L"assets\\tex\\palette\\waters.png");

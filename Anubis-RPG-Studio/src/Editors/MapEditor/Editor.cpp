@@ -1,7 +1,5 @@
 ﻿#include "Editors/MapEditor/Editor.hpp"
 #include "DebugLog.hpp"
-#include "Objects/Monster.hpp"
-#include "Objects/Nature.hpp"
 #include "PrefabsManager.hpp"
 #include "WindowsManager.hpp"
 #include "History.hpp"

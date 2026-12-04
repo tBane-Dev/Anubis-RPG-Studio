@@ -8,8 +8,8 @@
 #include "Prefabs/GameObject.hpp"
 #include "Objects/Terrain.hpp"
 #include "Prefabs/Water.hpp"
-#include "Objects/Monster.hpp"
-#include "Objects/Nature.hpp"
+#include "Editors/MapEditor/Map/Objects/Monster.hpp"
+#include "Editors/MapEditor/Map/Objects/Nature.hpp"
 #include "PrefabsManager.hpp"
 #include "Editors/MapEditor/Map/PlacedGameObjects.hpp"
 #include <typeinfo>

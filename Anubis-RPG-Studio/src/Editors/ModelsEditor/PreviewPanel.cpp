@@ -3,11 +3,9 @@
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 #include "DebugLog.hpp"
-#include "Objects/Monster.hpp"
 #include "PrefabsManager.hpp"
 #include "Windows/FileDialog/FileDialog.hpp"
 #include "ShadersManager.hpp"
-#include "PrefabsManager.hpp"
 #include "Cursor.hpp"
 #include "SFML/OpenGL.hpp"
 
