@@ -20,7 +20,7 @@ namespace PrefabsEditor {
 		std::shared_ptr<MainMenu> _main_menu;
 		std::shared_ptr<Palette> _palette;
 
-		std::weak_ptr<GameObject> _object;
+		std::weak_ptr<Prefabs::GameObject> _object;
 
 		std::shared_ptr<MainPanel> _main_panel;
 		std::shared_ptr<AnimationPanel> _animation_panel;

@@ -5,9 +5,9 @@
 #include "Editors/MapEditor/Map/Chunk.hpp"
 #include "EditorsManager.hpp"
 #include "Editors/MapEditor/Editor.hpp"
-#include "Objects/GameObject.hpp"
+#include "Prefabs/GameObject.hpp"
 #include "Objects/Terrain.hpp"
-#include "Objects/WaterPrefab.hpp"
+#include "Prefabs/Water.hpp"
 #include "Objects/Monster.hpp"
 #include "Objects/Nature.hpp"
 #include "PrefabsManager.hpp"
@@ -63,7 +63,7 @@ namespace MapEditor {
 		}
 	}
 
-	void CursorOnMap::removeFromSelected(std::shared_ptr<GameObject> object) {
+	void CursorOnMap::removeFromSelected(std::shared_ptr<Prefabs::GameObject> object) {
 		std::erase_if(_selectedObjects, [&](std::shared_ptr<SelectedPlacedGameObject>& obj) {
 			bool condition = obj->_object->_prefab.lock() == object;
 			if (condition)
@@ -568,7 +568,7 @@ namespace MapEditor {
 		if (const auto* mbr = event.getIf<sf::Event::MouseButtonReleased>(); mbr && mbr->button == sf::Mouse::Button::Left) {
 
 			if (Anubis::GUI_manager->Element_pressed == MapEditor::editor->_map) {
-				std::shared_ptr<GameObject> prefab = std::dynamic_pointer_cast<GameObject>(_object.lock());
+				std::shared_ptr<Prefabs::GameObject> prefab = std::dynamic_pointer_cast<Prefabs::GameObject>(_object.lock());
 				if (!prefab || !_isOnTerrain)
 					return;
 
@@ -614,7 +614,7 @@ namespace MapEditor {
 		);
 	}
 
-	sf::Vector2i CursorOnMap::getPlacementPosition(std::shared_ptr<GameObject> prefab) {
+	sf::Vector2i CursorOnMap::getPlacementPosition(std::shared_ptr<Prefabs::GameObject> prefab) {
 
 		// Where the model / sprite stands, relative to the object's position.
 		sf::Vector3f anchor = sf::Vector3f(0, MapEditor::editor->_map->getHeight(0, 0), 0);
@@ -900,7 +900,7 @@ namespace MapEditor {
 	// Fill: click in a hollow - the water spreads to the shore. A click on an existing water adds a new start point to it.
 	void CursorOnMap::useWaterFill() {
 
-		std::shared_ptr<WaterPrefab> prefab = std::dynamic_pointer_cast<WaterPrefab>(_object.lock());
+		std::shared_ptr<Prefabs::Water> prefab = std::dynamic_pointer_cast<Prefabs::Water>(_object.lock());
 
 		if (!prefab)
 			return;
@@ -968,7 +968,7 @@ namespace MapEditor {
 		_paintWater = nullptr;
 
 		std::shared_ptr<ToolsTerrain> tools = std::dynamic_pointer_cast<ToolsTerrain>(MapEditor::editor->_palette->_tools);
-		std::shared_ptr<WaterPrefab> prefab = std::dynamic_pointer_cast<WaterPrefab>(_object.lock());
+		std::shared_ptr<Prefabs::Water> prefab = std::dynamic_pointer_cast<Prefabs::Water>(_object.lock());
 
 		if (!tools || !prefab)
 			return;
@@ -1086,7 +1086,7 @@ namespace MapEditor {
 		_isDraggingWater = false;
 	}
 
-	void CursorOnMap::drawPlacementPreview(std::shared_ptr<GameObject> prefab) {
+	void CursorOnMap::drawPlacementPreview(std::shared_ptr<Prefabs::GameObject> prefab) {
 
 		std::shared_ptr<Anubis::Scene> scene = MapEditor::editor->_scene;
 		sf::Vector2i position = getPlacementPosition(prefab);
@@ -1182,7 +1182,7 @@ namespace MapEditor {
 			return;
 		}
 
-		if (std::shared_ptr<GameObject> prefab = std::dynamic_pointer_cast<GameObject>(_object.lock())) {
+		if (std::shared_ptr<Prefabs::GameObject> prefab = std::dynamic_pointer_cast<Prefabs::GameObject>(_object.lock())) {
 			drawPlacementPreview(prefab);
 			Anubis::render_window->resetGLStates();
 		}

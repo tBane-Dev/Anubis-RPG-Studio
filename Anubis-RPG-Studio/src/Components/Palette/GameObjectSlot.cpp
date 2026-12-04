@@ -22,7 +22,7 @@ void GameObjectSlot::setObject(std::shared_ptr<Object> object) {
 
 	_object = object;
 
-	std::shared_ptr<GameObject> prefab = std::dynamic_pointer_cast<GameObject>(_object.lock());
+	std::shared_ptr<Prefabs::GameObject> prefab = std::dynamic_pointer_cast<Prefabs::GameObject>(_object.lock());
 
 	if (!prefab) return;
 

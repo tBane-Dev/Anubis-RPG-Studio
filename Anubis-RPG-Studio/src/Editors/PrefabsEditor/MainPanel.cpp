@@ -5,8 +5,8 @@
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 #include "DebugLog.hpp"
-#include "Objects/Monster.hpp"
-#include "Objects/Nature.hpp"
+#include "Prefabs/Monster.hpp"
+#include "Prefabs/Nature.hpp"
 #include "PrefabsManager.hpp"
 
 namespace PrefabsEditor {
@@ -85,17 +85,17 @@ namespace PrefabsEditor {
 			if (!oldPrefab)
 				return;
 
-			std::shared_ptr<GameObject> prefab;
+			std::shared_ptr<Prefabs::GameObject> prefab;
 
 			if (_type->getText() == L"Monster") {
-				prefab = std::make_shared<MonsterPrefab>(
+				prefab = std::make_shared<Prefabs::Monster>(
 					_name->getText(),
 					4,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
 			else if (_type->getText() == L"Nature") {
-				prefab = std::make_shared<NaturePrefab>(
+				prefab = std::make_shared<Prefabs::Nature>(
 					_name->getText(),
 					Anubis::models_manager->getModel(_name->getText())
 				);
@@ -129,17 +129,17 @@ namespace PrefabsEditor {
 
 			
 
-			std::shared_ptr<GameObject> prefab;
+			std::shared_ptr<Prefabs::GameObject> prefab;
 
 			if (_type->getText() == L"Monster") {
-				prefab = std::make_shared<MonsterPrefab>(
+				prefab = std::make_shared<Prefabs::Monster>(
 					_name->getText(),
 					4,
 					Anubis::models_manager->getModel(_name->getText())
 				);
 			}
 			else if (_type->getText() == L"Nature") {
-				prefab = std::make_shared<NaturePrefab>(
+				prefab = std::make_shared<Prefabs::Nature>(
 					_name->getText(),
 					Anubis::models_manager->getModel(_name->getText())
 				);
@@ -169,7 +169,7 @@ namespace PrefabsEditor {
 				int objectID = editor->_palette->_slots->_selectedSlotId;
 				if (objectID >= 0) {
 
-					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<GameObject>();
+					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<Prefabs::GameObject>();
 
 					// rove from all places where this prefab is used
 					
@@ -188,13 +188,13 @@ namespace PrefabsEditor {
 					PrefabsEditor::editor->_palette->_slots->selectSlot(newID);
 					PrefabsEditor::editor->_palette->_slots->updateObjects();
 
-					editor->_object = std::weak_ptr<GameObject>();
+					editor->_object = std::weak_ptr<Prefabs::GameObject>();
 					editor->_main_panel->_name->setText(L"");
 					editor->_main_panel->_type->setText(L"");
 
 					if (newID >= 0) {
 						// load all stuff
-						std::shared_ptr<GameObject> newObject = std::dynamic_pointer_cast<GameObject>(PrefabsEditor::editor->_palette->_slots->_selectedSlot->_object.lock());
+						std::shared_ptr<Prefabs::GameObject> newObject = std::dynamic_pointer_cast<Prefabs::GameObject>(PrefabsEditor::editor->_palette->_slots->_selectedSlot->_object.lock());
 
 						editor->_object = newObject;
 
@@ -228,7 +228,7 @@ namespace PrefabsEditor {
 
 	bool MainPanel::edited() {
 
-		std::shared_ptr<GameObject> object = editor->_object.lock();
+		std::shared_ptr<Prefabs::GameObject> object = editor->_object.lock();
 
 		if (!object)
 			return false;

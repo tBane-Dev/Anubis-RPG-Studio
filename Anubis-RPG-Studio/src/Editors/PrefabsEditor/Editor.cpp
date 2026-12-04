@@ -14,7 +14,7 @@ namespace PrefabsEditor {
 		_title->setFillColor(basic_text_color);
 		_title->setPosition(sf::Vector2f(32, 48));
 
-		_object = std::weak_ptr<GameObject>();
+		_object = std::weak_ptr<Prefabs::GameObject>();
 	}
 
 	Editor::~Editor() {

@@ -55,14 +55,14 @@ namespace MapEditor {
 		~CursorOnMap();
 
 		void addToSelected(std::shared_ptr<PlacedGameObject> object, sf::Vector2i offset);
-		void removeFromSelected(std::shared_ptr<GameObject> object);
+		void removeFromSelected(std::shared_ptr<Prefabs::GameObject> object);
 
 		// Placement preview (translucent model of the prefab under the cursor).
 		std::shared_ptr<Anubis::Model3D> _previewModel;
-		std::weak_ptr<GameObject> _previewPrefab;
+		std::weak_ptr<Prefabs::GameObject> _previewPrefab;
 
 		sf::Vector2i getCursorTile();
-		sf::Vector2i getPlacementPosition(std::shared_ptr<GameObject> prefab);
+		sf::Vector2i getPlacementPosition(std::shared_ptr<Prefabs::GameObject> prefab);
 		bool isHeightTool();
 		void handleTerrainEvent(const sf::Event& event);
 		float getBrushRadius();
@@ -81,7 +81,7 @@ namespace MapEditor {
 		void startWaterDrag(std::shared_ptr<Water> clickedWater);
 		void dragWaters();
 		void endWaterDrag();
-		void drawPlacementPreview(std::shared_ptr<GameObject> prefab);
+		void drawPlacementPreview(std::shared_ptr<Prefabs::GameObject> prefab);
 
 		std::shared_ptr<PlacedGameObject> getObjectUnderCursor();
 		std::vector<std::shared_ptr<PlacedGameObject>> getObjectsInSelectionRect();

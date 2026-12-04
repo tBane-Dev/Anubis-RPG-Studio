@@ -48,7 +48,7 @@ namespace MapEditor {
 
 	// WATER ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-	Water::Water(int kind, float level) : PlacedGameObject(std::weak_ptr<GameObject>(), false) {
+	Water::Water(int kind, float level) : PlacedGameObject(std::weak_ptr<Prefabs::GameObject>(), false) {
 		_type = ObjectType::Water;
 		_kind = kind;
 		_level = level;

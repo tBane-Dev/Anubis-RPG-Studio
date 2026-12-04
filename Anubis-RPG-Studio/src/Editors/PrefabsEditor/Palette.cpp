@@ -84,7 +84,7 @@ namespace PrefabsEditor {
 				
 				_slots->selectSlot(selectedSlotId);
 
-				std::weak_ptr<GameObject> prefab = std::dynamic_pointer_cast<GameObject>(slot->_object.lock());
+				std::weak_ptr<Prefabs::GameObject> prefab = std::dynamic_pointer_cast<Prefabs::GameObject>(slot->_object.lock());
 				editor->_object = prefab;
 				
 				editor->_main_panel->_name->setText(prefab.lock()->_name);
@@ -105,8 +105,8 @@ namespace PrefabsEditor {
 
 		// add tooltips
 		for (auto& slot : _slots->_slots) {
-			if (std::dynamic_pointer_cast<GameObject>(slot->_object.lock())) {
-				slot->setTooltip(256.0f, std::dynamic_pointer_cast<GameObject>(slot->_object.lock())->getName(), L"");
+			if (std::dynamic_pointer_cast<Prefabs::GameObject>(slot->_object.lock())) {
+				slot->setTooltip(256.0f, std::dynamic_pointer_cast<Prefabs::GameObject>(slot->_object.lock())->getName(), L"");
 			}
 		}
 	}

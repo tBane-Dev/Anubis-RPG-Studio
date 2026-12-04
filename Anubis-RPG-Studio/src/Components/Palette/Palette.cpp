@@ -12,7 +12,7 @@
 namespace Components {
 
 	std::vector<std::shared_ptr<Terrain>> Palette::terrains;
-	std::vector<std::shared_ptr<WaterPrefab>> Palette::waters;
+	std::vector<std::shared_ptr<Prefabs::Water>> Palette::waters;
 
 	Palette::Palette() : Element() {
 
@@ -28,9 +28,9 @@ namespace Components {
 
 		if (Palette::waters.empty()) {
 			// category Waters: preview = rows of assets\tex\palette\waters.png (animated by the terrain2D shader)
-			Palette::waters.emplace_back(std::make_shared<WaterPrefab>(0, L"Ocean", sf::IntRect(sf::Vector2i(0, 0), sf::Vector2i(64, 64))));
-			Palette::waters.emplace_back(std::make_shared<WaterPrefab>(1, L"Swamp", sf::IntRect(sf::Vector2i(0, 64), sf::Vector2i(64, 64))));
-			Palette::waters.emplace_back(std::make_shared<WaterPrefab>(2, L"Lava", sf::IntRect(sf::Vector2i(0, 128), sf::Vector2i(64, 64))));
+			Palette::waters.emplace_back(std::make_shared<Prefabs::Water>(0, L"Ocean", sf::IntRect(sf::Vector2i(0, 0), sf::Vector2i(64, 64))));
+			Palette::waters.emplace_back(std::make_shared<Prefabs::Water>(1, L"Swamp", sf::IntRect(sf::Vector2i(0, 64), sf::Vector2i(64, 64))));
+			Palette::waters.emplace_back(std::make_shared<Prefabs::Water>(2, L"Lava", sf::IntRect(sf::Vector2i(0, 128), sf::Vector2i(64, 64))));
 		}
 
 		sf::Vector2i size;

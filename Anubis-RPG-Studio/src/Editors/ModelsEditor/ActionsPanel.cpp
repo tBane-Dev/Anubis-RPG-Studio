@@ -70,7 +70,7 @@ namespace ModelsEditor {
 			for (auto& chunk : MapEditor::editor->_map->_chunks) {
 				for (auto& object : chunk->_gameObjectsOnMap) {
 
-					std::shared_ptr<GameObject> prefab = object->_prefab.lock();
+					std::shared_ptr<Prefabs::GameObject> prefab = object->_prefab.lock();
 					if (!prefab || prefab->_model.lock() != oldModel) continue;
 
 					
@@ -116,7 +116,7 @@ namespace ModelsEditor {
 					continue;
 
 				if (MapEditor::editor->_cursor_on_map->_object.lock() == prefab)
-					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<GameObject>();
+					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<Prefabs::GameObject>();
 
 				MapEditor::editor->_cursor_on_map->removeFromSelected(prefab);
 				MapEditor::editor->_map->removeGameObjectsFromChunksByPrefab(prefab);

@@ -5,7 +5,7 @@
 #include "Theme.hpp"
 #include "ShadersManager.hpp"
 
-PlacedGameObject::PlacedGameObject(std::weak_ptr<GameObject> prefab, bool play) : Object() {
+PlacedGameObject::PlacedGameObject(std::weak_ptr<Prefabs::GameObject> prefab, bool play) : Object() {
 	_prefab = prefab;
 	_model = nullptr;
 
