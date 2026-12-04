@@ -19,6 +19,9 @@ namespace ModelsEditor {
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
+			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton.png"),
+			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_hover.png"),
+			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
 			sf::Vector2i(getPosition().x + (getSize().x - 192) / 2 - 104, getPosition().y + (getSize().y - 64) / 2 + 16)
 		);
@@ -28,10 +31,22 @@ namespace ModelsEditor {
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
+			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton.png"),
+			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_hover.png"),
+			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_press.png"),
 			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
 			sf::Vector2i(getPosition().x + (getSize().x - 192) / 2 + 104, getPosition().y + (getSize().y - 64) / 2 + 16)
 		);
 
+		_sphere->_onclick_func = [this]() {
+			_sphere->_isSelected = !_sphere->_isSelected;
+			_cuboid->_isSelected = false;
+			};
+
+		_cuboid->_onclick_func = [this]() {
+			_cuboid->_isSelected = !_cuboid->_isSelected;
+			_sphere->_isSelected = false;
+			};
 	}
 
 	CollidersPanel::~CollidersPanel() {

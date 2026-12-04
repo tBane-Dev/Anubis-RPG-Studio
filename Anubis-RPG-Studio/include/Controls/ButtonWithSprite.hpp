@@ -7,9 +7,31 @@ public:
 	std::shared_ptr<Texture> _texture;
 	std::shared_ptr<Texture> _hoverTexture;
 	std::shared_ptr<Texture> _pressTexture;
+
+	std::shared_ptr<Texture> _selectedTexture;
+	std::shared_ptr<Texture> _selectedHoverTexture;
+	std::shared_ptr<Texture> _selectedPressTexture;
+
 	std::shared_ptr<Texture> _inactiveTexture;
 
-	ButtonWithSprite(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> inactiveTexture = nullptr, sf::Vector2i position = sf::Vector2i(0, 0));
+	ButtonWithSprite(
+		std::shared_ptr<Texture> texture, 
+		std::shared_ptr<Texture> hoverTexture, 
+		std::shared_ptr<Texture> pressTexture, 
+		std::shared_ptr<Texture> inactiveTexture = nullptr, 
+		sf::Vector2i position = sf::Vector2i(0, 0)
+	);
+
+	ButtonWithSprite(
+		std::shared_ptr<Texture> texture, 
+		std::shared_ptr<Texture> hoverTexture, 
+		std::shared_ptr<Texture> pressTexture, 
+		std::shared_ptr<Texture> selectedTexture,
+		std::shared_ptr<Texture> selectedHoverTexture,
+		std::shared_ptr<Texture> selectedPressTexture,
+		std::shared_ptr<Texture> inactiveTexture = nullptr, 
+		sf::Vector2i position = sf::Vector2i(0, 0)
+	);
 	~ButtonWithSprite();
 
 	virtual void draw();

@@ -325,6 +325,9 @@ void TexturesManager::loadAllTextures() {
     texturePaths.push_back(L"assets\\tex\\editors_ui\\bottomButton.png");
     texturePaths.push_back(L"assets\\tex\\editors_ui\\bottomButton_hover.png");
     texturePaths.push_back(L"assets\\tex\\editors_ui\\bottomButton_press.png");
+    texturePaths.push_back(L"assets\\tex\\editors_ui\\selectedBottomButton.png");
+    texturePaths.push_back(L"assets\\tex\\editors_ui\\selectedBottomButton_hover.png");
+    texturePaths.push_back(L"assets\\tex\\editors_ui\\selectedBottomButton_press.png");
     texturePaths.push_back(L"assets\\tex\\editors_ui\\bottomButton_inactive.png");
 
     texturePaths.push_back(L"assets\\tex\\editors_ui\\mediumButton.png");
