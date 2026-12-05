@@ -179,13 +179,18 @@ namespace PrefabsEditor {
 				if (!object)
 					return;
 
-				int objectID = editor->_palette->_slots->_selectedSlotId;
-				if (objectID >= 0) {
+				int objectID = Anubis::prefabs_manager->getPrefabIndex(object);
+
+				if (objectID != -1) {
 
 					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<Prefabs::GameObject>();
 
 					// rove from all places where this prefab is used
 					
+					auto prefabs = Anubis::prefabs_manager->getPrefabs(object->_type);
+					int newID = (int)(std::find(prefabs.begin(), prefabs.end(), object) - prefabs.begin());
+					//DebugLog(L"find newID: " + std::to_wstring(newID) + L" / size: " + std::to_wstring(prefabs.size()));
+
 					MapEditor::editor->_cursor_on_map->removeFromSelected(object);
 					MapEditor::editor->_map->removeGameObjectsFromChunksByPrefab(object);
 					MapEditor::editor->_game_objects->removeGameObjectsByPrefab(object);
@@ -196,7 +201,6 @@ namespace PrefabsEditor {
 						PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->getCategoryIndex(object->_type));
 					else
 						PrefabsEditor::editor->_palette->loadAll(PrefabsEditor::editor->_palette->_categories->_selectedCategory);
-					int newID = objectID;
 					
 					if (newID >= Anubis::prefabs_manager->getPrefabs(PrefabsEditor::editor->_palette->_categories->_selectedType).size())
 						newID = Anubis::prefabs_manager->getPrefabs(PrefabsEditor::editor->_palette->_categories->_selectedType).size() - 1;
@@ -208,7 +212,7 @@ namespace PrefabsEditor {
 					editor->_main_panel->_name->setText(L"");
 					editor->_main_panel->_type->setText(L"");
 
-					if (newID >= 0) {
+					if (newID >= 0 && PrefabsEditor::editor->_palette->_slots->_selectedSlot) {
 						// load all stuff
 						std::shared_ptr<Prefabs::GameObject> newObject = std::dynamic_pointer_cast<Prefabs::GameObject>(PrefabsEditor::editor->_palette->_slots->_selectedSlot->_object.lock());
 

@@ -44,6 +44,19 @@ namespace Anubis {
         return nullptr;
     }
 
+    int PrefabsManager::getPrefabIndex(std::shared_ptr<Prefabs::GameObject> prefab) {
+        
+        int index = 0;
+        for (auto& p : _prefabs) {
+            if (p == prefab) {
+                return index;
+            }
+
+            index += 1;
+        }
+        return -1;
+    }
+
     std::vector<std::shared_ptr<Prefabs::GameObject>>& PrefabsManager::getAllPrefabs() {
         return _prefabs;
     }

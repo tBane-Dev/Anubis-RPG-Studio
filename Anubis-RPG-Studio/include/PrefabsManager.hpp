@@ -15,6 +15,7 @@ namespace Anubis {
         void addPrefab(std::shared_ptr<Prefabs::GameObject> prefab);
         void removePrefab(std::weak_ptr<Prefabs::GameObject> prefab);
         std::shared_ptr<Prefabs::GameObject> getPrefab(std::wstring name);
+        int getPrefabIndex(std::shared_ptr<Prefabs::GameObject> prefab);
         std::vector<std::shared_ptr<Prefabs::GameObject>>& getAllPrefabs();
         std::vector<std::shared_ptr<Prefabs::GameObject>> getPrefabs(ObjectType type);
         void replacePrefab(std::shared_ptr<Prefabs::GameObject> oldPrefab, std::shared_ptr<Prefabs::GameObject> newPrefab);
