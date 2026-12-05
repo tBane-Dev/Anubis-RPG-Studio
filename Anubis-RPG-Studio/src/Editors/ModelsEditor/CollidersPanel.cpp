@@ -3,6 +3,8 @@
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 #include "DebugLog.hpp"
+#include "3D/Colliders/SphereCollider.hpp"
+#include "3D/Colliders/CuboidCollider.hpp"
 
 namespace ModelsEditor {
 
@@ -39,14 +41,41 @@ namespace ModelsEditor {
 		);
 
 		_sphere->_onclick_func = [this]() {
+
 			_sphere->_isSelected = !_sphere->_isSelected;
 			_cuboid->_isSelected = false;
-			};
+
+			std::shared_ptr<PreviewPanel> preview = ModelsEditor::editor->_preview_panel;
+			if (!_sphere->_isSelected) {
+				preview->_newCollider = nullptr;
+				return;
+			}
+
+			if (preview->_model && (preview->_newCollider == nullptr || preview->_newCollider->_type != Anubis::ColliderType::Sphere)) {
+				std::shared_ptr<Anubis::SphereCollider> sphere = std::make_shared<Anubis::SphereCollider>();
+				sphere->_radius = preview->_model->getRadius() * 0.5f;
+				preview->_newCollider = sphere;
+			}
+		};
 
 		_cuboid->_onclick_func = [this]() {
 			_cuboid->_isSelected = !_cuboid->_isSelected;
 			_sphere->_isSelected = false;
-			};
+
+			std::shared_ptr<PreviewPanel> preview = ModelsEditor::editor->_preview_panel;
+			if (!_cuboid->_isSelected) {
+				preview->_newCollider = nullptr;
+				return;
+			}
+
+			if (preview->_model && (preview->_newCollider == nullptr || preview->_newCollider->_type != Anubis::ColliderType::Cuboid)) {
+				std::shared_ptr<Anubis::CuboidCollider> cuboid = std::make_shared<Anubis::CuboidCollider>();
+				cuboid->_size.x = preview->_model->getRadius() * 0.5f;
+				cuboid->_size.y = preview->_model->getRadius() * 0.5f;
+				cuboid->_size.z = preview->_model->getRadius() * 0.5f;
+				preview->_newCollider = cuboid;
+			}
+		};
 	}
 
 	CollidersPanel::~CollidersPanel() {

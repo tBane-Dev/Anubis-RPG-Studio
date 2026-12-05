@@ -1169,14 +1169,14 @@ namespace Anubis {
 		}
 
 		if (!_cameraCanMove) {
-			// if camera cant move then click any button do rotate
-			if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>(); pressed && (pressed->button == sf::Mouse::Button::Left || pressed->button == sf::Mouse::Button::Middle)) {
+
+			if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>(); pressed && pressed->button == sf::Mouse::Button::Middle) {
 				_lastCameraMouse = pressed->position;
 				_isPressedMiddle = true;
 				return;
 			}
 
-			if (const auto* released = event.getIf<sf::Event::MouseButtonReleased>(); released && (released->button == sf::Mouse::Button::Left || released->button == sf::Mouse::Button::Middle)) {
+			if (const auto* released = event.getIf<sf::Event::MouseButtonReleased>(); released && released->button == sf::Mouse::Button::Middle) {
 				_isPressedMiddle = false;
 				return;
 			}

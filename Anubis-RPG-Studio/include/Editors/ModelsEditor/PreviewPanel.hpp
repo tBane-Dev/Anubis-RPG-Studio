@@ -5,6 +5,7 @@
 #include "Controls/ButtonWithTextAndSprite.hpp"
 #include "3D/Scene.hpp"
 #include "3D/Model3D.hpp"
+#include "3D/Colliders/Collider.hpp"
 
 namespace ModelsEditor {
 	class PreviewPanel : public Components::Panel {
@@ -18,12 +19,18 @@ namespace ModelsEditor {
 		std::shared_ptr<Anubis::Scene> _scene;
 		std::shared_ptr<Anubis::Model3D> _model;
 
+		sf::Vector2i _lastMousePosition;
+		std::shared_ptr<Anubis::Collider> _newCollider;
+
 		PreviewPanel(sf::Vector2i margin);
 		~PreviewPanel();
 
 		void loadModel(std::shared_ptr<Anubis::Model3D> model);
 		void drawModel();
 		void setTextInputsRange();
+
+		void drawColliders();
+		void drawNewColider();
 
 		void cursorHover();
 		void handleEvent(const sf::Event& event);

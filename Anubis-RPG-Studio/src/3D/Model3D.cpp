@@ -283,6 +283,10 @@ namespace Anubis {
 		return applyAnimationPose();
 	}
 
+	void Model3D::addCollider(std::shared_ptr<Collider> collider) {
+		_colliders.push_back(collider);
+	}
+
 	float Model3D::getRadius() {
 		float radius = 0.0f;
 

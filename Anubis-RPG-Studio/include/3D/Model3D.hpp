@@ -7,6 +7,7 @@
 #include "3D/Animation3D.hpp"
 #include "TexturesManager.hpp"
 #include "JsonReader.hpp"
+#include "3D/Colliders/Collider.hpp"
 
 namespace Anubis {
 
@@ -47,6 +48,8 @@ namespace Anubis {
 		sf::Vector2f offset;
 		sf::Vector2f _lastRotationMouse;
 
+		std::vector<std::shared_ptr<Collider>> _colliders;
+
 		Model3D();
 		Model3D(std::wstring name, sf::Vector3f position = sf::Vector3f(0.0f, 0.0f, 0.0f), Quaternion rotation = Quaternion(1.0f, 0.0f, 0.0f, 0.0f), float scale = 1.0f);
 		Model3D(const Model3D& other);
@@ -61,6 +64,7 @@ namespace Anubis {
 		bool updateAnimation(float deltaSeconds);
 		bool applyAnimationPose();
 
+		void addCollider(std::shared_ptr<Collider> collider);
 		float getRadius();
 
 		void handleEvent(const sf::Event& event);

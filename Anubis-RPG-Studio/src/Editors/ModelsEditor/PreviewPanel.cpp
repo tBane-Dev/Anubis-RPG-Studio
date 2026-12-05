@@ -8,6 +8,9 @@
 #include "ShadersManager.hpp"
 #include "Cursor.hpp"
 #include "SFML/OpenGL.hpp"
+#include "3D/Colliders/Collider.hpp"
+#include "3D/Colliders/SphereCollider.hpp"
+#include "3D/Colliders/CuboidCollider.hpp"
 
 namespace ModelsEditor {
 
@@ -30,6 +33,10 @@ namespace ModelsEditor {
 		_scene->_viewport = _scenePixelRect;
 
 		loadModel(nullptr);
+
+		_lastMousePosition = sf::Vector2i(-1, -1);
+
+		_newCollider = nullptr;
 	}
 
 	PreviewPanel::~PreviewPanel() {
@@ -189,12 +196,100 @@ namespace ModelsEditor {
 		_scene->setCamera();
 		_scene->draw();
 
-		glDisable(GL_SCISSOR_TEST);
-		Anubis::render_window->resetGLStates();
+		
+
+		drawColliders();
 	}
 
 	void PreviewPanel::setTextInputsRange() {
 
+	}
+
+	void PreviewPanel::drawColliders() {
+		if (!_model)
+			return;
+
+		sf::Shader::bind(nullptr);
+		glDisable(GL_DEPTH_TEST);
+		glDisable(GL_TEXTURE_2D);
+		glLineWidth(2.0f);
+		glColor3f(0.2f, 1.0f, 0.2f);
+
+		glMatrixMode(GL_MODELVIEW);
+		glPushMatrix();
+		glTranslatef(_model->_position.x, _model->_position.y, _model->_position.z);
+
+		std::array<float, 16> rotation = _model->_rotation.matrix();
+		glMultMatrixf(rotation.data());
+		glScalef(_model->_scale, _model->_scale, _model->_scale);
+
+		glBegin(GL_LINES);
+		for (auto& collider : _model->_colliders) {
+			std::vector<sf::Vector3f> lines = collider->getLines();
+			for (auto& point : lines)
+				glVertex3f(point.x, point.y, point.z);
+		}
+		glEnd();
+
+		glPopMatrix();
+		glEnable(GL_DEPTH_TEST);
+	}
+	
+	void PreviewPanel::drawNewColider() {
+		if (_newCollider) {
+
+			if (!_model)
+				return;
+
+			sf::Vector2i mousePosition = Cursors::cursor->_position;
+
+			if (_newCollider && mousePosition != _lastMousePosition) {
+				
+				_lastMousePosition = mousePosition;
+
+				sf::Vector3f origin, dir;
+
+				if (_scenePixelRect.contains(mousePosition) && _scene->screenToRay(mousePosition, origin, dir)) {
+					float depth = 1.0f;
+					glReadPixels(mousePosition.x, (int)Anubis::render_window->getSize().y - mousePosition.y - 1, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
+
+					sf::Vector3f hit;
+					if (!_scene->unprojectDepth(mousePosition, depth, hit)) {
+						std::array<float, 16> m = _scene->_camera->_rotation.matrix();
+						sf::Vector3f normal(m[2], m[6], m[10]);
+						float t = (_model->_position - origin).dot(normal) / dir.dot(normal);
+						hit = origin + dir * t;
+					}
+
+					_newCollider->_position = (hit - _model->_position) / _model->_scale;
+				}
+			}
+
+			sf::Shader::bind(nullptr);
+			glDisable(GL_DEPTH_TEST);
+			glDisable(GL_TEXTURE_2D);
+			glLineWidth(2.0f);
+			glColor3f(0.2f, 1.0f, 0.2f);
+
+			glMatrixMode(GL_MODELVIEW);
+			glPushMatrix();
+			glTranslatef(_model->_position.x, _model->_position.y, _model->_position.z);
+
+			std::array<float, 16> rotation = _model->_rotation.matrix();
+			glMultMatrixf(rotation.data());
+			glScalef(_model->_scale, _model->_scale, _model->_scale);
+
+			std::vector<sf::Vector3f> lines = _newCollider->getLines();
+
+			glColor3f(1.0f, 1.0f, 0.2f);
+			glBegin(GL_LINES);
+			for (auto& point : lines)
+				glVertex3f(point.x, point.y, point.z);
+			glEnd();
+
+			glPopMatrix();
+			glEnable(GL_DEPTH_TEST);
+		}
 	}
 
 	void PreviewPanel::cursorHover() {
@@ -207,12 +302,67 @@ namespace ModelsEditor {
 	void PreviewPanel::handleEvent(const sf::Event& event) {
 		Components::Panel::handleEvent(event);
 
-		
 		_scene->handleEvent(event);
 
+		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Left) {
+			if (_model && _newCollider && _scenePixelRect.contains(Cursors::cursor->_position)) {
+				_model->addCollider(_newCollider);
+				_newCollider = nullptr;
+				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
+				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
+			}
+		}
+
+		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Right) {
+			if (_newCollider) {
+				_newCollider = nullptr;
+				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
+				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
+			}
+		}
+
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Enter || kp->code == sf::Keyboard::Key::Space)) {
+			if (_model && _newCollider) {
+				_model->addCollider(_newCollider);
+				_newCollider = nullptr;
+				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
+				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
+			}
+		}
+
+
 	}
+
 	void PreviewPanel::update() {
 		Components::Panel::update();
+
+		if (_newCollider) {
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
+				_newCollider->_position.y += 0.001f;
+			}
+
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
+				_newCollider->_position.y -= 0.001f;
+			}
+
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
+				_newCollider->_position.x -= 0.001f;
+			}
+
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
+				_newCollider->_position.x += 0.001f;
+			}
+
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)) {
+				_newCollider->_position.z -= 0.001f;
+			}
+
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E)) {
+				_newCollider->_position.z += 0.001f;
+			}
+
+		}
+		
 
 		_scene->update();
 
@@ -239,5 +389,11 @@ namespace ModelsEditor {
 
 		// draw model
 		drawModel();
+
+		// draw new Collider
+		drawNewColider();
+
+		glDisable(GL_SCISSOR_TEST);
+		Anubis::render_window->resetGLStates();
 	}
 }
