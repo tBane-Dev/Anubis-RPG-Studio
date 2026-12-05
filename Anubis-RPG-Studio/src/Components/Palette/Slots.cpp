@@ -128,6 +128,9 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 	std::shared_ptr<Texture> slotTexture;
 	std::shared_ptr<Texture> slotHoverTexture;
 	std::shared_ptr<Texture> slotPressTexture;
+	std::shared_ptr<Texture> slotSelectedTexture;
+	std::shared_ptr<Texture> slotSelectedHoverTexture;
+	std::shared_ptr<Texture> slotSelectedPressTexture;
 	std::shared_ptr<Texture> slotInactiveTexture;
 
 	if(isBigSlots()) {
@@ -135,6 +138,9 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 		slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160.png");
 		slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_hover.png");
 		slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_press.png");
+		slotSelectedTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160.png");
+		slotSelectedHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_hover.png");
+		slotSelectedPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_press.png");
 		slotInactiveTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_inactive.png");
 	}
 	else {
@@ -142,6 +148,9 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 		slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80.png");
 		slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_hover.png");
 		slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_press.png");
+		slotSelectedTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80.png");
+		slotSelectedHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_hover.png");
+		slotSelectedPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_press.png");
 		slotInactiveTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_inactive.png");
 	}
 
@@ -155,6 +164,9 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 					slotTexture,
 					slotHoverTexture,
 					slotPressTexture,
+					slotSelectedTexture,
+					slotSelectedHoverTexture,
+					slotSelectedPressTexture,
 					slotInactiveTexture,
 					position
 				));
@@ -165,6 +177,9 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 					slotTexture,
 					slotHoverTexture,
 					slotPressTexture,
+					slotSelectedTexture,
+					slotSelectedHoverTexture,
+					slotSelectedPressTexture,
 					slotInactiveTexture,
 					position
 				));
@@ -373,30 +388,7 @@ void Slots::setFunction(std::function<void(std::shared_ptr<Slot> slot, int selec
 void Slots::selectSlot(int selectedSlotId) {
 
 	if (_selectedSlot != nullptr) {
-
-		std::shared_ptr<Texture> slotTexture;
-		std::shared_ptr<Texture> slotHoverTexture;
-		std::shared_ptr<Texture> slotPressTexture;
-		std::shared_ptr<Texture> slotInactiveTexture;
-
-		if (isBigSlots()) {
-			_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 3 * 160) / 4;
-			slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160.png");
-			slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_hover.png");
-			slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_press.png");
-			slotInactiveTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_inactive.png");
-		}
-		else {
-			_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 6 * 80) / 7;
-			slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80.png");
-			slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_hover.png");
-			slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_press.png");
-			slotInactiveTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_inactive.png");
-		}
-
-		_selectedSlot->_texture = slotTexture;
-		_selectedSlot->_hoverTexture = slotHoverTexture;
-		_selectedSlot->_pressTexture = slotPressTexture;
+		_selectedSlot->_isSelected = false;
 	}
 
 	_selectedSlotId = selectedSlotId;
@@ -423,27 +415,7 @@ void Slots::selectSlot(int selectedSlotId) {
 	_selectedSlot = _slots[localSlotId];
 
 	if (_selectedSlot != nullptr) {
-
-		std::shared_ptr<Texture> slotTexture;
-		std::shared_ptr<Texture> slotHoverTexture;
-		std::shared_ptr<Texture> slotPressTexture;
-
-		if (isBigSlots()) {
-			_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 3 * 160) / 4;
-			slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160.png");
-			slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_hover.png");
-			slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_press.png");
-		}
-		else {
-			_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 6 * 80) / 7;
-			slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80.png");
-			slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_hover.png");
-			slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_press.png");
-		}
-
-		_selectedSlot->_texture = slotTexture;
-		_selectedSlot->_hoverTexture = slotHoverTexture;
-		_selectedSlot->_pressTexture = slotPressTexture;
+		_selectedSlot->_isSelected = true;
 	}
 }
 

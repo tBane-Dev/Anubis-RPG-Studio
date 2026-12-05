@@ -5,7 +5,7 @@
 #include "Time.hpp"
 #include "RenderWindow.hpp"
 
-TerrainSlot::TerrainSlot(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position) : Slot(texture, hoverTexture, pressTexture, inactiveTexture, position) {
+TerrainSlot::TerrainSlot(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position) : Slot(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, inactiveTexture, position) {
 }
 
 TerrainSlot::~TerrainSlot() {

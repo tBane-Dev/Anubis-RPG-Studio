@@ -15,7 +15,16 @@ public:
 	std::shared_ptr<Anubis::Model3D> _model;
 	float _modelRadius;
 
-	GameObjectSlot(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position = sf::Vector2i(0, 0));
+	GameObjectSlot(
+		std::shared_ptr<Texture> texture, 
+		std::shared_ptr<Texture> hoverTexture, 
+		std::shared_ptr<Texture> pressTexture, 
+		std::shared_ptr<Texture> selectedTexture,
+		std::shared_ptr<Texture> selectedHoverTexture,
+		std::shared_ptr<Texture> selectedPressTexture,
+		std::shared_ptr<Texture> inactiveTexture, 
+		sf::Vector2i position = sf::Vector2i(0, 0)
+	);
 	~GameObjectSlot();
 
 	virtual void setObject(std::shared_ptr<Object> object);\
