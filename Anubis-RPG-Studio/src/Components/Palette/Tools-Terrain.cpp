@@ -4,7 +4,7 @@
 #include "DebugLog.hpp"
 #include <algorithm>
 
-ToolTerrainButton::ToolTerrainButton(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> toolTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, nullptr, position) {
+ToolTerrainButton::ToolTerrainButton(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> toolTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
 	_toolTexture = toolTexture;
 }
 
@@ -67,8 +67,8 @@ ToolsTerrain::~ToolsTerrain() {
 
 }
 
-void ToolsTerrain::addTool(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> toolTexture, std::function<void()> function) {
-	std::shared_ptr<ToolTerrainButton> toolButton = std::make_shared<ToolTerrainButton>(texture, hoverTexture, pressTexture, toolTexture);
+void ToolsTerrain::addTool(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> toolTexture, std::function<void()> function) {
+	std::shared_ptr<ToolTerrainButton> toolButton = std::make_shared<ToolTerrainButton>(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, toolTexture);
 	toolButton->_onclick_func = function;
 	_tools.push_back(toolButton);
 }
@@ -76,9 +76,7 @@ void ToolsTerrain::addTool(std::shared_ptr<Texture> texture, std::shared_ptr<Tex
 void ToolsTerrain::setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrainType type) {
 
 	if (_selectedTool) {
-		_selectedTool->_texture = textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png");
-		_selectedTool->_hoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png");
-		_selectedTool->_pressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png");
+		_selectedTool->_isSelected - false;
 	}
 
 	_selectedTool = button;
@@ -89,9 +87,7 @@ void ToolsTerrain::setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrai
 	}
 
 	if (_selectedTool) {
-		_selectedTool->_texture = textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png");
-		_selectedTool->_hoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png");
-		_selectedTool->_pressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png");
+		_selectedTool->_isSelected = true;
 	}
 }
 

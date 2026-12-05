@@ -107,6 +107,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
 				[this, t]() { t->setTool(t->_tools[0], ToolTerrainType::None); }
 			);
@@ -115,6 +118,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\circle.png"),
 				[this, t]() {
 					t->setTool(t->_tools[1], ToolTerrainType::Circle);
@@ -131,6 +137,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\rect.png"),
 				[this, t]() { t->setTool(
 					t->_tools[2], ToolTerrainType::Rect);
@@ -148,6 +157,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
@@ -156,6 +168,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
@@ -164,6 +179,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\raise.png"),
 				[this, t]() { t->setTool(t->_tools[5], ToolTerrainType::Raise); }
 			);
@@ -172,6 +190,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\lower.png"),
 				[this, t]() { t->setTool(t->_tools[6], ToolTerrainType::Lower); }
 			);
@@ -180,6 +201,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\smooth.png"),
 				[this, t]() { t->setTool(t->_tools[7], ToolTerrainType::Smooth); }
 			);
@@ -188,6 +212,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\flatten.png"),
 				[this, t]() { t->setTool(t->_tools[8], ToolTerrainType::Flatten); }
 			);
@@ -196,6 +223,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\slope.png"),
 				[this, t]() { t->setTool(t->_tools[9], ToolTerrainType::Slope); }
 			);
@@ -211,6 +241,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
 				[this, t]() {
 					// cursor without a kind of water - waters can be selected and their level changed
@@ -224,6 +257,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\fill.png"),
 				[this, t]() { t->setTool(t->_tools[1], ToolTerrainType::WaterFill); selectFirstSlot(); }
 			);
@@ -232,6 +268,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\water_brush.png"),
 				[this, t]() { t->setTool(t->_tools[2], ToolTerrainType::WaterBrush); selectFirstSlot(); }
 			);
@@ -240,6 +279,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\eraser.png"),
 				[this, t]() { t->setTool(t->_tools[3], ToolTerrainType::WaterEraser); selectFirstSlot(); }
 			);
@@ -248,6 +290,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\seabed.png"),
 				[this, t]() { t->setTool(t->_tools[4], ToolTerrainType::WaterSeabed); }
 			);
@@ -256,6 +301,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
@@ -264,6 +312,9 @@ namespace MapEditor {
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);

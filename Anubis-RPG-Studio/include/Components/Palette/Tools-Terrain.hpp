@@ -9,7 +9,16 @@ class ToolTerrainButton : public ButtonWithSprite {
 public:
 	std::shared_ptr<Texture> _toolTexture;
 
-	ToolTerrainButton(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> toolTexture, sf::Vector2i position = sf::Vector2i(0, 0));
+	ToolTerrainButton(
+		std::shared_ptr<Texture> texture, 
+		std::shared_ptr<Texture> hoverTexture, 
+		std::shared_ptr<Texture> pressTexture, 
+		std::shared_ptr<Texture> selectedTexture, 
+		std::shared_ptr<Texture> selectedHoverTexture, 
+		std::shared_ptr<Texture> selectedPressTexture, 
+		std::shared_ptr<Texture> toolTexture, 
+		sf::Vector2i position = sf::Vector2i(0, 0)
+	);
 	~ToolTerrainButton();
 
 	void cursorHover();
@@ -31,7 +40,16 @@ public:
 	ToolsTerrain();
 	~ToolsTerrain();
 
-	void addTool(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> toolTexture, std::function<void()> function);
+	void addTool(
+		std::shared_ptr<Texture> texture, 
+		std::shared_ptr<Texture> hoverTexture, 
+		std::shared_ptr<Texture> pressTexture, 
+		std::shared_ptr<Texture> selectedTexture, 
+		std::shared_ptr<Texture> selectedHoverTexture, 
+		std::shared_ptr<Texture> selectedPressTexture, 
+		std::shared_ptr<Texture> toolTexture, 
+		std::function<void()> function
+	);
 	void setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrainType type);
 	void setPage(int page);
 	bool isOnPage(int toolIndex);
