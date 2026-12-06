@@ -20,7 +20,8 @@ namespace ModelsEditor {
 		std::shared_ptr<Anubis::Model3D> _model;
 
 		sf::Vector2i _lastMousePosition;
-		std::shared_ptr<Anubis::Collider> _newCollider;
+		std::shared_ptr<Anubis::Collider> _selectedCollider;
+		bool _selectedColliderIsMoving;
 
 		PreviewPanel(sf::Vector2i margin);
 		~PreviewPanel();
@@ -29,7 +30,9 @@ namespace ModelsEditor {
 		void drawModel();
 		void setTextInputsRange();
 
-		void drawNewColider();
+		void setCameraAngle(float yAngle);
+
+		void drawSelectedColider();
 
 		void cursorHover();
 		void handleEvent(const sf::Event& event);

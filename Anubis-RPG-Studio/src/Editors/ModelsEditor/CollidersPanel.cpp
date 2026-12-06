@@ -47,15 +47,15 @@ namespace ModelsEditor {
 
 			std::shared_ptr<PreviewPanel> preview = ModelsEditor::editor->_preview_panel;
 			if (!_sphere->_isSelected) {
-				preview->_newCollider = nullptr;
+				preview->_selectedCollider = nullptr;
 				return;
 			}
 
-			if (preview->_model && (preview->_newCollider == nullptr || preview->_newCollider->_type != Anubis::ColliderType::Sphere)) {
+			if (preview->_model && (preview->_selectedCollider == nullptr || preview->_selectedCollider->_type != Anubis::ColliderType::Sphere)) {
 				std::shared_ptr<Anubis::SphereCollider> sphere = std::make_shared<Anubis::SphereCollider>();
 				float r = preview->_model->getRadius() * 0.5f;
 				sphere->_radius = sf::Vector3f(r, r, r);
-				preview->_newCollider = sphere;
+				preview->_selectedCollider = sphere;
 			}
 		};
 
@@ -65,16 +65,16 @@ namespace ModelsEditor {
 
 			std::shared_ptr<PreviewPanel> preview = ModelsEditor::editor->_preview_panel;
 			if (!_cuboid->_isSelected) {
-				preview->_newCollider = nullptr;
+				preview->_selectedCollider = nullptr;
 				return;
 			}
 
-			if (preview->_model && (preview->_newCollider == nullptr || preview->_newCollider->_type != Anubis::ColliderType::Cuboid)) {
+			if (preview->_model && (preview->_selectedCollider == nullptr || preview->_selectedCollider->_type != Anubis::ColliderType::Cuboid)) {
 				std::shared_ptr<Anubis::CuboidCollider> cuboid = std::make_shared<Anubis::CuboidCollider>();
 				cuboid->_size.x = preview->_model->getRadius() * 0.5f;
 				cuboid->_size.y = preview->_model->getRadius() * 0.5f;
 				cuboid->_size.z = preview->_model->getRadius() * 0.5f;
-				preview->_newCollider = cuboid;
+				preview->_selectedCollider = cuboid;
 			}
 		};
 	}
@@ -88,7 +88,7 @@ namespace ModelsEditor {
 	}
 
 	void CollidersPanel::cursorHover() {
-		Components::Panel::cursorHover();
+		Components::Panel::cursorHover(); 
 
 		_sphere->cursorHover();
 		_cuboid->cursorHover();

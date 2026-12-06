@@ -28,7 +28,8 @@ namespace ModelsEditor {
 		_scene->setCameraCanMove(false);
 		_scene->setRenderColliders(Anubis::RenderCollidersType::Wireframe);
 		_scene->setRenderSkeletons(false);
-		
+		_scene->setSelectingModels(false);
+		_scene->setSelectingColliders(true);
  
 		sf::Vector2i topLeft = Anubis::render_window->mapCoordsToPixel(sf::Vector2f(_sceneRect.position));
 		sf::Vector2i bottomRight = Anubis::render_window->mapCoordsToPixel(sf::Vector2f(_sceneRect.position + _sceneRect.size));
@@ -39,7 +40,8 @@ namespace ModelsEditor {
 
 		_lastMousePosition = sf::Vector2i(-1, -1);
 
-		_newCollider = nullptr;
+		_selectedCollider = nullptr;
+		_selectedColliderIsMoving = false;
 	}
 
 	PreviewPanel::~PreviewPanel() {
@@ -205,41 +207,27 @@ namespace ModelsEditor {
 
 	}
 
-	void PreviewPanel::drawNewColider() {
-		if (_newCollider) {
+	void PreviewPanel::setCameraAngle(float yAngle) {
+		_scene->_cameraYAngle = yAngle;
+		_scene->updateCameraRotation();
+
+		std::array<float, 16> m = _scene->_camera->_rotation.matrix();
+		float distance = _scene->_cameraRadius / _scene->_cameraZoom;
+
+		_scene->_camera->_position = sf::Vector3f(m[2], m[6], m[10]) * distance;
+	}
+
+	void PreviewPanel::drawSelectedColider() {
+		if (_selectedCollider) {
 
 			if (!_model)
 				return;
-
-			sf::Vector2i mousePosition = Cursors::cursor->_position;
-
-			if (_newCollider && mousePosition != _lastMousePosition) {
-				
-				_lastMousePosition = mousePosition;
-
-				sf::Vector3f origin, dir;
-
-				if (_scenePixelRect.contains(mousePosition) && _scene->screenToRay(mousePosition, origin, dir)) {
-					float depth = 1.0f;
-					glReadPixels(mousePosition.x, (int)Anubis::render_window->getSize().y - mousePosition.y - 1, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
-
-					sf::Vector3f hit;
-					if (!_scene->unprojectDepth(mousePosition, depth, hit)) {
-						std::array<float, 16> m = _scene->_camera->_rotation.matrix();
-						sf::Vector3f normal(m[2], m[6], m[10]);
-						float t = (_model->_position - origin).dot(normal) / dir.dot(normal);
-						hit = origin + dir * t;
-					}
-
-					_newCollider->_position = (hit - _model->_position) / _model->_scale;
-				}
-			}
 
 			sf::Shader::bind(nullptr);
 			glDisable(GL_DEPTH_TEST);
 			glDisable(GL_TEXTURE_2D);
 			glLineWidth(2.0f);
-			glColor3f(0.2f, 1.0f, 0.2f);
+			glColor4f(0.2f, 1.0f, 0.2f, 0.35f);
 
 			glMatrixMode(GL_MODELVIEW);
 			glPushMatrix();
@@ -249,9 +237,21 @@ namespace ModelsEditor {
 			glMultMatrixf(rotation.data());
 			glScalef(_model->_scale, _model->_scale, _model->_scale);
 
-			std::vector<sf::Vector3f> lines = _newCollider->getLines();
+			glEnable(GL_BLEND);
+			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-			glColor3f(1.0f, 1.0f, 0.2f);
+			glBegin(GL_TRIANGLES);
+			glColor4f(0.2f, 1.0f, 0.2f, 0.35f);
+			std::vector<sf::Vector3f> triangles = _selectedCollider->getTriangles();
+			for (auto& point : triangles)
+				glVertex3f(point.x, point.y, point.z);
+			glEnd();
+
+			glDisable(GL_BLEND);
+
+			std::vector<sf::Vector3f> lines = _selectedCollider->getLines();
+
+			glColor4f(0.2f, 1.0f, 0.2f, 1.0f);
 			glBegin(GL_LINES);
 			for (auto& point : lines)
 				glVertex3f(point.x, point.y, point.z);
@@ -261,6 +261,8 @@ namespace ModelsEditor {
 			glEnable(GL_DEPTH_TEST);
 		}
 	}
+
+	
 
 	void PreviewPanel::cursorHover() {
 		Components::Panel::cursorHover();
@@ -274,72 +276,124 @@ namespace ModelsEditor {
 		_scene->handleEvent(event);
 
 		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Left) {
-			if (_model && _newCollider && _scenePixelRect.contains(Cursors::cursor->_position)) {
-				_model->addCollider(_newCollider);
-				_newCollider = nullptr;
+			if (_model && _selectedCollider && _scenePixelRect.contains(Cursors::cursor->_position)) {
+				if(std::find(_model->_colliders.begin(), _model->_colliders.end(), _selectedCollider) == _model->_colliders.end())
+					_model->addCollider(_selectedCollider);
+				_selectedCollider = nullptr;
 				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
 				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
 			}
 		}
 
 		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Right) {
-			if (_newCollider) {
-				_newCollider = nullptr;
+			if (_selectedCollider) {
+				_selectedCollider = nullptr;
 				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
 				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
 			}
 		}
 
 		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Enter || kp->code == sf::Keyboard::Key::Space)) {
-			if (_model && _newCollider) {
-				_model->addCollider(_newCollider);
-				_newCollider = nullptr;
+			if (_model && _selectedCollider) {
+				if (std::find(_model->_colliders.begin(), _model->_colliders.end(), _selectedCollider) == _model->_colliders.end())
+					_model->addCollider(_selectedCollider);
+				_selectedCollider = nullptr;
 				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
 				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
 			}
 		}
 
-		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Escape || kp->code == sf::Keyboard::Key::Delete)) {
-			if (_model && _newCollider) {
-				_newCollider = nullptr;
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Escape) {
+			if (_model && _selectedCollider) {
+				if (std::find(_model->_colliders.begin(), _model->_colliders.end(), _selectedCollider) == _model->_colliders.end())
+					_model->addCollider(_selectedCollider);
+				_selectedCollider = nullptr;
 				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
 				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
 			}
 		}
 
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Delete) {
+			if (_model && _selectedCollider) {
+				std::erase(_model->_colliders, _selectedCollider);
+				_selectedCollider = nullptr;
+				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
+				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
 
+			}
+		}
+
+		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Left) {
+			
+			_selectedCollider = _scene->_hoveredCollider;
+
+			if (_selectedCollider) {
+				_selectedColliderIsMoving = true;
+			}
+		}
+
+		if (const auto* mr = event.getIf<sf::Event::MouseButtonReleased>(); mr && mr->button == sf::Mouse::Button::Left) {
+			_selectedColliderIsMoving = false;
+		}
+
+		// reset collider position
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Num0 || kp->code == sf::Keyboard::Key::Numpad0) && _selectedCollider) _selectedCollider->_position = sf::Vector3f(0,0,0);
+
+		// directions of camera
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Num1 || kp->code == sf::Keyboard::Key::Numpad1)) setCameraAngle(0.0f);
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Num2 || kp->code == sf::Keyboard::Key::Numpad2)) setCameraAngle(90.0f);
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Num3 || kp->code == sf::Keyboard::Key::Numpad3)) setCameraAngle(180.0f);
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Num4 || kp->code == sf::Keyboard::Key::Numpad4)) setCameraAngle(270.0f);
 	}
 
 	void PreviewPanel::update() {
 		Components::Panel::update();
 
-		if (_newCollider) {
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)) {
-				_newCollider->_position.y += 0.001f;
-			}
+		if (_selectedCollider) {
+			std::array<float, 16> m = _scene->_camera->_rotation.matrix();
 
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)) {
-				_newCollider->_position.y -= 0.001f;
-			}
+			sf::Vector3f right(m[0], 0.0f, m[8]);
+			sf::Vector3f forward(-m[2], 0.0f, -m[10]);
 
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)) {
-				_newCollider->_position.x -= 0.001f;
-			}
+			if (right.length() > 0.0f) right = right.normalized();
+			if (forward.length() > 0.0f) forward = forward.normalized();
 
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)) {
-				_newCollider->_position.x += 0.001f;
-			}
+			float step = 0.001f;
+			sf::Vector3f move(0.0f, 0.0f, 0.0f);
 
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)) {
-				_newCollider->_position.z -= 0.001f;
-			}
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) move.y += step;
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)) move.y -= step;
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Right)) move += right * step;
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left)) move -= right * step;
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::PageUp)) move += forward * step;
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q) || sf::Keyboard::isKeyPressed(sf::Keyboard::Key::PageDown)) move -= forward * step;
 
-			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::E)) {
-				_newCollider->_position.z += 0.001f;
-			}
-
+			_selectedCollider->_position += move / _model->_scale;
 		}
 		
+		sf::Vector2i mousePosition = Cursors::cursor->_position;
+
+		if (_selectedCollider && _selectedColliderIsMoving && mousePosition != _lastMousePosition) {
+
+			_lastMousePosition = mousePosition;
+
+			sf::Vector3f origin, dir;
+
+			if (_scenePixelRect.contains(mousePosition) && _scene->screenToRay(mousePosition, origin, dir)) {
+				float depth = 1.0f;
+				glReadPixels(mousePosition.x, (int)Anubis::render_window->getSize().y - mousePosition.y - 1, 1, 1, GL_DEPTH_COMPONENT, GL_FLOAT, &depth);
+
+				sf::Vector3f hit;
+				if (!_scene->unprojectDepth(mousePosition, depth, hit)) {
+					std::array<float, 16> m = _scene->_camera->_rotation.matrix();
+					sf::Vector3f normal(m[2], m[6], m[10]);
+					float t = (_model->_position - origin).dot(normal) / dir.dot(normal);
+					hit = origin + dir * t;
+				}
+
+				_selectedCollider->_position = (hit - _model->_position) / _model->_scale;
+			}
+		}
 
 		_scene->update();
 
@@ -368,7 +422,8 @@ namespace ModelsEditor {
 		drawModel();
 
 		// draw new Collider
-		drawNewColider();
+		if (_selectedCollider && _selectedCollider != _scene->_hoveredCollider)
+			drawSelectedColider();
 
 		glDisable(GL_SCISSOR_TEST);
 		Anubis::render_window->resetGLStates();

@@ -43,6 +43,9 @@ namespace Anubis {
 		_renderColliders = RenderCollidersType::None;
 		_renderSkeletons = false;
 
+		_selectingModels = true;
+		_selectingColliders = false;
+
 		_cameraXAngle = 45.f;
 		_cameraYAngle = 0.f;
 		_cameraRadius = 500.f;
@@ -172,6 +175,14 @@ namespace Anubis {
 
 	void Scene::setRenderSkeletons(bool render) {
 		_renderSkeletons = render;
+	}
+
+	void Scene::setSelectingModels(bool selecting) {
+		_selectingModels = selecting;
+	}
+
+	void Scene::setSelectingColliders(bool selecting) {
+		_selectingColliders = selecting;
 	}
 
 	sf::IntRect Scene::getViewport() {
@@ -625,7 +636,6 @@ namespace Anubis {
 		glDisable(GL_DEPTH_TEST);
 		glDisable(GL_TEXTURE_2D);
 		glLineWidth(2.0f);
-		glColor3f(0.2f, 1.0f, 0.2f);
 
 		for (auto& model : _models) {
 			glMatrixMode(GL_MODELVIEW);
@@ -636,25 +646,26 @@ namespace Anubis {
 			glMultMatrixf(rotation.data());
 			glScalef(model->_scale, model->_scale, model->_scale);
 
-			if (_renderColliders == RenderCollidersType::Solid) {
-				glEnable(GL_BLEND);
-				glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+			glEnable(GL_BLEND);
+			glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 
-				glBegin(GL_TRIANGLES);
-				for (auto& collider : model->_colliders) {
-					(_hoveredCollider == collider)? glColor4f(0.2f, 1.0f, 0.2f, 0.35f) : glColor4f(0.2f, 1.0f, 0.2f, 0.25f);
+			glBegin(GL_TRIANGLES);
+			for (auto& collider : model->_colliders) {
+
+				if (_renderColliders == RenderCollidersType::Solid || collider == _hoveredCollider) {
+					(_hoveredCollider && _hoveredCollider == collider) ? glColor4f(0.2f, 1.0f, 0.2f, 0.35f) : glColor4f(0.2f, 1.0f, 0.2f, 0.25f);
 					std::vector<sf::Vector3f> triangles = collider->getTriangles();
 					for (auto& point : triangles)
 						glVertex3f(point.x, point.y, point.z);
 				}
-				glEnd();
-
-				glDisable(GL_BLEND);
 			}
+			glEnd();
+
+			glDisable(GL_BLEND);
 
 			glBegin(GL_LINES);
 			for (auto& collider : model->_colliders) {
-				(_hoveredCollider == collider) ? glColor4f(0.2f, 1.0f, 0.2f, 1.0) : glColor4f(0.2f, 1.0f, 0.2f, 0.75f);
+				(_hoveredCollider && _hoveredCollider == collider) ? glColor4f(0.2f, 1.0f, 0.2f, 1.0) : glColor4f(0.2f, 1.0f, 0.2f, 0.75f);
 				std::vector<sf::Vector3f> lines = collider->getLines();
 				for (auto& point : lines)
 					glVertex3f(point.x, point.y, point.z);
@@ -1238,26 +1249,29 @@ namespace Anubis {
 		if (!getViewport().contains(cursor->_position))
 			return;
 
+		_hovered.clear();
 
-		if (cursor->_rect.size.x == 0 && cursor->_rect.size.y == 0) {
-			int id = getHoveredModelId();
+		if (_selectingModels && !_cameraIsMoving) {
+			if (cursor->_rect.size.x == 0 && cursor->_rect.size.y == 0) {
+				int id = getHoveredModelId();
 
-			if (id >= 0) {
-				std::vector<std::shared_ptr<Model3D>>::iterator it = std::find_if(_models.begin(), _models.end(),
-					[id](std::shared_ptr<Model3D>& model) {
-						return model->_id == id;
-					});
+				if (id >= 0) {
+					std::vector<std::shared_ptr<Model3D>>::iterator it = std::find_if(_models.begin(), _models.end(),
+						[id](std::shared_ptr<Model3D>& model) {
+							return model->_id == id;
+						});
 
-				if (it != _models.end())
-					_hovered.push_back(*it);
+					if (it != _models.end())
+						_hovered.push_back(*it);
+				}
 			}
+			else
+				_hovered = getModelsInRect(cursor->_rect);
 		}
-		else
-			_hovered = getModelsInRect(cursor->_rect);
 
 		_hoveredCollider = nullptr;
 
-		if (_hovered.empty()) {
+		if (_selectingColliders && !_cameraIsMoving) {
 			_hoveredCollider = getColliderAt(cursor->_position);
 		}
 	}
@@ -1279,21 +1293,23 @@ namespace Anubis {
 			return;
 		}
 
-		if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>(); pressed && pressed->button == sf::Mouse::Button::Right) {
-			_lastCameraMouse = pressed->position;
-			_isPressedRight = true;
-			return;
-		}
+		if (_cameraCanMove) {
+			if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>(); pressed && pressed->button == sf::Mouse::Button::Right) {
+				_lastCameraMouse = pressed->position;
+				_isPressedRight = true;
+				return;
+			}
 
-		if (const auto* released = event.getIf<sf::Event::MouseButtonReleased>(); released && released->button == sf::Mouse::Button::Right) {
-			_isPressedRight = false;
-			return;
-		}
+			if (const auto* released = event.getIf<sf::Event::MouseButtonReleased>(); released && released->button == sf::Mouse::Button::Right) {
+				_isPressedRight = false;
+				return;
+			}
 
-		if (const auto* moved = event.getIf<sf::Event::MouseMoved>(); moved && _isPressedRight) {
-			rotateByPixels(moved->position - _lastCameraMouse);
-			_lastCameraMouse = moved->position;
-			return;
+			if (const auto* moved = event.getIf<sf::Event::MouseMoved>(); moved && _isPressedRight) {
+				rotateByPixels(moved->position - _lastCameraMouse);
+				_lastCameraMouse = moved->position;
+				return;
+			}
 		}
 
 		if (!_cameraCanMove) {

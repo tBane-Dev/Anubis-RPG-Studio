@@ -20,6 +20,9 @@ namespace Anubis {
 		RenderCollidersType _renderColliders;
 		bool _renderSkeletons;
 
+		bool _selectingModels;
+		bool _selectingColliders;
+
 		std::shared_ptr<Camera> _camera;
 		float _cameraXAngle;
 		float _cameraYAngle;
@@ -100,6 +103,8 @@ namespace Anubis {
 		void setCameraCanMove(bool canMove);
 		void setRenderColliders(RenderCollidersType renderType);
 		void setRenderSkeletons(bool render);
+		void setSelectingModels(bool selecting);
+		void setSelectingColliders(bool selecting);
 
 		sf::IntRect getViewport();
 		void setViewport();
