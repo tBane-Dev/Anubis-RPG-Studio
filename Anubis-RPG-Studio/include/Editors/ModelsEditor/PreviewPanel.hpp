@@ -29,7 +29,6 @@ namespace ModelsEditor {
 		void drawModel();
 		void setTextInputsRange();
 
-		void drawColliders();
 		void drawNewColider();
 
 		void cursorHover();

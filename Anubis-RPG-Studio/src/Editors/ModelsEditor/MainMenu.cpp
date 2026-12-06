@@ -9,11 +9,11 @@ namespace ModelsEditor {
 
 	MainMenu::MainMenu() : Components::MainMenu() {
 		_file = std::make_shared<Components::MenuButton>(std::make_shared<MainMenu>(*this), L"File");
-		_tools = std::make_shared<Components::MenuButton>(std::make_shared<MainMenu>(*this), L"Tools");
+		_render = std::make_shared<Components::MenuButton>(std::make_shared<MainMenu>(*this), L"Render");
 		_settings = std::make_shared<Components::MenuButton>(std::make_shared<MainMenu>(*this), L"Settings");
 
 		_menu_boxes.push_back(_file);
-		_menu_boxes.push_back(_tools);
+		_menu_boxes.push_back(_render);
 		_menu_boxes.push_back(_settings);
 
 
@@ -49,16 +49,56 @@ namespace ModelsEditor {
 		_file->addOption(_file_back_to_map_editor);
 		_file->addOption(_file_exit);
 
+		// RENDER
+
+		_render_colliders = std::make_shared<OptionWithCheckbox>(L"Colliders", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"), L"C");
+		_render_colliders->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_render_colliders->addValue(textures_manager->getTexture(L"assets\\tex\\big_checked.png"), textures_manager->getTexture(L"assets\\tex\\big_checked_hover.png"));
+		_render_colliders->_checkbox->setValue(1);
+
+		_render_colliders->_checkbox->_onclick_func = [this]() {
+			ModelsEditor::editor->_preview_panel->_scene->setRenderColliders(Anubis::RenderCollidersType(_render_colliders->_checkbox->_value));
+			};
+
+		//
+
+		_render_skeleton = std::make_shared<OptionWithCheckbox>(L"Skeleton", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"), L"V");
+		_render_skeleton->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+
+		_render_skeleton->_checkbox->_onclick_func = [this]() {
+			ModelsEditor::editor->_preview_panel->_scene->setRenderSkeletons(_render_skeleton->_checkbox->_value == 1);
+		};
+
+		_render->addOption(_render_colliders);
+		_render->addOption(_render_skeleton);
+
 		// POSITIONING
 
 		setPosition(sf::Vector2i(0, 0));
 	}
-
+		
 	MainMenu::~MainMenu() {
 
 	}
 
 	void MainMenu::handleEvent(const sf::Event& event) {
 		Components::MainMenu::handleEvent(event);
+
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp) {
+			if (kp->code == sf::Keyboard::Key::C) {
+				_render_colliders->_checkbox->nextValue();
+				return;
+			}
+
+			if (kp->code == sf::Keyboard::Key::V) {
+				_render_skeleton->_checkbox->nextValue();
+				return;
+			}
+		}
+	}
+
+	void MainMenu::update() {
+
+		Components::MainMenu::update();
 	}
 }

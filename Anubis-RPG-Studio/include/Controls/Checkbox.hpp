@@ -25,6 +25,7 @@ public:
 	void setPosition(sf::Vector2i position);
 	void setValue(int value);
 	void addValue(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture);
+	void nextValue();
 	void unclick();
 	void hover();
 	void click();

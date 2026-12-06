@@ -26,7 +26,10 @@ namespace ModelsEditor {
 		_scene = std::make_shared<Anubis::Scene>();
 		_scene->initializeModel3DShaders();
 		_scene->setCameraCanMove(false);
-
+		_scene->setRenderColliders(Anubis::RenderCollidersType::Wireframe);
+		_scene->setRenderSkeletons(false);
+		
+ 
 		sf::Vector2i topLeft = Anubis::render_window->mapCoordsToPixel(sf::Vector2f(_sceneRect.position));
 		sf::Vector2i bottomRight = Anubis::render_window->mapCoordsToPixel(sf::Vector2f(_sceneRect.position + _sceneRect.size));
 		_scenePixelRect = sf::IntRect(topLeft, bottomRight - topLeft);
@@ -196,45 +199,12 @@ namespace ModelsEditor {
 		_scene->setCamera();
 		_scene->draw();
 
-		
-
-		drawColliders();
 	}
 
 	void PreviewPanel::setTextInputsRange() {
 
 	}
 
-	void PreviewPanel::drawColliders() {
-		if (!_model)
-			return;
-
-		sf::Shader::bind(nullptr);
-		glDisable(GL_DEPTH_TEST);
-		glDisable(GL_TEXTURE_2D);
-		glLineWidth(2.0f);
-		glColor3f(0.2f, 1.0f, 0.2f);
-
-		glMatrixMode(GL_MODELVIEW);
-		glPushMatrix();
-		glTranslatef(_model->_position.x, _model->_position.y, _model->_position.z);
-
-		std::array<float, 16> rotation = _model->_rotation.matrix();
-		glMultMatrixf(rotation.data());
-		glScalef(_model->_scale, _model->_scale, _model->_scale);
-
-		glBegin(GL_LINES);
-		for (auto& collider : _model->_colliders) {
-			std::vector<sf::Vector3f> lines = collider->getLines();
-			for (auto& point : lines)
-				glVertex3f(point.x, point.y, point.z);
-		}
-		glEnd();
-
-		glPopMatrix();
-		glEnable(GL_DEPTH_TEST);
-	}
-	
 	void PreviewPanel::drawNewColider() {
 		if (_newCollider) {
 
@@ -324,6 +294,14 @@ namespace ModelsEditor {
 		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Enter || kp->code == sf::Keyboard::Key::Space)) {
 			if (_model && _newCollider) {
 				_model->addCollider(_newCollider);
+				_newCollider = nullptr;
+				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
+				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
+			}
+		}
+
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && (kp->code == sf::Keyboard::Key::Escape || kp->code == sf::Keyboard::Key::Delete)) {
+			if (_model && _newCollider) {
 				_newCollider = nullptr;
 				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
 				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;

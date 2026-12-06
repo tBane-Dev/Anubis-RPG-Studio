@@ -14,5 +14,6 @@ namespace Anubis {
 		virtual ~Collider();
 
 		virtual std::vector<sf::Vector3f> getLines();
+		virtual std::vector<sf::Vector3f> getTriangles();
 	};
 }

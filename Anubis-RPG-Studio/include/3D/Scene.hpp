@@ -11,8 +11,14 @@ namespace Anubis {
 	float shadowDot(sf::Vector3f a, sf::Vector3f b);
 	std::array<float, 16> shadowMultiply(std::array<float, 16> a, std::array<float, 16> b);
 
+	enum class RenderCollidersType { None, Wireframe, Solid };
+
 	class Scene : public std::enable_shared_from_this<Scene> {
 	public:
+
+		bool _cameraCanMove;
+		RenderCollidersType _renderColliders;
+		bool _renderSkeletons;
 
 		std::shared_ptr<Camera> _camera;
 		float _cameraXAngle;
@@ -25,7 +31,6 @@ namespace Anubis {
 		bool _isPressedMiddle = false;
 		bool _isPressedRight = false;
 		float _panPlaneY = 0.f;		// height of the grabbed terrain point while panning with the middle button
-		bool _cameraCanMove = false;
 		bool _cameraIsMoving = false;
 
 		std::vector<std::shared_ptr<Model3D>> _models;
@@ -90,6 +95,8 @@ namespace Anubis {
 
 		bool initializeModel3DShaders();
 		void setCameraCanMove(bool canMove);
+		void setRenderColliders(RenderCollidersType renderType);
+		void setRenderSkeletons(bool render);
 
 		sf::IntRect getViewport();
 		void setViewport();
@@ -106,6 +113,8 @@ namespace Anubis {
 		bool beginModelPass(GLfloat* view, GLfloat* projection, bool picking, bool cullMeshes);
 		void drawModelFast(Model3D& model, GLfloat* tint, GLfloat* pickColor);
 		void endModelPass();
+		void drawColliders();
+		void drawSkeleton(Model3D& model);
 
 		void drawShadowCasters(std::array<float, 16> lightView, std::array<float, 16> lightProjection, sf::Vector3f center, sf::Vector3f side, sf::Vector3f up, float radius);
 

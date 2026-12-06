@@ -13,4 +13,8 @@ namespace Anubis {
 	std::vector<sf::Vector3f> CuboidCollider::getLines() {
 		return std::vector<sf::Vector3f>();
 	}
+
+	std::vector<sf::Vector3f> CuboidCollider::getTriangles() {
+		return std::vector<sf::Vector3f>();
+	}
 }

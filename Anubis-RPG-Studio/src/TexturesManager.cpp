@@ -115,6 +115,8 @@ void TexturesManager::loadAllTextures() {
     texturePaths.push_back(L"assets\\tex\\checked_hover.png");
     texturePaths.push_back(L"assets\\tex\\unchecked.png");
     texturePaths.push_back(L"assets\\tex\\unchecked_hover.png");
+    texturePaths.push_back(L"assets\\tex\\big_checked.png");
+    texturePaths.push_back(L"assets\\tex\\big_checked_hover.png");
 
     // windows
     texturePaths.push_back(L"assets\\tex\\windows\\close.png");

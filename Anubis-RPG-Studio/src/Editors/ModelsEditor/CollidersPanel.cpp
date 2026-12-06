@@ -53,7 +53,8 @@ namespace ModelsEditor {
 
 			if (preview->_model && (preview->_newCollider == nullptr || preview->_newCollider->_type != Anubis::ColliderType::Sphere)) {
 				std::shared_ptr<Anubis::SphereCollider> sphere = std::make_shared<Anubis::SphereCollider>();
-				sphere->_radius = preview->_model->getRadius() * 0.5f;
+				float r = preview->_model->getRadius() * 0.5f;
+				sphere->_radius = sf::Vector3f(r, r, r);
 				preview->_newCollider = sphere;
 			}
 		};

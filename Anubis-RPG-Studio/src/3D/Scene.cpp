@@ -40,6 +40,8 @@ namespace Anubis {
 	Scene::Scene() {
 
 		_cameraCanMove = true;
+		_renderColliders = RenderCollidersType::None;
+		_renderSkeletons = false;
 
 		_cameraXAngle = 45.f;
 		_cameraYAngle = 0.f;
@@ -82,8 +84,6 @@ namespace Anubis {
 		_fovY = 60.f;
 		_nearPlane = 0.1f;
 		_farPlane = 10000.f;
-
-		
 
 		_shadowMapSize = 2048;
 		_shadowDepthComponent = 0x81A7;
@@ -164,6 +164,14 @@ namespace Anubis {
 
 	void Scene::setCameraCanMove(bool canMove) {
 		_cameraCanMove = canMove;
+	}
+
+	void Scene::setRenderColliders(RenderCollidersType renderType) {
+		_renderColliders = renderType;
+	}
+
+	void Scene::setRenderSkeletons(bool render) {
+		_renderSkeletons = render;
 	}
 
 	sf::IntRect Scene::getViewport() {
@@ -606,6 +614,96 @@ namespace Anubis {
 		setViewport();
 		setProjection();
 		setCamera();
+	}
+
+	void Scene::drawColliders() {
+
+		if (_renderColliders == RenderCollidersType::None)
+			return;
+
+		sf::Shader::bind(nullptr);
+		glDisable(GL_DEPTH_TEST);
+		glDisable(GL_TEXTURE_2D);
+		glLineWidth(2.0f);
+		glColor3f(0.2f, 1.0f, 0.2f);
+
+		for (auto& model : _models) {
+			glMatrixMode(GL_MODELVIEW);
+			glPushMatrix();
+			glTranslatef(model->_position.x, model->_position.y, model->_position.z);
+
+			std::array<float, 16> rotation = model->_rotation.matrix();
+			glMultMatrixf(rotation.data());
+			glScalef(model->_scale, model->_scale, model->_scale);
+
+			if (_renderColliders == RenderCollidersType::Solid) {
+				glEnable(GL_BLEND);
+				glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+				glColor4f(0.2f, 1.0f, 0.2f, 0.25f);
+
+				glBegin(GL_TRIANGLES);
+				for (auto& collider : model->_colliders) {
+					std::vector<sf::Vector3f> triangles = collider->getTriangles();
+					for (auto& point : triangles)
+						glVertex3f(point.x, point.y, point.z);
+				}
+				glEnd();
+
+				glDisable(GL_BLEND);
+			}
+
+			glColor3f(0.2f, 1.0f, 0.2f);
+
+			glBegin(GL_LINES);
+			for (auto& collider : model->_colliders) {
+				std::vector<sf::Vector3f> lines = collider->getLines();
+				for (auto& point : lines)
+					glVertex3f(point.x, point.y, point.z);
+			}
+			glEnd();
+
+			glPopMatrix();
+		}
+
+		
+		glEnable(GL_DEPTH_TEST);
+	}
+
+	void Scene::drawSkeleton(Model3D& model) {
+		if (model._skins.empty())
+			return;
+
+		sf::Shader::bind(nullptr);
+		glDisable(GL_DEPTH_TEST);
+		glDisable(GL_TEXTURE_2D);
+		glLineWidth(2.0f);
+
+		glMatrixMode(GL_MODELVIEW);
+		glPushMatrix();
+		glTranslatef(model._position.x, model._position.y, model._position.z);
+
+		std::array<float, 16> rotation = model._rotation.matrix();
+		glMultMatrixf(rotation.data());
+		glScalef(model._scale, model._scale, model._scale);
+
+		glColor3f(1.0f, 0.6f, 0.1f);
+		glLineWidth(3.0f);
+		glBegin(GL_LINES);
+		for (int joint : model._skins[0]._joints) {
+			Node3D& node = model._nodes[joint];
+			if (node._parent < 0)
+				continue;
+
+			Matrix4& a = node._globalMatrix;
+			Matrix4& b = model._nodes[node._parent]._globalMatrix;
+
+			glVertex3f(b[12], b[13], b[14]);
+			glVertex3f(a[12], a[13], a[14]);
+		}
+		glEnd();
+
+		glPopMatrix();
+		glEnable(GL_DEPTH_TEST);
 	}
 
 	void Scene::drawShadowCasters(std::array<float, 16> lightView, std::array<float, 16> lightProjection, sf::Vector3f center, sf::Vector3f side, sf::Vector3f up, float radius) {
@@ -1253,5 +1351,12 @@ namespace Anubis {
 
 	void Scene::draw() {
 		drawModels();
+		drawColliders();
+
+		if (_renderSkeletons == true) {
+			for (auto model : _models) {
+				drawSkeleton(*model);
+			}
+		}
 	}
 }

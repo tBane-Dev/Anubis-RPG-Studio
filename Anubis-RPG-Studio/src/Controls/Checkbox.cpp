@@ -49,6 +49,22 @@ void Checkbox::addValue(std::shared_ptr<Texture> texture, std::shared_ptr<Textur
 	_hoverTextures.push_back(hoverTexture);
 }
 
+void Checkbox::nextValue() {
+
+	if (_textures.size() <= 0) {
+		_value = -1;
+		return;
+	}
+
+	_value += 1;
+
+	if (_value >= _textures.size())
+		_value -= _textures.size();
+
+	if(_onclick_func)
+		_onclick_func();
+}
+
 void Checkbox::unclick() {
 	_state = CheckboxState::Idle;
 }

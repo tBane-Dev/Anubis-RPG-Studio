@@ -6,12 +6,14 @@ namespace Anubis {
 
 	class SphereCollider : public Collider {
 	public:
-		float _radius;
+		sf::Vector3f _radius;
 		int _segments;
 
 		SphereCollider();
 		virtual ~SphereCollider();
 
 		virtual std::vector<sf::Vector3f> getLines();
+		sf::Vector3f getPoint(float phi, float theta);
+		virtual std::vector<sf::Vector3f> getTriangles();
 	};
 }

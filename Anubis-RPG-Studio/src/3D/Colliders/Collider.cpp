@@ -13,4 +13,9 @@ namespace Anubis {
 	std::vector<sf::Vector3f> Collider::getLines() {
 		return std::vector<sf::Vector3f>();
 	}
+
+	std::vector<sf::Vector3f> Collider::getTriangles() {
+		return std::vector<sf::Vector3f>();
+	}
+
 }
