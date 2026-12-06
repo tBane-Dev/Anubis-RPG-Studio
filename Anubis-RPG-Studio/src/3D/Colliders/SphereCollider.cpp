@@ -74,4 +74,21 @@ namespace Anubis {
 		return triangles;
 	}
 
+	bool SphereCollider::intersectRay(sf::Vector3f origin, sf::Vector3f dir, float& distance) {
+		sf::Vector3f oc = origin - _position;
+		oc = sf::Vector3f(oc.x / _radius.x, oc.y / _radius.y, oc.z / _radius.z);
+		sf::Vector3f d(dir.x / _radius.x, dir.y / _radius.y, dir.z / _radius.z);
+
+		float a = d.dot(d);
+		float b = oc.dot(d);
+		float c = oc.dot(oc) - 1.0f;
+		float delta = b * b - a * c;
+
+		if (delta < 0.0f)
+			return false;
+
+		distance = (-b - std::sqrt(delta)) / a;
+		return distance >= 0.0f;
+	}
+
 }

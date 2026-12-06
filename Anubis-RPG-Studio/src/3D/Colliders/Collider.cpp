@@ -18,4 +18,8 @@ namespace Anubis {
 		return std::vector<sf::Vector3f>();
 	}
 
+	bool Collider::intersectRay(sf::Vector3f origin, sf::Vector3f dir, float& distance) {
+		return false;
+	}
+
 }

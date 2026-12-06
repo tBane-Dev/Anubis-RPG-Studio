@@ -90,6 +90,9 @@ namespace Anubis {
 		GLint _passPreviousTexture = 0;
 		GLint _passPreviousActiveTexture = 0;
 
+		// colliders
+		std::shared_ptr<Collider> _hoveredCollider;
+
 		Scene();
 		~Scene();
 
@@ -130,6 +133,8 @@ namespace Anubis {
 		bool rotateByPixels(sf::Vector2i pixelDelta);
 		bool unprojectDepth(sf::Vector2i pixel, float depth, sf::Vector3f& hit);
 		std::vector<std::shared_ptr<Model3D>> getModelsInRect(sf::IntRect rect);
+
+		std::shared_ptr<Collider> getColliderAt(sf::Vector2i pixel);
 
 		void cursorHover();
 		void handleEvent(const sf::Event& event);

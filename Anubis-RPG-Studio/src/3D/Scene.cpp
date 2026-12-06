@@ -639,10 +639,10 @@ namespace Anubis {
 			if (_renderColliders == RenderCollidersType::Solid) {
 				glEnable(GL_BLEND);
 				glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-				glColor4f(0.2f, 1.0f, 0.2f, 0.25f);
 
 				glBegin(GL_TRIANGLES);
 				for (auto& collider : model->_colliders) {
+					(_hoveredCollider == collider)? glColor4f(0.2f, 1.0f, 0.2f, 0.35f) : glColor4f(0.2f, 1.0f, 0.2f, 0.25f);
 					std::vector<sf::Vector3f> triangles = collider->getTriangles();
 					for (auto& point : triangles)
 						glVertex3f(point.x, point.y, point.z);
@@ -652,10 +652,9 @@ namespace Anubis {
 				glDisable(GL_BLEND);
 			}
 
-			glColor3f(0.2f, 1.0f, 0.2f);
-
 			glBegin(GL_LINES);
 			for (auto& collider : model->_colliders) {
+				(_hoveredCollider == collider) ? glColor4f(0.2f, 1.0f, 0.2f, 1.0) : glColor4f(0.2f, 1.0f, 0.2f, 0.75f);
 				std::vector<sf::Vector3f> lines = collider->getLines();
 				for (auto& point : lines)
 					glVertex3f(point.x, point.y, point.z);
@@ -1208,12 +1207,37 @@ namespace Anubis {
 		return selected;
 	}
 
+	std::shared_ptr<Collider> Scene::getColliderAt(sf::Vector2i pixel) {
+		sf::Vector3f origin, dir;
+		if (!screenToRay(pixel, origin, dir))
+			return nullptr;
+
+		std::shared_ptr<Collider> best = nullptr;
+		float bestDistance = 1e30f;
+
+		for (auto& model : _models) {
+			sf::Vector3f localOrigin = (origin - model->_position) / model->_scale;
+			sf::Vector3f localDir = dir / model->_scale;
+
+			for (auto& collider : model->_colliders) {
+				float distance;
+				if (collider->intersectRay(localOrigin, localDir, distance) && distance < bestDistance) {
+					bestDistance = distance;
+					best = collider;
+				}
+			}
+		}
+
+		return best;
+	}
+
 	void Scene::cursorHover() {
 
 		_hovered.clear();
 
 		if (!getViewport().contains(cursor->_position))
 			return;
+
 
 		if (cursor->_rect.size.x == 0 && cursor->_rect.size.y == 0) {
 			int id = getHoveredModelId();
@@ -1230,6 +1254,12 @@ namespace Anubis {
 		}
 		else
 			_hovered = getModelsInRect(cursor->_rect);
+
+		_hoveredCollider = nullptr;
+
+		if (_hovered.empty()) {
+			_hoveredCollider = getColliderAt(cursor->_position);
+		}
 	}
 
 	void Scene::handleEvent(const sf::Event& event) {

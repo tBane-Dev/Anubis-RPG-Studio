@@ -17,4 +17,8 @@ namespace Anubis {
 	std::vector<sf::Vector3f> CuboidCollider::getTriangles() {
 		return std::vector<sf::Vector3f>();
 	}
+
+	bool CuboidCollider::intersectRay(sf::Vector3f origin, sf::Vector3f dir, float& distance) {
+		return false;
+	}
 }

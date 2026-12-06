@@ -266,7 +266,6 @@ namespace ModelsEditor {
 		Components::Panel::cursorHover();
 
 		_scene->cursorHover();
-
 	}
 
 	void PreviewPanel::handleEvent(const sf::Event& event) {
