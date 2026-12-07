@@ -1,31 +1,19 @@
-# Anubis-RPG-Studio v0.03
+# Anubis-RPG-Studio v0.082
+
+![Screenshot](screenshots/0_baner.png)
 
 ## Contents
 - [Description](#description)
-- [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Technology](#technology)
 - [License](#license)
 - [MapEditor](#map_editor)
 - [ModelsEditor](#models_editor)
+- [PrefabsEditor](#prefabs_editor)
+- [BuildingsEditor](#buildings_editor)
 
 ## Description
 **Anubis-RPG-Studio** is tool to create games RPG 3D.
-
-## Screenshots
-![Screenshot](screenshots/01.png)
-![Screenshot](screenshots/02.png)
-![Screenshot](screenshots/03.png)
-![Screenshot](screenshots/04.png)
-![Screenshot](screenshots/05.png)
-![Screenshot](screenshots/06.png)
-![Screenshot](screenshots/07.png)
-![Screenshot](screenshots/08.png)
-![Screenshot](screenshots/09.png)
-![Screenshot](screenshots/10.png)
-![Screenshot](screenshots/11.png)
-![Screenshot](screenshots/12.png)
-![Screenshot](screenshots/13.png)
 
 ## Installation
 1. Download and install Visual Studio 2022
@@ -92,6 +80,11 @@ Map Editor is the main tool in Anubis RPG Studio. Here you build the game world:
 - Save and load – the whole map is saved in one .anubis file, together with the 3D models it uses.
 - Other editors – open the Models Editor, Prefabs Editor and Buildings Editor from the Tools menu.
 
+![Screenshot](screenshots/1_map_editor_01.png)
+![Screenshot](screenshots/1_map_editor_02.png)
+![Screenshot](screenshots/1_map_editor_03.png)
+![Screenshot](screenshots/1_map_editor_04.png)
+
 ## Models Editor
 Models Editor is a tool in Anubis RPG Studio for loading and checking 3D models (GLB) before you use them on the map.
 
@@ -106,3 +99,17 @@ Models Editor is a tool in Anubis RPG Studio for loading and checking 3D models 
 - 0 or Num0 resets selected collider position.
 - Collider display modes – None, Wireframe or Solid (Render → Colliders). The collider under the cursor is highlighted.
 - Camera views – keys 1–4 show the model from the front, left, back and right.
+
+![Screenshot](screenshots/2_models_editor_01.png)
+![Screenshot](screenshots/2_models_editor_02.png)
+![Screenshot](screenshots/2_models_editor_03.png)
+
+## Prefabs Editor
+In Progress
+
+![Screenshot](screenshots/3_prefabs_editor_01.png)
+
+## Buildings Editor
+In Progress
+
+![Screenshot](screenshots/4_buildings_editor_01.png)

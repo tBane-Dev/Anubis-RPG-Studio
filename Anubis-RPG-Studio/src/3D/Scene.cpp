@@ -1399,10 +1399,12 @@ namespace Anubis {
 		drawModels();
 		drawColliders();
 
+		// TO-DO
 		if (_renderSkeletons == true) {
 			for (auto model : _models) {
 				drawSkeleton(*model);
 			}
 		}
+		//
 	}
 }
