@@ -29,11 +29,13 @@ namespace Anubis {
 		Quaternion _rotation;
 		float _scale;
 		float _windStrength;
+		float _noiseStrength;
 		bool _isSelectable;
 		bool _isAnimating;
 
 		Quaternion _rotationDelta;
 		float _rotationSpeed;
+
 
 		std::weak_ptr<Scene> _scene;
 		std::vector<std::shared_ptr<Mesh3D>> _meshes;

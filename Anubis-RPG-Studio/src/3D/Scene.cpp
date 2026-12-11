@@ -137,12 +137,12 @@ namespace Anubis {
 		_modelShader.setUniform("uTextured", false);
 		_modelShader.setUniform("uTint", sf::Glsl::Vec4(1.f, 1.f, 1.f, 1.f));
 		_modelShader.setUniform("uPickColor", sf::Glsl::Vec3(0.f, 0.f, 0.f));
-
+		_modelShader.setUniform("uNoise", 2);
 
 		// Uniform locations for the fast drawing path (beginModelPass / drawModelFast).
 		GLuint program = _modelShader.getNativeHandle();
 
-		if (GL::getUniformLocation && GL::uniformMatrix4fv && GL::uniform1i && GL::uniform3f && GL::uniform4f && program != 0) {
+		if (GL::getUniformLocation && GL::uniformMatrix4fv && GL::uniform1i && GL::uniform1f && GL::uniform3f && GL::uniform4f && program != 0) {
 			_locModel = GL::getUniformLocation(program, "uModel");
 			_locView = GL::getUniformLocation(program, "uView");
 			_locProjection = GL::getUniformLocation(program, "uProjection");
@@ -152,6 +152,7 @@ namespace Anubis {
 			_locTint = GL::getUniformLocation(program, "uTint");
 			_locPickColor = GL::getUniformLocation(program, "uPickColor");
 			_locWind = GL::getUniformLocation(program, "uWind");
+			_locNoiseStrength = GL::getUniformLocation(program, "uNoiseStrength");
 
 			_fastPathReady = _locModel >= 0 && _locView >= 0 && _locProjection >= 0;
 		}
@@ -360,6 +361,14 @@ namespace Anubis {
 		_passTexture = 0;
 		glBindTexture(GL_TEXTURE_2D, 0);
 
+		std::shared_ptr<Texture> noise = textures_manager->getTexture(L"assets\\tex\\noise.png");
+
+		if (noise && noise->_texture) {
+			GL::activeTexture(0x84C2);		// GL_TEXTURE2 - uNoise
+			glBindTexture(GL_TEXTURE_2D, noise->_texture->getNativeHandle());
+			GL::activeTexture(0x84C0);
+		}
+
 		return true;
 	}
 
@@ -378,6 +387,7 @@ namespace Anubis {
 
 		GL::uniformMatrix4fv(_locModel, 1, GL_FALSE, m);
 		GL::uniform4f(_locWind, model._windStrength, Anubis::currentTime.asSeconds() , 0.f, 0.f);
+		GL::uniform1f(_locNoiseStrength, model._noiseStrength);
 
 		if (tint)
 			GL::uniform4f(_locTint, tint[0], tint[1], tint[2], tint[3]);
@@ -448,6 +458,9 @@ namespace Anubis {
 
 		GL::activeTexture(0x84C1);
 		glBindTexture(GL::TextureBuffer, 0);
+
+		GL::activeTexture(0x84C2);
+		glBindTexture(GL_TEXTURE_2D, 0);
 
 		GL::activeTexture(0x84C0);
 		glBindTexture(GL_TEXTURE_2D, (GLuint)_passPreviousTexture);

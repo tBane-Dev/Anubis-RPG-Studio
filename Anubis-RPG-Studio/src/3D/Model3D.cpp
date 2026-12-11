@@ -23,6 +23,7 @@ namespace Anubis {
 		_rotation = Quaternion{ 1.0f, 0, 0, 0 };
 		_scale = 1.0f;
 		_windStrength = 0.f;
+		_noiseStrength = 0.6f;
 		_isSelectable = false;
 		_isAnimating = true;
 
@@ -42,6 +43,7 @@ namespace Anubis {
 		_rotation = rotation;
 		_scale = scale;
 		_windStrength = 0.0f;
+		_noiseStrength = 0.6f;
 		_isSelectable = false;
 		_isAnimating = true;
 
@@ -60,6 +62,7 @@ namespace Anubis {
 		_rotation = other._rotation;
 		_scale = other._scale;
 		_windStrength = other._windStrength;
+		_noiseStrength = other._noiseStrength;
 		_isSelectable = other._isSelectable;
 		_isAnimating = true;
 
