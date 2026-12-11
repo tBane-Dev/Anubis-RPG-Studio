@@ -22,8 +22,8 @@ namespace Anubis {
 		_position = sf::Vector3f(0, 0, 0);
 		_rotation = Quaternion{ 1.0f, 0, 0, 0 };
 		_scale = 1.0f;
-		_windStrength = 0.f;
-		_noiseStrength = 0.6f;
+		_windStrength = 0.0f;
+		_noiseStrength = 0.0f;
 		_isSelectable = false;
 		_isAnimating = true;
 
@@ -43,7 +43,7 @@ namespace Anubis {
 		_rotation = rotation;
 		_scale = scale;
 		_windStrength = 0.0f;
-		_noiseStrength = 0.6f;
+		_noiseStrength = 0.0f;
 		_isSelectable = false;
 		_isAnimating = true;
 

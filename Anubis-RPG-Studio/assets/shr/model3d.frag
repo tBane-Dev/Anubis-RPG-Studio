@@ -16,9 +16,10 @@ uniform float uNoiseStrength;	// 0 = off
 out vec4 fragColor;
 
 // deeper and lighter places, the hue stays the same (like terrainWithNoise)
-vec3 modelWithNoise(vec3 color, vec2 p, float strength) {
-    float n1 = texture(uNoise, p / 1024.0).r;
-    float n2 = texture(uNoise, p / 256.0 + vec2(0.37, 0.11)).r;
+vec3 modelWithNoise(vec3 color, vec3 p, float strength) {
+    vec2 q = p.xz + vec2(p.y * 0.7, p.y * 0.4);	// height too, so trunks are not striped
+    float n1 = texture(uNoise, q / 128.0).r;
+    float n2 = texture(uNoise, q / 32.0 + vec2(0.37, 0.11)).r;
     float m = smoothstep(0.3, 0.7, n1 * 0.7 + n2 * 0.3);
 
     float gray = dot(color, vec3(0.299, 0.587, 0.114));
@@ -43,5 +44,4 @@ void main() {
     fragColor = baseColor * uTint;
 
      if (uNoiseStrength > 0.0)
-        fragColor.rgb = modelWithNoise(fragColor.rgb, vWorldPos.xz, uNoiseStrength);
-}
+        fragColor.rgb = modelWithNoise(fragColor.rgb, vWorldPos, uNoiseStrength);}
