@@ -44,9 +44,9 @@ NavBarItem::NavBarItem(std::filesystem::path path, sf::Vector2i position) : Butt
 	);
 
 	_arrow = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow_press.png"),
 		nullptr,
 		_rect.position + sf::Vector2i(_rect.size.x, 0)
 	);
@@ -97,7 +97,7 @@ void NavBarItem::update() {
 void NavBarItem::draw() {
 
 	if(_path == std::filesystem::path()) {
-		sf::Sprite icon(*textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\navbar_pc.png")->_texture);
+		sf::Sprite icon(*Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\navbar_pc.png")->_texture);
 		icon.setPosition(sf::Vector2f(_rect.position - sf::Vector2i(32, 4)));
 		Anubis::render_window->draw(icon);
 	}

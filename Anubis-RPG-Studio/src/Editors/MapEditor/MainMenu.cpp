@@ -81,15 +81,15 @@ namespace MapEditor {
 
 		_file_new_project = std::make_shared<OptionWithIcon>(
 			L"New project",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
 			L"Ctrl+N"
 		);
 
 		_file_open_project = std::make_shared<OptionWithIcon>(
 			L"Open project",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\open_project.png"),
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\open_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\open_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\open_project.png"),
 			L"Ctrl+O"
 		);
 
@@ -134,8 +134,8 @@ namespace MapEditor {
 
 		_file_save_project = std::make_shared<OptionWithIcon>(
 			L"Save project",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\save_project.png"),
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\save_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\save_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\save_project.png"),
 			L"Ctrl+S"
 		);
 
@@ -159,8 +159,8 @@ namespace MapEditor {
 
 		_file_exit = std::make_shared<OptionWithIcon>(
 			L"Exit",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png")  // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png")  // TO-DO
 		);
 
 		_file->addOption(_file_new_project);
@@ -172,8 +172,8 @@ namespace MapEditor {
 
 		_undo = std::make_shared<OptionWithIcon>(
 			L"Undo",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
 			L"Ctrl+Z"
 		);
 
@@ -183,8 +183,8 @@ namespace MapEditor {
 
 		_redo = std::make_shared<OptionWithIcon>(
 			L"Redo",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"),
 			L"Ctrl+Y"
 		);
 
@@ -197,20 +197,20 @@ namespace MapEditor {
 
 		// RENDER
 
-		_render_chunks_info = std::make_shared<OptionWithCheckbox>(L"Chunks info", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
-		_render_chunks_info->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_render_chunks_info = std::make_shared<OptionWithCheckbox>(L"Chunks info", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
+		_render_chunks_info->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 
-		_render_sprites_outline = std::make_shared<OptionWithCheckbox>(L"Sprites outline", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
-		_render_sprites_outline->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_render_sprites_outline = std::make_shared<OptionWithCheckbox>(L"Sprites outline", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
+		_render_sprites_outline->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 
-		_render_colliders = std::make_shared<OptionWithCheckbox>(L"Colliders", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
-		_render_colliders->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_render_colliders = std::make_shared<OptionWithCheckbox>(L"Colliders", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
+		_render_colliders->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 
-		_render_paths = std::make_shared<OptionWithCheckbox>(L"Paths", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
-		_render_paths->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_render_paths = std::make_shared<OptionWithCheckbox>(L"Paths", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
+		_render_paths->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 
-		_render_meshes = std::make_shared<OptionWithCheckbox>(L"Meshes", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
-		_render_meshes->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_render_meshes = std::make_shared<OptionWithCheckbox>(L"Meshes", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
+		_render_meshes->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 
 		_render->addOption(_render_chunks_info);
 		_render->addOption(_render_sprites_outline);
@@ -220,8 +220,8 @@ namespace MapEditor {
 
 		// TOOLS
 
-		_tool_palette = std::make_shared<OptionWithCheckbox>(L"Palette", textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
-		_tool_palette->addValue(textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
+		_tool_palette = std::make_shared<OptionWithCheckbox>(L"Palette", Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_tool_palette->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
 
 		_tool_models_editor = std::make_shared<OptionWithIcon>(
 			L"Models editor",

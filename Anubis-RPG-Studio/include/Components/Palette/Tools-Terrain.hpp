@@ -2,21 +2,22 @@
 #include "Controls/ButtonWithSprite.hpp"
 #include "Components/Palette/Tools.hpp"
 #include "Objects/Object.hpp"
+#include "TexturesManager.hpp"
 
 enum class ToolTerrainType { None, Circle, Rect, Raise, Lower, Smooth, Flatten, Slope, WaterFill, WaterBrush, WaterEraser, WaterSeabed };
 
 class ToolTerrainButton : public ButtonWithSprite {
 public:
-	std::shared_ptr<Texture> _toolTexture;
+	std::shared_ptr<Anubis::Texture> _toolTexture;
 
 	ToolTerrainButton(
-		std::shared_ptr<Texture> texture, 
-		std::shared_ptr<Texture> hoverTexture, 
-		std::shared_ptr<Texture> pressTexture, 
-		std::shared_ptr<Texture> selectedTexture, 
-		std::shared_ptr<Texture> selectedHoverTexture, 
-		std::shared_ptr<Texture> selectedPressTexture, 
-		std::shared_ptr<Texture> toolTexture, 
+		std::shared_ptr<Anubis::Texture> texture, 
+		std::shared_ptr<Anubis::Texture> hoverTexture, 
+		std::shared_ptr<Anubis::Texture> pressTexture, 
+		std::shared_ptr<Anubis::Texture> selectedTexture, 
+		std::shared_ptr<Anubis::Texture> selectedHoverTexture, 
+		std::shared_ptr<Anubis::Texture> selectedPressTexture, 
+		std::shared_ptr<Anubis::Texture> toolTexture, 
 		sf::Vector2i position = sf::Vector2i(0, 0)
 	);
 	~ToolTerrainButton();
@@ -41,13 +42,13 @@ public:
 	~ToolsTerrain();
 
 	void addTool(
-		std::shared_ptr<Texture> texture, 
-		std::shared_ptr<Texture> hoverTexture, 
-		std::shared_ptr<Texture> pressTexture, 
-		std::shared_ptr<Texture> selectedTexture, 
-		std::shared_ptr<Texture> selectedHoverTexture, 
-		std::shared_ptr<Texture> selectedPressTexture, 
-		std::shared_ptr<Texture> toolTexture, 
+		std::shared_ptr<Anubis::Texture> texture, 
+		std::shared_ptr<Anubis::Texture> hoverTexture, 
+		std::shared_ptr<Anubis::Texture> pressTexture, 
+		std::shared_ptr<Anubis::Texture> selectedTexture, 
+		std::shared_ptr<Anubis::Texture> selectedHoverTexture, 
+		std::shared_ptr<Anubis::Texture> selectedPressTexture, 
+		std::shared_ptr<Anubis::Texture> toolTexture, 
 		std::function<void()> function
 	);
 	void setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrainType type);

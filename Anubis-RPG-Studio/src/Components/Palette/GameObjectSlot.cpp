@@ -2,7 +2,7 @@
 #include "RenderWindow.hpp"
 #include "PrefabsManager.hpp"
 
-GameObjectSlot::GameObjectSlot(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position) : Slot(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, inactiveTexture, position) {
+GameObjectSlot::GameObjectSlot(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position) : Slot(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, inactiveTexture, position) {
 	_object = std::weak_ptr<Object>();
 
 	_scene = std::make_shared<Anubis::Scene>();

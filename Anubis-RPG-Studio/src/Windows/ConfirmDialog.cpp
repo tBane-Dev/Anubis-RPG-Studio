@@ -35,13 +35,13 @@ ConfirmDialog::ConfirmDialog(std::wstring title, std::wstring text, sf::Vector2i
 
 	_confirmButton = std::make_shared<ButtonWithTextSpriteAndIcon>(
 		L"Confirm", 
-		textures_manager->getTexture(L"assets\\tex\\windows\\button.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\button_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\button_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button_press.png"),
 		nullptr,
-		textures_manager->getTexture(L"assets\\tex\\windows\\confirm.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\confirm_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\confirm_press.png")
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\confirm.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\confirm_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\confirm_press.png")
 	);
 
 	_confirmButton->_onclick_func = [this]() {
@@ -52,13 +52,13 @@ ConfirmDialog::ConfirmDialog(std::wstring title, std::wstring text, sf::Vector2i
 
 	_cancelButton = std::make_shared<ButtonWithTextSpriteAndIcon>(
 		L"Cancel",
-		textures_manager->getTexture(L"assets\\tex\\windows\\button.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\button_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\button_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button_press.png"),
 		nullptr,
-		textures_manager->getTexture(L"assets\\tex\\windows\\cancel.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\cancel_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\cancel_press.png")
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\cancel.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\cancel_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\cancel_press.png")
 	);
 
 	_cancelButton->_onclick_func = []() { Main::windows_manager->pop_back(); };

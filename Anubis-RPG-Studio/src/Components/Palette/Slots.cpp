@@ -125,33 +125,33 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 	_slotsCount = slotsCount;
 
 	// create slots
-	std::shared_ptr<Texture> slotTexture;
-	std::shared_ptr<Texture> slotHoverTexture;
-	std::shared_ptr<Texture> slotPressTexture;
-	std::shared_ptr<Texture> slotSelectedTexture;
-	std::shared_ptr<Texture> slotSelectedHoverTexture;
-	std::shared_ptr<Texture> slotSelectedPressTexture;
-	std::shared_ptr<Texture> slotInactiveTexture;
+	std::shared_ptr<Anubis::Texture> slotTexture;
+	std::shared_ptr<Anubis::Texture> slotHoverTexture;
+	std::shared_ptr<Anubis::Texture> slotPressTexture;
+	std::shared_ptr<Anubis::Texture> slotSelectedTexture;
+	std::shared_ptr<Anubis::Texture> slotSelectedHoverTexture;
+	std::shared_ptr<Anubis::Texture> slotSelectedPressTexture;
+	std::shared_ptr<Anubis::Texture> slotInactiveTexture;
 
 	if(isBigSlots()) {
 		_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 3 * 160) / 4;
-		slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160.png");
-		slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_hover.png");
-		slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_press.png");
-		slotSelectedTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160.png");
-		slotSelectedHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_hover.png");
-		slotSelectedPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_press.png");
-		slotInactiveTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_inactive.png");
+		slotTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160.png");
+		slotHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_hover.png");
+		slotPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_press.png");
+		slotSelectedTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160.png");
+		slotSelectedHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_hover.png");
+		slotSelectedPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_press.png");
+		slotInactiveTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_inactive.png");
 	}
 	else {
 		_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 6 * 80) / 7;
-		slotTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80.png");
-		slotHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_hover.png");
-		slotPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_press.png");
-		slotSelectedTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80.png");
-		slotSelectedHoverTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_hover.png");
-		slotSelectedPressTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_press.png");
-		slotInactiveTexture = textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_inactive.png");
+		slotTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80.png");
+		slotHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_hover.png");
+		slotPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_press.png");
+		slotSelectedTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80.png");
+		slotSelectedHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_hover.png");
+		slotSelectedPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_press.png");
+		slotInactiveTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_inactive.png");
 	}
 
 	for (int y = 0; y < (_slotsCount.y+1); y++) {

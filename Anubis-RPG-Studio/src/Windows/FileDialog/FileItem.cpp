@@ -65,7 +65,7 @@ void FileItem::draw() {
 	Button::draw();
 
 	// draw icon
-	std::shared_ptr<Texture> icon = nullptr;
+	std::shared_ptr<Anubis::Texture> icon = nullptr;
 	switch (_type) {
 	case FileItemType::Empty:
 		icon = nullptr;
@@ -73,39 +73,39 @@ void FileItem::draw() {
 	case FileItemType::Drive:
 		switch (_state) {
 			case ButtonState::Pressed:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_press.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_press.png");
 				break;
 			case ButtonState::Hover:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_hover.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_hover.png");
 				break;
 			default:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive.png");
 				break;
 		}
 		break;
 	case FileItemType::Directory:
 		switch (_state) {
 			case ButtonState::Pressed:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_press.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_press.png");
 				break;
 			case ButtonState::Hover:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_hover.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_hover.png");
 				break;
 			default:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory.png");
 				break;
 		}
 		break;
 	case FileItemType::File:
 		switch (_state) {
 			case ButtonState::Pressed:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file_press.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file_press.png");
 				break;
 			case ButtonState::Hover:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file_hover.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file_hover.png");
 				break;
 			default:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file.png");
 				break;
 		}
 		break;

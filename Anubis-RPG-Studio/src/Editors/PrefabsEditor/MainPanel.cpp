@@ -35,28 +35,28 @@ namespace PrefabsEditor {
 
 		_save_prefab = std::make_shared<ButtonWithTextAndSprite>(
 			L"Save prefab",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
 			sf::Vector2i(startPosition.x, startPosition.y)
 		);
 
 		_add_prefab = std::make_shared<ButtonWithTextAndSprite>(
 			L"Add prefab",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
 			sf::Vector2i(startPosition.x, startPosition.y + _save_prefab->getSize().y + distance_between_buttons)
 		);
 
 		_remove_prefab = std::make_shared<ButtonWithTextAndSprite>(
 			L"Remove prefab",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
 			sf::Vector2i(startPosition.x, _add_prefab->getPosition().y + _add_prefab->getSize().y + distance_between_buttons)
 		);
 

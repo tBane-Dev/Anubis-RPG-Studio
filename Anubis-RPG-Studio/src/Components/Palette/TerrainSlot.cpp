@@ -5,7 +5,7 @@
 #include "Time.hpp"
 #include "RenderWindow.hpp"
 
-TerrainSlot::TerrainSlot(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position) : Slot(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, inactiveTexture, position) {
+TerrainSlot::TerrainSlot(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position) : Slot(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, inactiveTexture, position) {
 }
 
 TerrainSlot::~TerrainSlot() {
@@ -38,7 +38,7 @@ void TerrainSlot::draw() {
 	if (std::shared_ptr<Prefabs::Water> water = std::dynamic_pointer_cast<Prefabs::Water>(_object.lock())) {
 		states.shader = &*Anubis::shaders_manager->terrain2D_shader;
 		Anubis::shaders_manager->terrain2D_shader->setUniform("startPos", sf::Vector2f(_rect.position));
-		std::shared_ptr<Texture> waterTexture = textures_manager->getTexture(L"assets\\tex\\palette\\waters.png");
+		std::shared_ptr<Anubis::Texture> waterTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\waters.png");
 
 		sf::Sprite waterSprite(*waterTexture->_texture);
 		waterSprite.setTextureRect(water->_textureRect);
@@ -55,7 +55,7 @@ void TerrainSlot::draw() {
 
 	states.shader = &*Anubis::shaders_manager->terrain2D_shader;
 	Anubis::shaders_manager->terrain2D_shader->setUniform("startPos", sf::Vector2f(_rect.position));
-	std::shared_ptr<Texture> texture = textures_manager->getTexture(L"assets\\tex\\tileset.png");
+	std::shared_ptr<Anubis::Texture> texture = Anubis::textures_manager->getTexture(L"assets\\tex\\tileset.png");
 
 	sf::Sprite sprite(*texture->_texture);
 	sprite.setTextureRect(terrain->_textureRect);

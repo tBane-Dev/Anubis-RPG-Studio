@@ -196,7 +196,7 @@ int main() {
 
     loadTheme(); // TO-DO - must be a shared_ptr
     
-    textures_manager = std::make_shared<TexturesManager>();
+    Anubis::textures_manager = std::make_shared<Anubis::TexturesManager>();
     Anubis::shaders_manager = std::make_shared<Anubis::ShadersManager>();
     Anubis::models_manager = std::make_shared<Anubis::ModelsManager>();
     Anubis::sounds_manager = std::make_shared<Anubis::SoundsManager>();

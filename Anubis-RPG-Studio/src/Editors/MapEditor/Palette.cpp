@@ -9,13 +9,13 @@ namespace MapEditor {
 		_categories = std::make_shared<Categories>();
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\terrain.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\terrain.png"),
 			ObjectType::Terrain,
 			[this]() {
 				loadAll(0);
@@ -23,50 +23,50 @@ namespace MapEditor {
 		);
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\waters.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\waters.png"),
 			ObjectType::Water,
 			[this]() { loadAll(1); }
 		);
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\buildings.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\buildings.png"),
 			ObjectType::None,
 			[this]() { loadAll(2); }
 		);
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\natures.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\natures.png"),
 			ObjectType::Nature,
 			[this]() { loadAll(3); }
 		);
 
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\monsters.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\monsters.png"),
 			ObjectType::Monster,
 			[this]() { loadAll(4); }
 		);
@@ -104,24 +104,24 @@ namespace MapEditor {
 			_tools = t;
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
 				[this, t]() { t->setTool(t->_tools[0], ToolTerrainType::None); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\circle.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\circle.png"),
 				[this, t]() {
 					t->setTool(t->_tools[1], ToolTerrainType::Circle);
 					if (_slots->_selectedSlot == nullptr) {
@@ -134,13 +134,13 @@ namespace MapEditor {
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\rect.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\rect.png"),
 				[this, t]() { t->setTool(
 					t->_tools[2], ToolTerrainType::Rect);
 
@@ -154,79 +154,79 @@ namespace MapEditor {
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\raise.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\raise.png"),
 				[this, t]() { t->setTool(t->_tools[5], ToolTerrainType::Raise); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\lower.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\lower.png"),
 				[this, t]() { t->setTool(t->_tools[6], ToolTerrainType::Lower); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\smooth.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\smooth.png"),
 				[this, t]() { t->setTool(t->_tools[7], ToolTerrainType::Smooth); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\flatten.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\flatten.png"),
 				[this, t]() { t->setTool(t->_tools[8], ToolTerrainType::Flatten); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\slope.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\slope.png"),
 				[this, t]() { t->setTool(t->_tools[9], ToolTerrainType::Slope); }
 			);
 
@@ -238,13 +238,13 @@ namespace MapEditor {
 			_tools = t;
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
 				[this, t]() {
 					// cursor without a kind of water - waters can be selected and their level changed
 					t->setTool(t->_tools[0], ToolTerrainType::None);
@@ -254,68 +254,68 @@ namespace MapEditor {
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\fill.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\fill.png"),
 				[this, t]() { t->setTool(t->_tools[1], ToolTerrainType::WaterFill); selectFirstSlot(); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\water_brush.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\water_brush.png"),
 				[this, t]() { t->setTool(t->_tools[2], ToolTerrainType::WaterBrush); selectFirstSlot(); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\eraser.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\eraser.png"),
 				[this, t]() { t->setTool(t->_tools[3], ToolTerrainType::WaterEraser); selectFirstSlot(); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\seabed.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\seabed.png"),
 				[this, t]() { t->setTool(t->_tools[4], ToolTerrainType::WaterSeabed); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
 
 			t->addTool(
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
 

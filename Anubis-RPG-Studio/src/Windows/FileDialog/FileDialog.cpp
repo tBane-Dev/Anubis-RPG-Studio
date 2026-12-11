@@ -89,25 +89,25 @@ void FileDialog::createTop() {
 	int marginLeft = 4;
 
 	_prevButton = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back_press.png"),
 		nullptr,
 		_topInnerRect->position + sf::Vector2i(marginLeft, marginTop)
 	);
 
 	_nextButton = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next_press.png"),
 		nullptr,
 		_topInnerRect->position + sf::Vector2i(32, 0) + sf::Vector2i(marginLeft, marginTop)
 	);
 
 	_upButton = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up_press.png"),
 		nullptr,
 		_topInnerRect->position + sf::Vector2i(64, 0) + sf::Vector2i(marginLeft, marginTop)
 	);
@@ -496,18 +496,18 @@ void FileDialog::createBottom(std::wstring confirmButtonText, std::function<void
 
 	_confirmButton = std::make_shared<ButtonWithTextAndSprite>(
 		confirmButtonText,
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
 		nullptr,
 		position
 	);
 
 	_cancelButton = std::make_shared<ButtonWithTextAndSprite>(
 		L"cancel",
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
 		nullptr,
 		position + sf::Vector2i(128, 0)
 	);

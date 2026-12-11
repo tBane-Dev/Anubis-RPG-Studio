@@ -4,18 +4,18 @@
 
 class CategoryButton : public ButtonWithSprite {
 public:
-	std::shared_ptr<Texture> _categoryTexture;
+	std::shared_ptr<Anubis::Texture> _categoryTexture;
 	ObjectType _type;
 
 	CategoryButton(
 		ObjectType type, 
-		std::shared_ptr<Texture> texture, 
-		std::shared_ptr<Texture> hoverTexture, 
-		std::shared_ptr<Texture> pressTexture, 
-		std::shared_ptr<Texture> selectedTexture,
-		std::shared_ptr<Texture> selectedHoverTexture,
-		std::shared_ptr<Texture> selectedPressTexture,
-		std::shared_ptr<Texture> categoryTexture, 
+		std::shared_ptr<Anubis::Texture> texture, 
+		std::shared_ptr<Anubis::Texture> hoverTexture, 
+		std::shared_ptr<Anubis::Texture> pressTexture, 
+		std::shared_ptr<Anubis::Texture> selectedTexture,
+		std::shared_ptr<Anubis::Texture> selectedHoverTexture,
+		std::shared_ptr<Anubis::Texture> selectedPressTexture,
+		std::shared_ptr<Anubis::Texture> categoryTexture, 
 		sf::Vector2i position = sf::Vector2i(0, 0)
 	);
 	~CategoryButton();
@@ -47,13 +47,13 @@ public:
 	sf::Vector2i getPosition();
 	sf::Vector2i getSize();
 	void addCategory(
-		std::shared_ptr<Texture> texture, 
-		std::shared_ptr<Texture> hoverTexture, 
-		std::shared_ptr<Texture> pressTexture, 
-		std::shared_ptr<Texture> selectedTexture,
-		std::shared_ptr<Texture> selectedHoverTexture,
-		std::shared_ptr<Texture> selectedPressTexture,
-		std::shared_ptr<Texture> categoryTexture, 
+		std::shared_ptr<Anubis::Texture> texture, 
+		std::shared_ptr<Anubis::Texture> hoverTexture, 
+		std::shared_ptr<Anubis::Texture> pressTexture, 
+		std::shared_ptr<Anubis::Texture> selectedTexture,
+		std::shared_ptr<Anubis::Texture> selectedHoverTexture,
+		std::shared_ptr<Anubis::Texture> selectedPressTexture,
+		std::shared_ptr<Anubis::Texture> categoryTexture, 
 		ObjectType type, 
 		std::function<void()> function);
 	std::shared_ptr<CategoryButton> getCategory(ObjectType type);

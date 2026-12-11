@@ -4,7 +4,7 @@
 #include "Cursor.hpp"
 #include "RenderWindow.hpp"
 
-ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position)
+ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position)
 : Button() {
 
 	_texture = texture;
@@ -22,7 +22,7 @@ ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Texture> texture, std::shared
 
 }
 
-ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position)
+ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position)
 	: Button() {
 
 	_texture = texture;
@@ -48,7 +48,7 @@ void ButtonWithSprite::draw() {
 
 	Button::draw();
 
-	std::shared_ptr<Texture> texture;
+	std::shared_ptr<Anubis::Texture> texture;
 
 	if (_isActive) {
 		if (_isSelected) {

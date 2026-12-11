@@ -18,25 +18,25 @@ namespace ModelsEditor {
 
 		_sphere = std::make_shared<ButtonWithTextAndSprite>(
 			L"Sphere",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
 			sf::Vector2i(getPosition().x + (getSize().x - 192) / 2 - 104, getPosition().y + (getSize().y - 64) / 2 + 16)
 		);
 
 		_cuboid = std::make_shared<ButtonWithTextAndSprite>(
 			L"Cuboid",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\selectedBottomButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
 			sf::Vector2i(getPosition().x + (getSize().x - 192) / 2 + 104, getPosition().y + (getSize().y - 64) / 2 + 16)
 		);
 

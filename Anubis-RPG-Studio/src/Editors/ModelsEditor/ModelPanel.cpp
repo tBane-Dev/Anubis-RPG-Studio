@@ -19,10 +19,10 @@ namespace ModelsEditor {
 
 		_btn = std::make_shared<ButtonWithTextAndSprite>(
 			L"Load Model (*.glb)",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton_inactive.png"),
 			sf::Vector2i(getPosition().x + (getSize().x - 300) / 2, getPosition().y + (getSize().y - 64) / 2 + 16)
 		);
 

@@ -95,7 +95,7 @@ namespace ModelsEditor {
 		if (ModelsEditor::editor && ModelsEditor::editor->_preview_panel && model) {
 
 			int triangles = 0;
-			std::vector<std::shared_ptr<Texture>> textures;
+			std::vector<std::shared_ptr<Anubis::Texture>> textures;
 
 			for (auto& mesh : model->_meshes) {
 				if (!mesh)

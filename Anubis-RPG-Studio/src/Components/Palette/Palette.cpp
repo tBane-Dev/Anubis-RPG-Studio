@@ -19,7 +19,7 @@ namespace Components {
 		if (Palette::terrains.empty()) {
 			// 8 terrains of the smooth map: water, beach, meadow, swamp, bog, highland, dry lava, lava
 			// rect = the terrain in tileset.png (one column, every terrain is a square)
-			int size = (int)textures_manager->getTexture(L"assets\\tex\\tileset.png")->_texture->getSize().x;
+			int size = (int)Anubis::textures_manager->getTexture(L"assets\\tex\\tileset.png")->_texture->getSize().x;
 
 			for (int i = 0; i < 8; i++)
 				Palette::terrains.emplace_back(std::make_shared<Terrain>(i, sf::IntRect(sf::Vector2i(0, i * size), sf::Vector2i(size, size))));
@@ -46,12 +46,12 @@ namespace Components {
 		_brushSize = 2;
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr,
 			ObjectType::None,
 			[this]() {
@@ -60,12 +60,12 @@ namespace Components {
 		);
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr, 
 			ObjectType::None,
 			[this]() {
@@ -74,12 +74,12 @@ namespace Components {
 		);
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr, 
 			ObjectType::None,
 			[this]() {
@@ -88,12 +88,12 @@ namespace Components {
 		);
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr, 
 			ObjectType::None,
 			[this]() {
@@ -102,12 +102,12 @@ namespace Components {
 		);
 
 		_categories->addCategory(
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
 			nullptr,
 			ObjectType::None,
 			[this]() {

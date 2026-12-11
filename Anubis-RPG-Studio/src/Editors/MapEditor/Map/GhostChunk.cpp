@@ -12,7 +12,7 @@
 
 namespace MapEditor {
 
-	GhostChunkButton::GhostChunkButton(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> inactiveTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, inactiveTexture, position) {
+	GhostChunkButton::GhostChunkButton(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, inactiveTexture, position) {
 		
 	}
 
@@ -96,7 +96,7 @@ namespace MapEditor {
 
 	void GhostChunkButton::draw() {
 
-		std::shared_ptr<Texture> texture;
+		std::shared_ptr<Anubis::Texture> texture;
 
 		if (_isActive) {
 			switch (_state)
@@ -147,10 +147,10 @@ namespace MapEditor {
 		_rect = sf::IntRect(sf::Vector2i(0, 0), sf::Vector2i(Chunk::tilesCols * Tile::tileSize, Chunk::tilesRows * Tile::tileSize));
 
 		_button = std::make_shared<GhostChunkButton>(
-			textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus.png"),
-			textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus_press.png")
+			Anubis::textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\ghost_chunk_plus_press.png")
 		);
 	}
 

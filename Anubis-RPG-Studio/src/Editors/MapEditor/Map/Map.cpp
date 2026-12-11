@@ -15,12 +15,13 @@
 #include <array>
 #include <cmath>
 #include "SoundsManager.hpp"
+#include "TexturesManager.hpp"
+
 
 namespace MapEditor {
 	Map::Map() {
 		_ghostChunk = std::make_shared<GhostChunk>();
-		_texture = textures_manager->getTexture(L"assets\\tex\\tileset.png");
-
+		_texture = Anubis::textures_manager->getTexture(L"assets\\tex\\tileset.png");
 		// sound
 		addSounds();
 	}
@@ -622,7 +623,7 @@ namespace MapEditor {
 		if (_waters.empty() || !shader || shader->getNativeHandle() == 0)
 			return;
 
-		std::shared_ptr<Texture> noise = textures_manager->getTexture(L"assets\\tex\\noise.png");
+		std::shared_ptr<Anubis::Texture> noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
 
 		if (!noise || !noise->_texture)
 			return;
@@ -1115,7 +1116,6 @@ namespace MapEditor {
 		shader->setUniform("uShadowMap", 1);
 		shader->setUniform("uShadowStrength", 0.45f);
 		shader->setUniform("uShadowSamples", map_editor->_scene->_shadowSamples);
-
 		glEnable(GL_DEPTH_TEST);
 		glDepthFunc(GL_LESS);
 		glDepthMask(GL_TRUE);

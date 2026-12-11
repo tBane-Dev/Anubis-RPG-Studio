@@ -4,7 +4,7 @@
 #include "DebugLog.hpp"
 #include <algorithm>
 
-ToolTerrainButton::ToolTerrainButton(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> toolTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
+ToolTerrainButton::ToolTerrainButton(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> toolTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
 	_toolTexture = toolTexture;
 }
 
@@ -41,15 +41,15 @@ ToolsTerrain::ToolsTerrain() : Tools() {
 	_text->setString(L"Tools");
 
 	_prev = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev_press.png")
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev_press.png")
 	);
 
 	_next = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next_press.png")
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next_press.png")
 	);
 
 	_inner_margin = (600 - 2 * _main_margin - 2*_outer_margin - _prev->getSize().x - _next->getSize().x - 5 * 64) / 6;
@@ -67,7 +67,7 @@ ToolsTerrain::~ToolsTerrain() {
 
 }
 
-void ToolsTerrain::addTool(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> toolTexture, std::function<void()> function) {
+void ToolsTerrain::addTool(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> toolTexture, std::function<void()> function) {
 	std::shared_ptr<ToolTerrainButton> toolButton = std::make_shared<ToolTerrainButton>(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, toolTexture);
 	toolButton->_onclick_func = function;
 	_tools.push_back(toolButton);

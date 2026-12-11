@@ -30,8 +30,8 @@ namespace BuildingsEditor {
 
 		_file_back_to_map_editor = std::make_shared<OptionWithIcon>(
 			L"Back to map editor",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			L"Esc"
 		);
 
@@ -43,8 +43,8 @@ namespace BuildingsEditor {
 
 		_file_exit = std::make_shared<OptionWithIcon>(
 			L"Exit",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png") // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png") // TO-DO
 		);
 
 		_file->addOption(_file_back_to_map_editor);
@@ -53,13 +53,13 @@ namespace BuildingsEditor {
 
 		// RENDER
 
-		_render_grid = std::make_shared<OptionWithCheckbox>(L"Grid", textures_manager->getTexture(L"assets\\tex\\unchecked.png"), textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
-		_render_grid->addValue(textures_manager->getTexture(L"assets\\tex\\checked.png"), textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
+		_render_grid = std::make_shared<OptionWithCheckbox>(L"Grid", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"));
+		_render_grid->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 		_render_grid->_checkbox->setValue(1);
 
-		_render_walls_look = std::make_shared<OptionWithCheckbox>(L"Walls Look", textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_1.png"), textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_1_hover.png"));
-		_render_walls_look->addValue(textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_2.png"), textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_2_hover.png"));
-		_render_walls_look->addValue(textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_3.png"), textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_3_hover.png"));
+		_render_walls_look = std::make_shared<OptionWithCheckbox>(L"Walls Look", Anubis::textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_1.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_1_hover.png"));
+		_render_walls_look->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_2.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_2_hover.png"));
+		_render_walls_look->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_3.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\BuildingsEditor\\main_menu\\walls_3_hover.png"));
 		_render_walls_look->_checkbox->setValue(1);
 
 		_render->addOption(_render_grid);

@@ -25,28 +25,28 @@ namespace ModelsEditor {
 
 		_saveBtn = std::make_shared<ButtonWithTextAndSprite>(
 			L"Save Model",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
 			sf::Vector2i(startPosition.x+16, startPosition.y)
 		);
 
 		_addBtn = std::make_shared<ButtonWithTextAndSprite>(
 			L"Add Model",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"),
 			sf::Vector2i(startPosition.x +16, _saveBtn->getPosition().y + _saveBtn->getSize().y + marginBetweenButtons)
 		);
 
 		_removeBtn = std::make_shared<ButtonWithTextAndSprite>(
 			L"Remove Model",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"), 
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_inactive.png"), 
 			sf::Vector2i(startPosition.x + 16, _addBtn->getPosition().y + _addBtn->getSize().y + marginBetweenButtons)
 		);
 

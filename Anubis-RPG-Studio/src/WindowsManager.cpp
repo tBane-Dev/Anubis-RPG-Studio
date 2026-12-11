@@ -23,9 +23,9 @@ namespace Main {
 		_titleText->setPosition(sf::Vector2f(_rect.position) + sf::Vector2f(10, 4));
 
 		_closeButton = std::make_shared<ButtonWithSprite>(
-			textures_manager->getTexture(L"assets\\tex\\windows\\close.png"),
-			textures_manager->getTexture(L"assets\\tex\\windows\\close_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\windows\\close_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\close.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\close_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\close_press.png"),
 			nullptr,
 			_rect.position + sf::Vector2i(_rect.size.x - 32, + border)
 			);

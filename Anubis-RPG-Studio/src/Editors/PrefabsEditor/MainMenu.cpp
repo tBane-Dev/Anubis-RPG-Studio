@@ -29,8 +29,8 @@ namespace PrefabsEditor {
 
 		_file_back_to_map_editor = std::make_shared<OptionWithIcon>(
 			L"Back to map editor",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			L"Esc"
 		);
 
@@ -42,8 +42,8 @@ namespace PrefabsEditor {
 
 		_file_exit = std::make_shared<OptionWithIcon>(
 			L"Exit",
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
-			textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png") // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png") // TO-DO
 		);
 
 		_file->addOption(_file_back_to_map_editor);

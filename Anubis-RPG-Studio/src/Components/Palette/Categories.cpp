@@ -6,7 +6,7 @@
 #include "Editors/BuildingsEditor/Editor.hpp"
 
 
-CategoryButton::CategoryButton(ObjectType type, std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> categoryTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
+CategoryButton::CategoryButton(ObjectType type, std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> categoryTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
 	_type = type;
 	_categoryTexture = categoryTexture;
 }
@@ -50,15 +50,15 @@ Categories::Categories() {
 	_text->setFillColor(basic_text_color);
 
 	_prev = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev_press.png")
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev_press.png")
 	);
 
 	_next = std::make_shared<ButtonWithSprite>(
-		textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next_press.png")
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next_press.png")
 	);
 
 	_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - _prev->getSize().x - _next->getSize().x - 5 * 64) / 6;
@@ -80,7 +80,7 @@ sf::Vector2i Categories::getSize() {
 	return _rect.size;
 }
 
-void Categories::addCategory(std::shared_ptr<Texture> texture, std::shared_ptr<Texture> hoverTexture, std::shared_ptr<Texture> pressTexture, std::shared_ptr<Texture> selectedTexture, std::shared_ptr<Texture> selectedHoverTexture, std::shared_ptr<Texture> selectedPressTexture, std::shared_ptr<Texture> categoryTexture, ObjectType type, std::function<void()> function) {
+void Categories::addCategory(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> categoryTexture, ObjectType type, std::function<void()> function) {
 	std::shared_ptr<CategoryButton> categoryButton = std::make_shared<CategoryButton>(type, texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, categoryTexture);
 	categoryButton->_onclick_func = function;
 	_categories.push_back(categoryButton);

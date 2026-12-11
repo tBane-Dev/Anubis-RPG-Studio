@@ -14,10 +14,10 @@ namespace PrefabsEditor {
 
 		_set_mesh = std::make_shared<ButtonWithTextAndSprite>(
 			L"Set Mesh",
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
-			textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_press.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_inactive.png"),
 			sf::Vector2i(_rect.position.x + _rect.size.x / 2 - 192 / 2, _rect.position.y + margin.y + 192 + 16)
 		);
 

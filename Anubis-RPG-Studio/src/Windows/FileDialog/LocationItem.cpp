@@ -60,13 +60,13 @@ void LocationItem::setFile(std::wstring name, std::shared_ptr<Location> location
 
 	if (_location && (*_location->_path.get() == std::filesystem::path() || hasChildren(*_location->_path))) { // std::filesystem::path() (This PC) or directory with children
 		_opener = std::make_shared<Checkbox>(
-			textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToOpen.png"),
-			textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToOpen_hover.png")
+			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToOpen.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToOpen_hover.png")
 		);
 
 		_opener->addValue(
-			textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToClose.png"),
-			textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToClose_hover.png")
+			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToClose.png"),
+			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToClose_hover.png")
 		);
 
 		_opener->setValue(0);
@@ -129,7 +129,7 @@ void LocationItem::draw() {
 	}
 
 	// draw icon
-	std::shared_ptr<Texture> icon = nullptr;
+	std::shared_ptr<Anubis::Texture> icon = nullptr;
 
 	switch (_type) {
 	case LocationItemType::Empty:
@@ -138,26 +138,26 @@ void LocationItem::draw() {
 	case LocationItemType::Drive:
 		switch (_state) {
 			case ButtonState::Pressed:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_press.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_press.png");
 				break;
 			case ButtonState::Hover:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_hover.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_hover.png");
 				break;
 			default:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive.png");
 				break;
 		}
 		break;
 	case LocationItemType::Directory:
 		switch (_state) {
 			case ButtonState::Pressed:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_press.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_press.png");
 				break;
 			case ButtonState::Hover:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_hover.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_hover.png");
 				break;
 			default:
-				icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory.png");
+				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory.png");
 				break;
 		}
 		break;
@@ -165,13 +165,13 @@ void LocationItem::draw() {
 	case LocationItemType::PC:
 		switch (_state) {
 		case ButtonState::Pressed:
-			icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc_press.png");
+			icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc_press.png");
 			break;
 		case ButtonState::Hover:
-			icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc_hover.png");
+			icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc_hover.png");
 			break;
 		default:
-			icon = textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc.png");
+			icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc.png");
 			break;
 		}
 		break;

@@ -188,18 +188,18 @@ void AnimationsListDialog::createBottom(std::function<void()> function) {
 
 	_confirmButton = std::make_shared<ButtonWithTextAndSprite>(
 		L"select",
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
 		nullptr,
 		pos
 	);
 
 	_cancelButton = std::make_shared<ButtonWithTextAndSprite>(
 		L"cancel",
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
-		textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
+		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_press.png"),
 		nullptr,
 		pos + sf::Vector2i(128, 0)
 	);
