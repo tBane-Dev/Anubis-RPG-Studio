@@ -310,12 +310,14 @@ int main() {
             elapsed = 0.0f;
         }
 
-        Anubis::GUI_manager->Element_hovered = nullptr;
-        Main::editor_manager->cursorHover();
-		Main::windows_manager->cursorHover();
-
-        // handle events
         if (Anubis::render_window->hasFocus()) {
+
+            // cursor hover
+            Anubis::GUI_manager->Element_hovered = nullptr;
+            Main::editor_manager->cursorHover();
+            Main::windows_manager->cursorHover();
+
+            // handle events
             while (const std::optional event = Anubis::render_window->pollEvent()) {
 
                 if (event->is<sf::Event::Closed>()) {

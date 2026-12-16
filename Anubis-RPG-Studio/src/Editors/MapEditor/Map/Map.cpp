@@ -988,7 +988,7 @@ namespace MapEditor {
 			Anubis::GUI_manager->Element_hovered = shared_from_this();
 		}
 
-		//_ghostChunk->cursorHover(); // TO-DO
+		_ghostChunk->cursorHover(); // TO-DO
 	}
 
 	void Map::handleEvent(const sf::Event& event) {
@@ -1006,7 +1006,7 @@ namespace MapEditor {
 		}
 
 
-		//_ghostChunk->handleEvent(event); // TO-DO
+		_ghostChunk->handleEvent(event); // TO-DO
 
 	}
 

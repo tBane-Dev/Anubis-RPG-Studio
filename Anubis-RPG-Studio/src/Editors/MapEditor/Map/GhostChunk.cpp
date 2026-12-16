@@ -160,8 +160,8 @@ namespace MapEditor {
 
 	void GhostChunk::cursorHover() {
 
-		std::shared_ptr<CameraOnMap> camera = MapEditor::editor->_camera;
 		std::shared_ptr<CursorOnMap> cursor = MapEditor::editor->_cursor_on_map;
+		std::shared_ptr<Anubis::Camera> camera = MapEditor::editor->_scene->_camera;
 
 		if (!camera)
 			return;
@@ -173,62 +173,31 @@ namespace MapEditor {
 		if (cursor->_isSelecting || cursor->_isDragging)
 			return;
 
-		sf::View view = camera->_view;
-		sf::Vector2f size = view.getSize();
-		sf::Vector2f center = view.getCenter();
-		sf::Vector2u windowSize = Anubis::render_window->getSize();
-		sf::FloatRect viewport = view.getViewport();
-
-		if (windowSize.x == 0 || windowSize.y == 0 || size.x <= 0.f || size.y <= 0.f)
+		// hill in front of the ghost chunk
+		if (cursor->_isOnTerrain)
 			return;
 
-		sf::Vector2i mouse = sf::Mouse::getPosition(*Anubis::render_window);
-
-		sf::IntRect windowRect(sf::Vector2i(0, 0), sf::Vector2i(windowSize));
+		sf::Vector2i mouse = Cursors::cursor->_position;
+		sf::IntRect windowRect(sf::Vector2i(0, 0), sf::Vector2i(Anubis::render_window->getSize()));
 
 		if (!windowRect.contains(mouse))
 			return;
 
-		float viewportX = viewport.position.x * windowSize.x;
-		float viewportY = viewport.position.y * windowSize.y;
-		float viewportWidth = viewport.size.x * windowSize.x;
-		float viewportHeight = viewport.size.y * windowSize.y;
+		sf::Vector3f origin, dir;
 
-		if (viewportWidth <= 0.f || viewportHeight <= 0.f)
+		if (!MapEditor::editor->_scene->screenToRay(mouse, origin, dir))
 			return;
 
-		float u = (mouse.x - viewportX) / viewportWidth;
-		float v = (mouse.y - viewportY) / viewportHeight;
-
-		if (u < 0.f || u >= 1.f || v < 0.f || v >= 1.f)
+		if (dir.y > -0.0001f)
 			return;
 
-		float aspect = float(windowSize.x) / windowSize.y;
-		float distance = (size.y * 0.5f) / std::tan(60.f * 0.5f * 3.14159265f / 180.f);
+		// the ray hits the plane y = 0
+		float t = -origin.y / dir.y;
 
-		float angle = sf::degrees(camera->_angle).asRadians();
-		float s = std::sin(angle);
-		float c = std::cos(angle);
-		float f = 1.7320508f;
-
-		float ndcX = u * 2.f - 1.f;
-		float screenY = v * 2.f - 1.f;
-
-		 float denominator = f * c + screenY * s;
-
-		if (std::abs(denominator) < 0.000001f)
+		if (t <= 0.f)
 			return;
 
-		float py = screenY * distance / denominator;
-		float depth = distance - py * s;
-
-		if (depth <= 0.1f)
-			return;
-
-		float px = ndcX * aspect * depth / f;
-
-		// Pozycja kursora na mapie przed projekcją.
-		sf::Vector2f mapPosition(center.x + px, center.y + py);
+		sf::Vector2f mapPosition(origin.x + dir.x * t, origin.z + dir.z * t);
 
 		int chunkWidth = Chunk::tilesCols * Tile::tileSize;
 		int chunkHeight = Chunk::tilesRows * Tile::tileSize;
@@ -253,21 +222,17 @@ namespace MapEditor {
 			_button->_onclick_func = [this, coords]() {
 
 				int offsetX = 0;
-				int offsetY = 0;
+				int offsetZ = 0;
 
 				if (coords.x < 0) offsetX = -coords.x;
-				if (coords.y < 0) offsetY = -coords.y;
+				if (coords.y < 0) offsetZ = -coords.y;
 
 				int pixelOffsetX = offsetX * Chunk::tilesCols * Tile::tileSize;
-				int pixelOffsetY = offsetY * Chunk::tilesRows * Tile::tileSize;
+				int pixelOffsetZ = offsetZ * Chunk::tilesRows * Tile::tileSize;
 
 				// move the camera
-				if (offsetX != 0) MapEditor::editor->_camera->_position.x += (float)pixelOffsetX;
-				if (offsetY != 0) MapEditor::editor->_camera->_position.y += (float)pixelOffsetY;
-
-				
-				MapEditor::editor->_camera->update();
-				MapEditor::editor->_camera->setView();
+				if (offsetX != 0) MapEditor::editor->_scene->_camera->_position.x += (float)pixelOffsetX;
+				if (offsetZ != 0) MapEditor::editor->_scene->_camera->_position.z += (float)pixelOffsetZ;
 
 				// move the gameobjects
 				for (auto& chunk : MapEditor::editor->_map->_chunks) {
@@ -275,7 +240,7 @@ namespace MapEditor {
 
 						sf::Vector2i pos = sf::Vector2i(go->getPosition());
 						if (offsetX != 0) pos.x += pixelOffsetX;
-						if (offsetY != 0) pos.y += pixelOffsetY;
+						if (offsetZ != 0) pos.y += pixelOffsetZ;
 						go->setPosition(sf::Vector2f(pos));
 					}
 				}
@@ -284,24 +249,24 @@ namespace MapEditor {
 				std::shared_ptr<Map> map = MapEditor::editor->_map;
 
 				// move existing chunks if new chunk would have negative coords
-				if (offsetX != 0 || offsetY != 0) {
+				if (offsetX != 0 || offsetZ != 0) {
 					for (auto& c : map->_chunks) {
 						c->_coords.x += offsetX;
-						c->_coords.y += offsetY;
+						c->_coords.y += offsetZ;
 					}
 
 					for (auto& water : map->_waters) {
 						for (auto& waterChunk : water->_chunks)
-							waterChunk->_coords += sf::Vector2i(offsetX, offsetY);
+							waterChunk->_coords += sf::Vector2i(offsetX, offsetZ);
 
 						for (auto& seed : water->_seeds)
-							seed += sf::Vector2f((float)pixelOffsetX, (float)pixelOffsetY);
+							seed += sf::Vector2f((float)pixelOffsetX, (float)pixelOffsetZ);
 					}
 				}
 
 				std::shared_ptr<Chunk> newChunk = std::make_shared<Chunk>(
 					coords.x + offsetX,
-					coords.y + offsetY
+					coords.y + offsetZ
 				);
 
 				map->addChunk(newChunk, 2);
