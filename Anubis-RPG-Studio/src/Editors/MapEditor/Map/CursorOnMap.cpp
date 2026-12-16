@@ -366,33 +366,38 @@ namespace MapEditor {
 
 		if (_object.expired()) {
 
-			if (const auto* mm = event.getIf<sf::Event::MouseMoved>(); mm && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
-				if (!_isDragging) {
-					if (!_isSelecting) {
-						_selectionRect.position = _position;
-						_isSelecting = true;
-						_selectionStartOnTerrain = MapEditor::editor->_map->pickTerrain(_position, _selectionStart);
+			if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == MapEditor::editor->_map) {
+				if (const auto* mm = event.getIf<sf::Event::MouseMoved>(); mm && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left)) {
+					if (!_isDragging) {
+						if (!_isSelecting) {
+							_selectionRect.position = _position;
+							_isSelecting = true;
+							_selectionStartOnTerrain = MapEditor::editor->_map->pickTerrain(_position, _selectionStart);
+						}
+						_selectionRect.size = _position - _selectionRect.position;
+						return;
 					}
-					_selectionRect.size = _position - _selectionRect.position;
-					return;
 				}
 			}
 
-			// A click on the empty background (outside the terrain, not on GUI) also deselects.
-			if (const auto* mbp = event.getIf<sf::Event::MouseButtonPressed>(); mbp && mbp->button == sf::Mouse::Button::Left && Anubis::GUI_manager->Element_hovered == nullptr) {
+			if (Anubis::GUI_manager->Element_hovered == nullptr) {
+				// A click on the empty background (outside the terrain, not on GUI) also deselects.
+				if (const auto* mbp = event.getIf<sf::Event::MouseButtonPressed>(); mbp && mbp->button == sf::Mouse::Button::Left) {
 
-				bool ctrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl);
-				bool shift = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift);
+					bool ctrl = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl);
+					bool shift = sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LShift);
 
-				if (!ctrl && !shift) {
-					for (auto& object : _selectedObjects) {
-						if (object->_object)
-							object->_object->_isSelected = false;
+					if (!ctrl && !shift) {
+						for (auto& object : _selectedObjects) {
+							if (object->_object)
+								object->_object->_isSelected = false;
+						}
+						_selectedObjects.clear();
+						_prevSelectedObjects.clear();
 					}
-					_selectedObjects.clear();
-					_prevSelectedObjects.clear();
 				}
 			}
+			
 
 			if (Anubis::GUI_manager->Element_pressed == MapEditor::editor->_map) {
 
