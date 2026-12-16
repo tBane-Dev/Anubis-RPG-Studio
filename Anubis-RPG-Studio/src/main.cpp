@@ -291,8 +291,9 @@ int main() {
         if(Anubis::deltaTime.asSeconds() > 0.1f) {
             Anubis::deltaTime = sf::seconds(0.1f);
 		}
-           
-        Cursors::cursor->update();
+          
+        if (Anubis::render_window->hasFocus())
+            Cursors::cursor->update();
 
         // FPS TIMER
         float dtFPS = FPSClock.restart().asSeconds();
@@ -310,10 +311,11 @@ int main() {
             elapsed = 0.0f;
         }
 
+        Anubis::GUI_manager->Element_hovered = nullptr;
+
         if (Anubis::render_window->hasFocus()) {
 
             // cursor hover
-            Anubis::GUI_manager->Element_hovered = nullptr;
             Main::editor_manager->cursorHover();
             Main::windows_manager->cursorHover();
 
