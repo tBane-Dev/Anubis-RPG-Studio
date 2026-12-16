@@ -22,6 +22,8 @@ std::wstring ObjectTypeToWString(ObjectType type) {
 			return L"Nature";
 		case ObjectType::Water:
 			return L"Water";
+		case ObjectType::Plant:
+			return L"Plant";
 		default:
 			return L"Unknown";
 	};
@@ -36,6 +38,8 @@ ObjectType WStringToObjectType(std::wstring type) {
 		return ObjectType::Nature;
 	else if (type == L"Water")
 		return ObjectType::Water;
+	else if (type == L"Plant")
+		return ObjectType::Plant;
 	
 	else
 		return ObjectType::None;

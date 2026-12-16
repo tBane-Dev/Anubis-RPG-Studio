@@ -193,6 +193,7 @@ namespace Anubis {
         texturePaths.push_back(L"assets\\tex\\palette\\categories\\doors.png");
         texturePaths.push_back(L"assets\\tex\\palette\\categories\\windows.png");
         texturePaths.push_back(L"assets\\tex\\palette\\categories\\wall_mounted.png");
+        texturePaths.push_back(L"assets\\tex\\palette\\categories\\plants.png");
 
         texturePaths.push_back(L"assets\\tex\\palette\\tools\\prev.png");
         texturePaths.push_back(L"assets\\tex\\palette\\tools\\prev_hover.png");

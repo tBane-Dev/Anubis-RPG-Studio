@@ -3,6 +3,7 @@
 #include "Components/Palette/Palette.hpp"
 #include "Components/Palette/TerrainSlot.hpp"
 #include "Components/Palette/GameObjectSlot.hpp"
+#include "Components/Palette/PlantSlot.hpp"
 #include "Components/Palette/Slot.hpp"
 #include "Components/Palette/Tools.hpp"
 #include "Components/Palette/Tools-Terrain.hpp"	
@@ -54,24 +55,27 @@ sf::Vector2i Slots::getSize() {
 	return _rect.size;
 }
 
-// terrains and waters have big slots (160 x 160)
-bool Slots::isBigSlots() {
-	return _type == ObjectType::Terrain || _type == ObjectType::Water;
+int Slots::getSlotSize() {
+	if (_type == ObjectType::Terrain || _type == ObjectType::Water) return 160;
+	if (_type == ObjectType::Plant) return 120;
+	return 80;
 }
 
-std::vector<std::shared_ptr<Object>> Slots::getBigObjects() {
+std::vector<std::shared_ptr<Object>> Slots::getObjects() {
 
 	std::vector<std::shared_ptr<Object>> objects;
 
 	if (_type == ObjectType::Terrain)
 		for (auto& terrain : Components::Palette::terrains) objects.push_back(terrain);
-
-	if (_type == ObjectType::Water)
+	else if (_type == ObjectType::Water)
 		for (auto& water : Components::Palette::waters) objects.push_back(water);
+	else if (_type == ObjectType::Plant)
+		for (auto& plant : Components::Palette::plants) objects.push_back(plant);
+	else
+		for (auto& prefab : Anubis::prefabs_manager->getPrefabs(_type)) objects.push_back(prefab);
 
 	return objects;
 }
-
 void Slots::setPosition(sf::Vector2i position) {
 
 	_rect.position = position + sf::Vector2i(_main_margin, _main_margin);
@@ -88,10 +92,7 @@ void Slots::setPosition(sf::Vector2i position) {
 	}
 
 	// Slots
-	int slotSize = 80;
-
-	if (isBigSlots())
-		slotSize = 160;
+	int slotSize = getSlotSize();
 
 	int scrollOffset = 0;
 
@@ -118,6 +119,7 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 	case ObjectType::Water: t = L"Waters"; break;
 	case ObjectType::Nature: t = L"Nature"; break;
 	case ObjectType::Monster: t = L"Monsters"; break;
+	case ObjectType::Plant: t = L"Plants"; break;
 	default: t = L"Other"; break;
 	}
 	_text->setString(t);
@@ -133,60 +135,60 @@ void Slots::createSlots(sf::Vector2i slotsCount) {
 	std::shared_ptr<Anubis::Texture> slotSelectedPressTexture;
 	std::shared_ptr<Anubis::Texture> slotInactiveTexture;
 
-	if(isBigSlots()) {
-		_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 3 * 160) / 4;
-		slotTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160.png");
-		slotHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_hover.png");
-		slotPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_press.png");
-		slotSelectedTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160.png");
-		slotSelectedHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_hover.png");
-		slotSelectedPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_160_press.png");
-		slotInactiveTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_160_inactive.png");
-	}
-	else {
-		_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - 6 * 80) / 7;
-		slotTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80.png");
-		slotHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_hover.png");
-		slotPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_press.png");
-		slotSelectedTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80.png");
-		slotSelectedHoverTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_hover.png");
-		slotSelectedPressTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\selected_80_press.png");
-		slotInactiveTexture = Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\slots\\slot_80_inactive.png");
-	}
+	int slotSize = getSlotSize();
+	std::wstring path = L"assets\\tex\\palette\\slots\\";
+	std::wstring size = std::to_wstring(slotSize);
+
+	_inner_margin = (600 - 2 * _main_margin - 2 * _outer_margin - 32 - _slotsCount.x * slotSize) / (_slotsCount.x + 1);
+	slotTexture = Anubis::textures_manager->getTexture(path + L"slot_" + size + L".png");
+	slotHoverTexture = Anubis::textures_manager->getTexture(path + L"slot_" + size + L"_hover.png");
+	slotPressTexture = Anubis::textures_manager->getTexture(path + L"slot_" + size + L"_press.png");
+	slotSelectedTexture = Anubis::textures_manager->getTexture(path + L"selected_" + size + L".png");
+	slotSelectedHoverTexture = Anubis::textures_manager->getTexture(path + L"selected_" + size + L"_hover.png");
+	slotSelectedPressTexture = Anubis::textures_manager->getTexture(path + L"selected_" + size + L"_press.png");
+	slotInactiveTexture = Anubis::textures_manager->getTexture(path + L"slot_" + size + L"_inactive.png");
 
 	for (int y = 0; y < (_slotsCount.y+1); y++) {
 		for (int x = 0; x < (_slotsCount.x); x++) {
-			sf::Vector2i position;
 			
-			if (isBigSlots()) {
-				position = sf::Vector2i(_rect.position.x + _outer_margin + x * (160 + _inner_margin), _rect.position.y + _main_margin + _outer_margin + _top_margin + y * (160 + _inner_margin));
-				_slots.emplace_back(std::make_shared<TerrainSlot>(
-					slotTexture,
-					slotHoverTexture,
-					slotPressTexture,
-					slotSelectedTexture,
-					slotSelectedHoverTexture,
+			std::shared_ptr<Slot> slot;
+
+			if (_type == ObjectType::Plant)
+				slot = std::make_shared<PlantSlot>(
+					slotTexture, 
+					slotHoverTexture, 
+					slotPressTexture, 
+					slotSelectedTexture, 
+					slotSelectedHoverTexture, 
 					slotSelectedPressTexture,
-					slotInactiveTexture,
-					position
-				));
-			}
-			else {
-				position = sf::Vector2i(_rect.position.x + _outer_margin + x * (80 + _inner_margin), _rect.position.y + _main_margin + _outer_margin + _top_margin + y * (80 + _inner_margin));
-				_slots.emplace_back(std::make_shared<GameObjectSlot>(
-					slotTexture,
-					slotHoverTexture,
-					slotPressTexture,
-					slotSelectedTexture,
-					slotSelectedHoverTexture,
-					slotSelectedPressTexture,
-					slotInactiveTexture,
-					position
-				));
-				
-			}
-			
-			_slots.back()->setActive(false);
+					slotInactiveTexture
+				);
+			else if (_type == ObjectType::Terrain || _type == ObjectType::Water)
+				slot = std::make_shared<TerrainSlot>(
+					slotTexture, 
+					slotHoverTexture, 
+					slotPressTexture, 
+					slotSelectedTexture, 
+					slotSelectedHoverTexture, 
+					slotSelectedPressTexture, 
+					slotInactiveTexture, 
+					sf::Vector2i(0, 0)
+				);
+			else
+				slot = std::make_shared<GameObjectSlot>(
+					slotTexture, 
+					slotHoverTexture, 
+					slotPressTexture, 
+					slotSelectedTexture, 
+					slotSelectedHoverTexture, 
+					slotSelectedPressTexture, 
+					slotInactiveTexture, 
+					sf::Vector2i(0, 0)
+				);
+
+			slot->setActive(false);
+			_slots.push_back(slot);
+
 		}
 	}
 }
@@ -195,99 +197,35 @@ void Slots::generateScrollbar() {
 	sf::Vector2i scrollbarPosition = sf::Vector2i(_rect.position.x + _rect.size.x - 32 - _outer_margin, _rect.position.y + _main_margin + _top_margin);
 	sf::Vector2i scrollbarSize = sf::Vector2i(32, _rect.size.y - 2 * _main_margin - _top_margin);
 
-	int rowsTotal;
-	int rowsVisible;
-	int rowHeight;
-	int scrollbarValue;
-	int scrollbarMaxValue;
-	int scrollbarSliderSize;
+	int rowHeight = getSlotSize() + _inner_margin;
+	int rowsTotal = (int)std::ceil((float)getObjects().size() / (float)_slotsCount.x);
+	int maxValue = std::max(0, (rowsTotal - _slotsCount.y) * rowHeight);
+	int scrollStep = rowHeight / 4;
 
-	if (isBigSlots()) {
-		rowsTotal = (int)std::ceil((float)getBigObjects().size() / (float)_slotsCount.x);
-		rowsVisible = _slotsCount.y;
-		rowHeight = 160 + _inner_margin;
-		scrollbarValue = 0;
-		scrollbarMaxValue = std::max(0, (rowsTotal - rowsVisible) * rowHeight);
-		scrollbarSliderSize = _slotsCount.y * (160 + _inner_margin);
-	}
-	else {
-		rowsTotal = (int)std::ceil((float)Anubis::prefabs_manager->getPrefabs(_type).size() / (float)_slotsCount.x);
-		rowsVisible = _slotsCount.y;
-		rowHeight = 80 + _inner_margin;
-		scrollbarValue = 0;
-		scrollbarMaxValue = std::max(0, (rowsTotal - rowsVisible) * rowHeight);
-		scrollbarSliderSize = _slotsCount.y * (80 + _inner_margin);
-	}
-	
+	if (getSlotSize() == 80)
+		scrollStep = rowHeight / 10;
 
-	if (isBigSlots()) {
-		_scrollbar = std::make_shared<Scrollbar>(scrollbarPosition.x, scrollbarPosition.y, scrollbarSize.x, scrollbarSize.y, 0, scrollbarMaxValue, scrollbarSliderSize, scrollbarValue);
-		_scrollbar->setScrollArea(std::make_shared<sf::IntRect>(
-			sf::Vector2i(_rect.position.x + _outer_margin, _rect.position.y + _main_margin + _top_margin + _outer_margin),
-			sf::Vector2i(_rect.size.x - 32 - 2 * _outer_margin, _rect.size.y - 2 * _main_margin - _top_margin - _outer_margin)),
-			(160 + _inner_margin) / 4);
-	}
-	else {
-		_scrollbar = std::make_shared<Scrollbar>(scrollbarPosition.x, scrollbarPosition.y, scrollbarSize.x, scrollbarSize.y, 0, scrollbarMaxValue, scrollbarSliderSize, scrollbarValue);
-		_scrollbar->setScrollArea(std::make_shared<sf::IntRect>(
-			sf::Vector2i(_rect.position.x + _outer_margin, _rect.position.y + _main_margin + _top_margin + _outer_margin),
-			sf::Vector2i(_rect.size.x - 32 - 2 * _outer_margin, _rect.size.y - 2 * _main_margin - _top_margin - _outer_margin)),
-			(80 + _inner_margin) / 10);
-	}
-
+	_scrollbar = std::make_shared<Scrollbar>(scrollbarPosition.x, scrollbarPosition.y, scrollbarSize.x, scrollbarSize.y, 0, maxValue, _slotsCount.y * rowHeight, 0);
+	_scrollbar->setScrollArea(std::make_shared<sf::IntRect>(
+		sf::Vector2i(_rect.position.x + _outer_margin, _rect.position.y + _main_margin + _top_margin + _outer_margin),
+		sf::Vector2i(_rect.size.x - 32 - 2 * _outer_margin, _rect.size.y - 2 * _main_margin - _top_margin - _outer_margin)),
+		scrollStep);
 
 	_scrollbar->_func = [this]() {
-		int i = 0;
-		for (auto& slot : _slots) {
-			updateObjects();
-
-			sf::Vector2i position;
-			if (isBigSlots()) {
-				position = sf::Vector2i(
-					_rect.position.x + _outer_margin + (i % _slotsCount.x) * (160 + _inner_margin),
-					_rect.position.y + _main_margin + _top_margin + _outer_margin + (i / _slotsCount.x) * (160 + _inner_margin) - (_scrollbar->getValue() % (160 + _inner_margin))
-				);
-			}
-			else {
-				position = sf::Vector2i(
-					_rect.position.x + _outer_margin + (i % _slotsCount.x) * (80 + _inner_margin),
-					_rect.position.y + _main_margin + _top_margin + _outer_margin + (i / _slotsCount.x) * (80 + _inner_margin) - (_scrollbar->getValue() % (80 + _inner_margin))
-				);
-			}
-
-			slot->setPosition(position);
-			i += 1;
-		}
-		};
+		updateObjects();
+		setPosition(_rect.position - sf::Vector2i(_main_margin, _main_margin));
+	};
 }
 
 void Slots::loadObjects() {
 
 	selectSlot(_selectedSlotId);
 
-	if (isBigSlots()) {
+	std::vector<std::shared_ptr<Object>> objects = getObjects();
 
-		std::vector<std::shared_ptr<Object>> bigObjects = getBigObjects();
-
-		for (int i = 0; i < (_slotsCount.x) * (_slotsCount.y + 1); i++) {
-			if (i < bigObjects.size()) {
-				_slots[i]->setObject(bigObjects[i]);
-				_slots[i]->setActive(true);
-			}
-			else {
-				_slots[i]->_object = std::weak_ptr<Object>();
-				_slots[i]->setActive(false);
-			}
-		}
-
-		return;
-	}
-
-	std::vector<std::shared_ptr<Prefabs::GameObject>> prefabs = Anubis::prefabs_manager->getPrefabs(_type);
-
-	for (int i = 0; i < (_slotsCount.x) * (_slotsCount.y+1); i++) {
-		if (i < prefabs.size()) {
-			_slots[i]->setObject(prefabs[i]);
+	for (int i = 0; i < _slots.size(); i++) {
+		if (i < objects.size()) {
+			_slots[i]->setObject(objects[i]);
 			_slots[i]->setActive(true);
 		}
 		else {
@@ -299,38 +237,15 @@ void Slots::loadObjects() {
 
 void Slots::updateObjects() {
 
-	int startIndex;
-	
-	if(isBigSlots())
-		startIndex = _scrollbar->getValue() / (160 + _inner_margin) * _slotsCount.x;
-	else
-		startIndex = _scrollbar->getValue() / (80 + _inner_margin) * _slotsCount.x;
+	int startIndex = _scrollbar->getValue() / (getSlotSize() + _inner_margin) * _slotsCount.x;
 
 	selectSlot(_selectedSlotId);
 
-	if (isBigSlots()) {
+	std::vector<std::shared_ptr<Object>> objects = getObjects();
 
-		std::vector<std::shared_ptr<Object>> bigObjects = getBigObjects();
-
-		for (int i = 0; i < (_slotsCount.x) * (_slotsCount.y + 1); i++) {
-			if (i + startIndex < bigObjects.size()) {
-				_slots[i]->_object = bigObjects[i + startIndex];
-				_slots[i]->setActive(true);
-			}
-			else {
-				_slots[i]->_object = std::weak_ptr<Object>();
-				_slots[i]->setActive(false);
-			}
-		}
-
-		return;
-	}
-
-	std::vector<std::shared_ptr<Prefabs::GameObject>> prefabs = Anubis::prefabs_manager->getPrefabs(_type);
-	
-	for (int i = 0; i < (_slotsCount.x) * (_slotsCount.y+1); i++) {
-		if (i + startIndex < prefabs.size()) {
-			_slots[i]->_object = prefabs[i + startIndex];
+	for (int i = 0; i < _slots.size(); i++) {
+		if (i + startIndex < objects.size()) {
+			_slots[i]->_object = objects[i + startIndex];
 			_slots[i]->setActive(true);
 		}
 		else {
@@ -347,15 +262,13 @@ void Slots::setCategory(ObjectType type) {
 		selectSlot(-1);
 	}
 
-	// +1 because scrollbar takes one slot space
-	if (isBigSlots()) {
-		createSlots(sf::Vector2i(3, 3));
-		_rect.size = sf::Vector2i(600 - 2 * _main_margin, _slotsCount.y * (160 + _inner_margin) + 2 * _main_margin + _top_margin + _outer_margin);
-	}
-	else {
-		createSlots(sf::Vector2i(6, 9));
-		_rect.size = sf::Vector2i(600 - 2 * _main_margin, _slotsCount.y * (80 + _inner_margin) + 2 * _main_margin + _top_margin + _outer_margin);
-	}
+	sf::Vector2i slotsCount(6, 9);
+
+	if (getSlotSize() == 160) slotsCount = sf::Vector2i(3, 3);
+	if (getSlotSize() == 120) slotsCount = sf::Vector2i(4, 4);
+
+	createSlots(slotsCount);
+	_rect.size = sf::Vector2i(600 - 2 * _main_margin, _slotsCount.y * (getSlotSize() + _inner_margin) + 2 * _main_margin + _top_margin + _outer_margin);
 
 
 	generateScrollbar();
@@ -374,11 +287,7 @@ void Slots::setFunction(std::function<void(std::shared_ptr<Slot> slot, int selec
 		slot->_onclick_func = [this, slot, i, function]() {
 
 			if (!slot->_object.expired()) {
-				int slotHeight;
-				if(isBigSlots())
-					slotHeight = 160 + _inner_margin;
-				else
-					slotHeight = 80 + _inner_margin;
+				int slotHeight = getSlotSize() + _inner_margin;
 				int startIndex = _scrollbar->getValue() / (slotHeight) * _slotsCount.x;
 				function(slot, i + startIndex);
 			}
@@ -398,11 +307,7 @@ void Slots::selectSlot(int selectedSlotId) {
 		return;
 	}
 
-	int slotHeight;
-	if(isBigSlots())
-		slotHeight = 160 + _inner_margin;
-	else
-		slotHeight = 80 + _inner_margin;
+	int slotHeight = getSlotSize() + _inner_margin;
 
 	int startIndex = _scrollbar->getValue() / slotHeight * _slotsCount.x;
 	int localSlotId = selectedSlotId - startIndex;
@@ -499,7 +404,7 @@ void Slots::draw() {
 	view.setViewport(vp);
 	Anubis::render_window->setView(view);
 
-	if (MapEditor::editor->_palette->_slots->isBigSlots() ) {
+	if (_type == ObjectType::Terrain || _type == ObjectType::Water) {
 		Anubis::shaders_manager->terrain2D_shader->setUniform("resolution", sf::Vector2f(Anubis::render_window->getSize()));
 		Anubis::shaders_manager->terrain2D_shader->setUniform("time", Anubis::currentTime.asSeconds());
 	}

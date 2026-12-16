@@ -36,7 +36,13 @@ void GameObjectSlot::setObject(std::shared_ptr<Object> object) {
 		return;
 
 	std::shared_ptr<Anubis::Model3D> model = std::make_shared<Anubis::Model3D>(*prefab->_model.lock());
+	setModel(model);
+}
 
+void GameObjectSlot::setModel(std::shared_ptr<Anubis::Model3D> model) {
+
+	_scene->_models.clear();
+	_model = nullptr;
 	sf::Vector3f boundsMin;
 	sf::Vector3f boundsMax;
 	bool hasBounds = false;

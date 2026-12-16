@@ -12,6 +12,7 @@ namespace Components {
 
 	std::vector<std::shared_ptr<Terrain>> Palette::terrains;
 	std::vector<std::shared_ptr<Prefabs::Water>> Palette::waters;
+	std::vector<std::shared_ptr<Prefabs::Plant>> Palette::plants;
 
 	Palette::Palette() : Element() {
 
@@ -31,6 +32,9 @@ namespace Components {
 			Palette::waters.emplace_back(std::make_shared<Prefabs::Water>(1, L"Swamp", sf::IntRect(sf::Vector2i(0, 64), sf::Vector2i(64, 64))));
 			Palette::waters.emplace_back(std::make_shared<Prefabs::Water>(2, L"Lava", sf::IntRect(sf::Vector2i(0, 128), sf::Vector2i(64, 64))));
 		}
+
+		if (Palette::plants.empty())
+			Palette::plants.emplace_back(std::make_shared<Prefabs::Plant>(0, L"Grass"));
 
 		sf::Vector2i size;
 		size.x = 600;

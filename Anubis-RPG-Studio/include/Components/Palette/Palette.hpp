@@ -9,7 +9,7 @@
 #include "Components/Palette/Slots.hpp"
 #include "Objects/Terrain.hpp"
 #include "Prefabs/Water.hpp"
-
+#include "Prefabs/Plant.hpp"
 
 namespace Components {
 	class Palette : public Anubis::Element {
@@ -17,6 +17,7 @@ namespace Components {
 
 		static std::vector<std::shared_ptr<Terrain>> terrains;
 		static std::vector<std::shared_ptr<Prefabs::Water>> waters;
+		static std::vector<std::shared_ptr<Prefabs::Plant>> plants;
 
 		sf::IntRect _rect;
 		std::shared_ptr<Categories> _categories;

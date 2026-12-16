@@ -27,7 +27,8 @@ public:
 	);
 	~GameObjectSlot();
 
-	virtual void setObject(std::shared_ptr<Object> object);\
+	virtual void setObject(std::shared_ptr<Object> object);
+	void setModel(std::shared_ptr<Anubis::Model3D> model);
 
 	void drawModel();
 

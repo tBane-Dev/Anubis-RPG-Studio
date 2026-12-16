@@ -34,6 +34,19 @@ namespace MapEditor {
 			[this]() { loadAll(1); }
 		);
 
+		// TO-DO - add ( before that add moving/scrolling categories in palette)
+		//_categories->addCategory(
+		//	Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
+		//	Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
+		//	Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_press.png"),
+		//	Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
+		//	Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
+		//	Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
+		//	Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\buildings.png"),
+		//	ObjectType::None,
+		//	[this]() { loadAll(2); }
+		//);
+
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category_hover.png"),
@@ -41,8 +54,8 @@ namespace MapEditor {
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\selected_press.png"),
-			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\buildings.png"),
-			ObjectType::None,
+			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\plants.png"),
+			ObjectType::Plant,
 			[this]() { loadAll(2); }
 		);
 
