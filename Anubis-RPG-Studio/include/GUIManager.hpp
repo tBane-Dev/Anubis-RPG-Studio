@@ -19,6 +19,7 @@ namespace Anubis {
 		sf::View _view;
 		std::shared_ptr<Element> Element_hovered;
 		std::shared_ptr<Element> Element_pressed;
+		sf::Keyboard::Key Shortcut_Key;
 
 		GUIManager();
 		~GUIManager();

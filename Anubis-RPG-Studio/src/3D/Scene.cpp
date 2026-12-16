@@ -9,6 +9,7 @@
 #include <unordered_set>
 #include <algorithm>
 #include <functional>
+#include "GUIManager.hpp"
 
 namespace Anubis {
 
@@ -1379,7 +1380,9 @@ namespace Anubis {
 		if (!_cameraCanMove) {
 			return;
 		}
-			
+		
+		if (Anubis::GUI_manager->Shortcut_Key != sf::Keyboard::Key::Unknown)
+			return;
 
 		// WASD / arrows: the map moves by a constant number of pixels per second at every zoom level.
 		sf::Vector2f pixelDelta(0.f, 0.f);

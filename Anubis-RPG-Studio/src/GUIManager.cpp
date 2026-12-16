@@ -33,6 +33,8 @@ namespace Anubis {
 
 		Element_hovered = nullptr;
 		Element_pressed = nullptr;
+		Shortcut_Key = sf::Keyboard::Key::Unknown;
+
 	}
 
 	GUIManager::~GUIManager() {

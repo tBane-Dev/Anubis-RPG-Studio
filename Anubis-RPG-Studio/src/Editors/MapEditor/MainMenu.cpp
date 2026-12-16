@@ -16,6 +16,8 @@
 #include "Editors/MapEditor/Map/Map.hpp"
 #include "History.hpp"
 
+#include "GUIManager.hpp"
+
 namespace MapEditor {
 
 	void saveTheObjectsCount(std::ofstream& file) {
@@ -294,11 +296,19 @@ namespace MapEditor {
 
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) && kp->code == sf::Keyboard::Key::Z) {
 				_undo->_onclick_func();
+				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Z;
 				return;
 			}
 
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) && kp->code == sf::Keyboard::Key::Y) {
 				_redo->_onclick_func();
+				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Y;
+				return;
+			}
+
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) && kp->code == sf::Keyboard::Key::S) {
+				//_file_save_project->click();
+				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::S;
 				return;
 			}
 		}

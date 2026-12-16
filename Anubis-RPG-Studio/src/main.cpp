@@ -332,6 +332,11 @@ int main() {
             Main::editor_manager->handleEvent(*event);
             Main::windows_manager->handleEvent(*event);
 
+            if (Anubis::GUI_manager->Shortcut_Key != sf::Keyboard::Key::Unknown) {
+                if (const auto* kp = event->getIf<sf::Event::KeyReleased>(); kp && kp->code == Anubis::GUI_manager->Shortcut_Key) {
+                    Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Unknown;
+                }
+            }
         }
 
         // update
