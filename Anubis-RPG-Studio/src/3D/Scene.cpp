@@ -1377,10 +1377,13 @@ namespace Anubis {
 
 		_cameraIsMoving = false;
 
+		if (!Anubis::render_window->hasFocus())
+			return;
+
 		if (!_cameraCanMove) {
 			return;
 		}
-		
+
 		if (Anubis::GUI_manager->Shortcut_Key != sf::Keyboard::Key::Unknown)
 			return;
 

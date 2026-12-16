@@ -291,7 +291,7 @@ int main() {
         if(Anubis::deltaTime.asSeconds() > 0.1f) {
             Anubis::deltaTime = sf::seconds(0.1f);
 		}
-
+           
         Cursors::cursor->update();
 
         // FPS TIMER
@@ -315,26 +315,28 @@ int main() {
 		Main::windows_manager->cursorHover();
 
         // handle events
-        while (const std::optional event = Anubis::render_window->pollEvent()) {
+        if (Anubis::render_window->hasFocus()) {
+            while (const std::optional event = Anubis::render_window->pollEvent()) {
 
-            if (event->is<sf::Event::Closed>()) {
-                Anubis::render_window->close();
-                exit(0);
-            }
+                if (event->is<sf::Event::Closed>()) {
+                    Anubis::render_window->close();
+                    exit(0);
+                }
 
-            if(event->is<sf::Event::Resized>()) {
-				sf::Vector2u newSize = event->getIf<sf::Event::Resized>()->size;
-                Anubis::render_window->setSize(newSize);
-                Anubis::GUI_manager->resize(sf::Vector2i(newSize));
+                if (event->is<sf::Event::Resized>()) {
+                    sf::Vector2u newSize = event->getIf<sf::Event::Resized>()->size;
+                    Anubis::render_window->setSize(newSize);
+                    Anubis::GUI_manager->resize(sf::Vector2i(newSize));
 
-			}
+                }
 
-            Main::editor_manager->handleEvent(*event);
-            Main::windows_manager->handleEvent(*event);
+                Main::editor_manager->handleEvent(*event);
+                Main::windows_manager->handleEvent(*event);
 
-            if (Anubis::GUI_manager->Shortcut_Key != sf::Keyboard::Key::Unknown) {
-                if (const auto* kp = event->getIf<sf::Event::KeyReleased>(); kp && kp->code == Anubis::GUI_manager->Shortcut_Key) {
-                    Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Unknown;
+                if (Anubis::GUI_manager->Shortcut_Key != sf::Keyboard::Key::Unknown) {
+                    if (const auto* kp = event->getIf<sf::Event::KeyReleased>(); kp && kp->code == Anubis::GUI_manager->Shortcut_Key) {
+                        Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Unknown;
+                    }
                 }
             }
         }
