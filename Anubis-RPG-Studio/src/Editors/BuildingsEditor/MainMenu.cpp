@@ -41,6 +41,20 @@ namespace BuildingsEditor {
 			MapEditor::editor->_map->addSounds();
 			};
 
+		_file_import = std::make_shared<OptionWithIcon>(
+			L"Import building",
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			L"Ctrl+I"
+		);
+
+		_file_export = std::make_shared<OptionWithIcon>(
+			L"Export building",
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			L"Ctrl+E"
+		);
+
 		_file_exit = std::make_shared<OptionWithIcon>(
 			L"Exit",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
@@ -48,6 +62,8 @@ namespace BuildingsEditor {
 		);
 
 		_file->addOption(_file_back_to_map_editor);
+		_file->addOption(_file_import);
+		_file->addOption(_file_export);
 		_file->addOption(_file_exit);
 
 

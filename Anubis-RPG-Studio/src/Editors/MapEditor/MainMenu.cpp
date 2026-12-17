@@ -3,8 +3,9 @@
 #include "Editors/ModelsEditor/Editor.hpp"
 #include "Editors/PrefabsEditor/Editor.hpp"
 #include "Editors/BuildingsEditor/Editor.hpp"
-#include "WindowsManager.hpp" // TO-DO - to delete
-#include "Windows/FileDialog/FileDialog.hpp" // TO-DO - to delete
+#include "WindowsManager.hpp"
+#include "Windows/FileDialog/FileDialog.hpp"
+#include "Windows/ConfirmDialog.hpp"
 #include "DebugLog.hpp"
 
 #include "Loader.hpp"
@@ -162,7 +163,8 @@ namespace MapEditor {
 		_file_exit = std::make_shared<OptionWithIcon>(
 			L"Exit",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
-			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png")  // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"),  // TO-DO
+			L"Esc"
 		);
 
 		_file->addOption(_file_new_project);
@@ -311,6 +313,7 @@ namespace MapEditor {
 				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::S;
 				return;
 			}
+
 		}
 
 		Components::MainMenu::handleEvent(event);
