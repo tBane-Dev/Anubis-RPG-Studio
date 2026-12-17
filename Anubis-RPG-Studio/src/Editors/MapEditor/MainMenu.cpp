@@ -162,6 +162,10 @@ namespace MapEditor {
 
 				if (std::filesystem::exists(save_window->getPathFile())) {
 					std::shared_ptr<ConfirmDialog> confirm_dialog = std::make_shared<ConfirmDialog>(L"Overwrite file", L"File already exists. Do you want to\nreplace it?");
+					sf::Vector2i wpos = save_window->getPosition();
+					sf::Vector2i wsize = save_window->getSize();
+					sf::Vector2i csize = confirm_dialog->getSize();
+					confirm_dialog->setPosition(wpos + (wsize - csize) / 2);
 					confirm_dialog->_confirmButton->_onclick_func = [f]() {
 						f();
 						Main::windows_manager->pop_back();

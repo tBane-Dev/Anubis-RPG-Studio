@@ -42,4 +42,5 @@ void OptionWithIcon::draw() {
 		sprite.setPosition(sf::Vector2f(_rect.position));
 		Anubis::render_window->draw(sprite);
 	}
+
 }

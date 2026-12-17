@@ -60,6 +60,9 @@ namespace ModelsEditor {
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png") // TO-DO
 		);
 
+		_file_import->setActive(false);
+		_file_export->setActive(false);
+
 		_file->addOption(_file_back_to_map_editor);
 		_file->addOption(_file_import);
 		_file->addOption(_file_export);

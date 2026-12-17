@@ -10,5 +10,5 @@ public:
 	~OptionWithIcon();
 
 	void setText(std::wstring text);
-	void draw();
+	virtual void draw();
 };
