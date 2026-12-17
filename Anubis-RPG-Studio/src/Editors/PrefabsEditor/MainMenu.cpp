@@ -79,5 +79,9 @@ namespace PrefabsEditor {
 
 	void MainMenu::handleEvent(const sf::Event& event) {
 		Components::MainMenu::handleEvent(event);
+
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Escape) {
+			_file_back_to_map_editor->click();
+		}
 	}
 }
