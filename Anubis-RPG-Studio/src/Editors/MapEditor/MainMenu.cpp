@@ -167,6 +167,19 @@ namespace MapEditor {
 			L"Esc"
 		);
 
+		_file_exit->_onclick_func = []() {
+			std::shared_ptr<ConfirmDialog> confirm_dialog = std::make_shared<ConfirmDialog>(L"Exit", L"Are you sure you want to exit?");
+			sf::Vector2i wSize = sf::Vector2i(Anubis::render_window->getSize());
+			sf::Vector2i cSize = confirm_dialog->getSize();
+			confirm_dialog->setPosition((wSize - cSize) / 2);
+			confirm_dialog->_confirmButton->_onclick_func = []() {
+				exit(0);
+				};
+
+			Main::windows_manager->push_back(confirm_dialog);
+		};
+
+
 		_file->addOption(_file_new_project);
 		_file->addOption(_file_open_project);
 		_file->addOption(_file_save_project);
@@ -314,6 +327,9 @@ namespace MapEditor {
 				return;
 			}
 
+			if (kp->code == sf::Keyboard::Key::Escape) {
+				_file_exit->click();
+			}
 		}
 
 		Components::MainMenu::handleEvent(event);
