@@ -103,21 +103,23 @@ namespace ModelsEditor {
 	void MainMenu::handleEvent(const sf::Event& event) {
 		Components::MainMenu::handleEvent(event);
 
-		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp) {
-			if (kp->code == sf::Keyboard::Key::C) {
-				_render_colliders->_checkbox->nextValue();
-				return;
-			}
-
-			if (kp->code == sf::Keyboard::Key::V) {
-				_render_skeleton->_checkbox->nextValue();
-				return;
-			}
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Escape) {
+			_file_back_to_map_editor->click();
 		}
+
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::C) {
+			_render_colliders->_checkbox->nextValue();
+		}
+
+		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::V) {
+			_render_skeleton->_checkbox->nextValue();
+		}
+		
 	}
 
 	void MainMenu::update() {
 
 		Components::MainMenu::update();
+
 	}
 }
