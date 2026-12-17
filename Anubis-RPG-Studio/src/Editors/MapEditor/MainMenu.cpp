@@ -146,15 +146,31 @@ namespace MapEditor {
 			closeMenu();
 			std::shared_ptr<FileDialog> save_window = std::make_shared<FileDialog>(L"Save Project", L"Save");
 			std::function<void()> save_function = [save_window]() {
-				std::ofstream file;
-				file.open(save_window->getPathFile(), std::ios::out | std::ios::trunc | std::ios::binary);
-				saveTheObjectsCount(file);
-				Anubis::models_manager->saveToProject(file);
-				Anubis::prefabs_manager->saveToProject(file);
-				MapEditor::editor->_map->saveToProject(file);
-				MapEditor::editor->_game_objects->saveToProject(file);
-				file.close();
 
+				std::function<void()> f = [save_window]() {
+					std::ofstream file;
+					file.open(save_window->getPathFile(), std::ios::out | std::ios::trunc | std::ios::binary);
+					saveTheObjectsCount(file);
+					Anubis::models_manager->saveToProject(file);
+					Anubis::prefabs_manager->saveToProject(file);
+					MapEditor::editor->_map->saveToProject(file);
+					MapEditor::editor->_game_objects->saveToProject(file);
+					file.close();
+				};
+
+				if (std::filesystem::exists(save_window->getPathFile())) {
+					std::shared_ptr<ConfirmDialog> confirm_dialog = std::make_shared<ConfirmDialog>(L"Overwrite file", L"File already exists. Do you want to\nreplace it?");
+					confirm_dialog->_confirmButton->_onclick_func = [f]() {
+						f();
+						Main::windows_manager->pop_back();
+						Main::windows_manager->pop_back();
+						};
+					Main::windows_manager->push_back(confirm_dialog);
+				}
+				else {
+					f();
+					Main::windows_manager->pop_back();
+				}
 			};
 			save_window->setFunction(save_function);
 			Main::windows_manager->push_back(save_window);
@@ -310,20 +326,27 @@ namespace MapEditor {
 			}
 
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) && kp->code == sf::Keyboard::Key::Z) {
-				_undo->_onclick_func();
+				_undo->click();
 				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Z;
 				return;
 			}
 
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) && kp->code == sf::Keyboard::Key::Y) {
-				_redo->_onclick_func();
+				_redo->click();
 				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Y;
 				return;
 			}
 
 			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) && kp->code == sf::Keyboard::Key::S) {
-				//_file_save_project->click();
+				_file_save_project->click();
 				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::S;
+				return;
+
+			}
+			
+			if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::LControl) && kp->code == sf::Keyboard::Key::O) {
+				_file_open_project->click();
+				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::O;
 				return;
 			}
 

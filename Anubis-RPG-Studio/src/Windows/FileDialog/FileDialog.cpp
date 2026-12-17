@@ -534,7 +534,6 @@ void FileDialog::setFunction(std::function<void()> function) {
 	_confirmButton->_onclick_func = [this, function]() {
 		std::wstring filename = _fileNameInput->getText();
 		if (filename != L"") {
-			_closeButton->_onclick_func();
 
 			if (function)
 				function();
@@ -730,6 +729,7 @@ void FileDialog::cursorHover() {
 }
 
 void FileDialog::handleEvent(const sf::Event& event) {
+
 	Main::Window::handleEvent(event);
 
 	_leftScrollbar->handleEvent(event);
