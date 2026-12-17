@@ -120,6 +120,8 @@ namespace MapEditor {
 						MapEditor::editor->_map->loadFromProject(file, loader);
 						MapEditor::editor->_game_objects->loadFromProject(file, loader);
 						loader->end();
+
+						Main::windows_manager->pop_back();
 					}
 					catch (const std::exception& e) {
 						std::string msg = e.what();

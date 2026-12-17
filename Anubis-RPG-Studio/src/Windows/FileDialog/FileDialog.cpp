@@ -732,6 +732,17 @@ void FileDialog::handleEvent(const sf::Event& event) {
 
 	Main::Window::handleEvent(event);
 
+	if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Escape) {
+		_cancelButton->click();
+		return;
+	}
+
+	if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Enter) {
+		_confirmButton->click();
+		return;
+	}
+
+
 	_leftScrollbar->handleEvent(event);
 	_rightScrollbar->handleEvent(event);
 
