@@ -33,6 +33,20 @@ namespace ModelsEditor {
 			L"Esc"
 		);
 
+		_file_import = std::make_shared<OptionWithIcon>(
+			L"Import model",
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			L"Ctrl+I"
+		);
+
+		_file_export = std::make_shared<OptionWithIcon>(
+			L"Export model",
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
+			L"Ctrl+E"
+		);
+
 		_file_back_to_map_editor->_onclick_func = []() {
 			Main::editor_manager->pop_back();
 			ModelsEditor::editor = nullptr;
@@ -47,6 +61,8 @@ namespace ModelsEditor {
 		);
 
 		_file->addOption(_file_back_to_map_editor);
+		_file->addOption(_file_import);
+		_file->addOption(_file_export);
 		_file->addOption(_file_exit);
 
 		// RENDER

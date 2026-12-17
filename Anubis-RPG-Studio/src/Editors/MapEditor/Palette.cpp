@@ -384,6 +384,24 @@ namespace MapEditor {
 				}
 			);
 		}
+		else if (_categories->_selectedType == ObjectType::Plant) {
+
+			// add functions for slots
+			_slots->setFunction(
+				[this](std::shared_ptr<Slot> slot, int selectedSlotId) {
+
+					MapEditor::editor->_cursor_on_map->_object = slot->_object;
+					_slots->selectSlot(selectedSlotId);
+				}
+			);
+
+			// add tooltips
+			for (auto& slot : _slots->_slots) {
+				if (std::dynamic_pointer_cast<Prefabs::Plant>(slot->_object.lock())) {
+					slot->setTooltip(256.0f, std::dynamic_pointer_cast<Prefabs::Plant>(slot->_object.lock())->getName(), L"");
+				}
+			}
+		}
 		else {
 
 			// add functions for slots

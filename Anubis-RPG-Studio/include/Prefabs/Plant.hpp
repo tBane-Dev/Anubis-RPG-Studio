@@ -10,5 +10,7 @@ namespace Prefabs {
 
 		Plant(int id, std::wstring name);
 		~Plant();
+
+		std::wstring getName();
 	};
 }

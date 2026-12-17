@@ -10,4 +10,8 @@ namespace Prefabs {
 	Plant::~Plant() {
 
 	}
+
+	std::wstring Plant::getName() {
+		return _name;
+	}
 }
