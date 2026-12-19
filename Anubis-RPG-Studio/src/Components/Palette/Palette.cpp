@@ -123,7 +123,7 @@ namespace Components {
 		loadAll(0);
 
 		if (auto tools = std::dynamic_pointer_cast<ToolsTerrain>(_tools)) {
-			tools->setTool(nullptr, ToolTerrainType::None);
+			tools->setTool(nullptr);
 		}
 	}
 

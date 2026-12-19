@@ -93,7 +93,7 @@ namespace BuildingsEditor {
 		
 		if(auto tools = std::dynamic_pointer_cast<ToolsTerrain>(_tools); tools) {
 			if (tools->_toolType == ToolTerrainType::None) {
-				tools->setTool(tools->_tools[0], ToolTerrainType::None);
+				tools->setTool(tools->_tools[0]);
 			}
 		}
 

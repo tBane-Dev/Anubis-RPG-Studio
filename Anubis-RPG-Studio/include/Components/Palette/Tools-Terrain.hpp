@@ -4,10 +4,11 @@
 #include "Objects/Object.hpp"
 #include "TexturesManager.hpp"
 
-enum class ToolTerrainType { None, Circle, Rect, Raise, Lower, Flatten, Slope, WaterFill, WaterSeabed, WaterBrush, WaterEraser,  };
+enum class ToolTerrainType { None, Circle, Rect, Decrease, Increase, Raise, Lower, Flatten, Slope, WaterFill, WaterSeabed, WaterBrush, WaterEraser,  };
 
 class ToolTerrainButton : public ButtonWithSprite {
 public:
+	ToolTerrainType _type = ToolTerrainType::None;
 	std::shared_ptr<Anubis::Texture> _toolTexture;
 
 	ToolTerrainButton(
@@ -17,6 +18,7 @@ public:
 		std::shared_ptr<Anubis::Texture> selectedTexture, 
 		std::shared_ptr<Anubis::Texture> selectedHoverTexture, 
 		std::shared_ptr<Anubis::Texture> selectedPressTexture, 
+		ToolTerrainType type,
 		std::shared_ptr<Anubis::Texture> toolTexture, 
 		sf::Vector2i position = sf::Vector2i(0, 0)
 	);
@@ -48,10 +50,11 @@ public:
 		std::shared_ptr<Anubis::Texture> selectedTexture, 
 		std::shared_ptr<Anubis::Texture> selectedHoverTexture, 
 		std::shared_ptr<Anubis::Texture> selectedPressTexture, 
+		ToolTerrainType type,
 		std::shared_ptr<Anubis::Texture> toolTexture, 
 		std::function<void()> function
 	);
-	void setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrainType type);
+	void setTool(std::shared_ptr<ToolTerrainButton> button);
 	void setPage(int page);
 	bool isOnPage(int toolIndex);
 	virtual void setPosition(sf::Vector2i position);

@@ -4,7 +4,8 @@
 #include "DebugLog.hpp"
 #include <algorithm>
 
-ToolTerrainButton::ToolTerrainButton(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> toolTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
+ToolTerrainButton::ToolTerrainButton(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, ToolTerrainType type, std::shared_ptr<Anubis::Texture> toolTexture, sf::Vector2i position) : ButtonWithSprite(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, nullptr, position) {
+	_type = type;
 	_toolTexture = toolTexture;
 }
 
@@ -67,20 +68,33 @@ ToolsTerrain::~ToolsTerrain() {
 
 }
 
-void ToolsTerrain::addTool(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> toolTexture, std::function<void()> function) {
-	std::shared_ptr<ToolTerrainButton> toolButton = std::make_shared<ToolTerrainButton>(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, toolTexture);
+void ToolsTerrain::addTool(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, ToolTerrainType type, std::shared_ptr<Anubis::Texture> toolTexture, std::function<void()> function) {
+	std::shared_ptr<ToolTerrainButton> toolButton = std::make_shared<ToolTerrainButton>(texture, hoverTexture, pressTexture, selectedTexture, selectedHoverTexture, selectedPressTexture, type, toolTexture);
 	toolButton->_onclick_func = function;
 	_tools.push_back(toolButton);
 }
 
-void ToolsTerrain::setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrainType type) {
+void ToolsTerrain::setTool(std::shared_ptr<ToolTerrainButton> button) {
+
+	if (button->_type == ToolTerrainType::Decrease || button->_type == ToolTerrainType::Increase)
+		return;
+
+	// cursor - always the cursor of the current page
+	if (button->_type == ToolTerrainType::None) {
+		for (int i = 0; i < (int)_tools.size(); i++) {
+			if (isOnPage(i) && _tools[i]->_type == ToolTerrainType::None) {
+				button = _tools[i];
+				break;
+			}
+		}
+	}
 
 	if (_selectedTool) {
 		_selectedTool->_isSelected = false;
 	}
 
 	_selectedTool = button;
-	_toolType = type;
+	_toolType = _selectedTool->_type;
 
 	for (auto& tool : _tools) {
 		tool->setSelect(tool == button);
@@ -94,6 +108,9 @@ void ToolsTerrain::setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrai
 void ToolsTerrain::setPage(int page) {
 	int pagesCount = std::max(1, ((int)_tools.size() + _toolsPerPage - 1) / _toolsPerPage);
 	_page = std::clamp(page, 0, pagesCount - 1);
+
+	if (_selectedTool && _toolType == ToolTerrainType::None)
+		setTool(_selectedTool);
 }
 
 bool ToolsTerrain::isOnPage(int toolIndex) {

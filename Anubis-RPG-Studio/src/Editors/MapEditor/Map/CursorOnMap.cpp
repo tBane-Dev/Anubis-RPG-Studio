@@ -541,7 +541,7 @@ namespace MapEditor {
 
 		if (const auto* mbr = event.getIf<sf::Event::MouseButtonReleased>(); mbr && mbr->button == sf::Mouse::Button::Right) {
 			if (std::shared_ptr<ToolsTerrain> tools = std::dynamic_pointer_cast<ToolsTerrain>(MapEditor::editor->_palette->_tools); tools && tools->_selectedTool != nullptr)
-				tools->setTool(tools->_tools[0], ToolTerrainType::None);
+				tools->setTool(tools->_tools[0]);
 
 			if (MapEditor::editor->_palette->_slots->_selectedSlot != nullptr)
 				MapEditor::editor->_palette->_slots->selectSlot(-1);
@@ -658,7 +658,7 @@ namespace MapEditor {
 		// right button - no tool
 		if (const auto* mbr = event.getIf<sf::Event::MouseButtonReleased>(); mbr && mbr->button == sf::Mouse::Button::Right) {
 			endTerrainStroke();
-			tools->setTool(tools->_tools[0], ToolTerrainType::None);
+			tools->setTool(tools->_tools[0]);
 			return;
 		}
 
