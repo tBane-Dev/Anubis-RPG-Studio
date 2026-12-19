@@ -39,6 +39,15 @@ vec3 applyWind(vec3 p) {
 
     // higher vertex = bigger move, the bottom stays in the ground
     float h = max(p.y, 0.0);
+
+    // grass of the map (uWind.z = height of the blade): y is the height of the terrain,
+    // so the height of the blade comes from the texture (v = 0 bottom, 1 top)
+    // and the phase from the place of the blade - the wave goes over the whole map
+    if (uWind.z > 0.0) {
+        h = aTexCoord.y * uWind.z;
+        phase = (uModel[3].x + p.x) * 0.013 + (uModel[3].z + p.z) * 0.017;
+    }
+
     float bend = h * h * uWind.x;
 
     float wave = sin(t * 1.6 + phase) + 0.4 * sin(t * 3.7 + phase * 2.3 + p.x * 4.0);

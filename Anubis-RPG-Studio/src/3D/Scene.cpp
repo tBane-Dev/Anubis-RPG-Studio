@@ -389,7 +389,7 @@ namespace Anubis {
 		};
 
 		GL::uniformMatrix4fv(_locModel, 1, GL_FALSE, m);
-		GL::uniform4f(_locWind, model._windStrength, Anubis::currentTime.asSeconds() , 0.f, 0.f);
+		GL::uniform4f(_locWind, model._windStrength, Anubis::currentTime.asSeconds(), model._windHeight, 0.f);
 		GL::uniform1f(_locNoiseStrength, model._noiseStrength);
 
 		if (tint)

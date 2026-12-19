@@ -493,6 +493,60 @@ namespace Anubis {
 		float value = std::abs(std::sin(seed * 12.9898f) * 43758.5453f);
 		return value - std::floor(value);
 	}
+	// random value 0 - 1 for a point of the world (always the same for the same x, y, n)
+	float randomValue(int x, int y, int n) {
+		unsigned int h = (unsigned int)x * 73856093u ^ (unsigned int)y * 19349663u ^ (unsigned int)n * 83492791u;
+		h = (h ^ (h >> 13)) * 1274126177u;
+		h = h ^ (h >> 16);
+		return float(h & 0xFFFFFF) / 16777215.f;
+	}
+
+	// one curved blade, position = the bottom of the blade, v of the texture = 0 bottom, 1 top
+	void addGrassBlade(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, sf::Vector3f position, float height, float bendAngle, float bend, float width, float u, int parts) {
+
+		float dirX = std::cos(bendAngle);
+		float dirZ = std::sin(bendAngle);
+
+		for (int p = 0; p <= parts; p++) {
+			float t = (float)p / parts;
+			float w = width * (1.f - t * t);
+			float px = position.x + dirX * bend * t * t;
+			float py = position.y + height * t * (1.f - 0.15f * t);
+			float pz = position.z + dirZ * bend * t * t;
+
+			vertices.emplace_back(px - dirZ * w, py, pz + dirX * w, 0.f, 1.f, 0.f, u, t);
+			vertices.emplace_back(px + dirZ * w, py, pz - dirX * w, 0.f, 1.f, 0.f, u, t);
+
+			if (p > 0) {
+				std::uint32_t n = (std::uint32_t)vertices.size();
+				indices.insert(indices.end(), { n - 4, n - 3, n - 2, n - 3, n - 1, n - 2 });
+			}
+		}
+	}
+
+	// gradient: dark bottom, light top. Column = brightness of the blade
+	std::shared_ptr<Texture> generateGrassTexture() {
+
+		sf::Vector2u size(16, 32);
+		std::shared_ptr<sf::Image> image = std::make_shared<sf::Image>(size);
+
+		for (unsigned int y = 0; y < size.y; y++) {
+			for (unsigned int x = 0; x < size.x; x++) {
+				float t = (float)y / (size.y - 1);
+				float light = 0.7f + 0.2f * x / (size.x - 1);
+
+				image->setPixel(sf::Vector2u(x, y), sf::Color(
+					(std::uint8_t)((25.f + 30.f * t) * light),
+					(std::uint8_t)((88.f + 62.f * t) * light),
+					(std::uint8_t)((34.f + 20.f * t) * light)
+				));
+			}
+		}
+
+		std::shared_ptr<Texture> texture = std::make_shared<Texture>(L"grass", image);
+		texture->_texture->setSmooth(true);
+		return texture;
+	}
 
 	// clump of curved blades, about 1 unit big, the bottom is at y = 0
 	std::shared_ptr<Mesh3D> generateGrass(int count) {
@@ -512,52 +566,14 @@ namespace Anubis {
 			float bendAngle = angle + (randomValue(i * 7 + 4) - 0.5f) * 2.5f;
 			float bend = 0.1f + 0.3f * randomValue(i * 7 + 5);
 			float width = 0.016f + 0.012f * randomValue(i * 7 + 6);
-			float dirX = std::cos(bendAngle);
-			float dirZ = std::sin(bendAngle);
-
-			// column of the texture = brightness of the blade
 			float u = randomValue(i * 7 + 7);
 
-			for (int p = 0; p <= parts; p++) {
-				float t = (float)p / parts;
-				float w = width * (1.f - t * t);
-				float px = x + dirX * bend * t * t;
-				float py = height * t * (1.f - 0.15f * t);
-				float pz = z + dirZ * bend * t * t;
-
-				vertices.emplace_back(px - dirZ * w, py, pz + dirX * w, 0.f, 1.f, 0.f, u, t);
-				vertices.emplace_back(px + dirZ * w, py, pz - dirX * w, 0.f, 1.f, 0.f, u, t);
-
-				if (p > 0) {
-					std::uint32_t n = (std::uint32_t)vertices.size();
-					indices.insert(indices.end(), { n - 4, n - 3, n - 2, n - 3, n - 1, n - 2 });
-				}
-			}
+			addGrassBlade(vertices, indices, sf::Vector3f(x, 0.f, z), height, bendAngle, bend, width, u, parts);
 		}
-
-		// gradient: dark bottom, light top
-		sf::Vector2u size(16, 32);
-		std::shared_ptr<sf::Image> image = std::make_shared<sf::Image>(size);
-
-		for (unsigned int y = 0; y < size.y; y++) {
-			for (unsigned int x = 0; x < size.x; x++) {
-				float t = (float)y / (size.y - 1);
-				float light = 0.75f + 0.25f * x / (size.x - 1);
-
-				image->setPixel(sf::Vector2u(x, y), sf::Color(
-					(std::uint8_t)((23.f + 88.f * t) * light),
-					(std::uint8_t)((87.f + 152.f * t) * light),
-					(std::uint8_t)((47.f + 40.f * t) * light)
-				));
-			}
-		}
-
-		std::shared_ptr<Texture> texture = std::make_shared<Texture>(L"grass", image);
-		texture->_texture->setSmooth(true);
 
 		std::shared_ptr<Mesh3D> grass = std::make_shared<Mesh3D>();
 		grass->uploadToGPU(vertices, indices);
-		grass->setTexture(texture);
+		grass->setTexture(generateGrassTexture());
 		return grass;
 	}
 }

@@ -8,6 +8,7 @@
 #include "Prefabs/GameObject.hpp"
 #include "Objects/Terrain.hpp"
 #include "Prefabs/Water.hpp"
+#include "Prefabs/Plant.hpp"
 #include "Editors/MapEditor/Map/Objects/Monster.hpp"
 #include "Editors/MapEditor/Map/Objects/Nature.hpp"
 #include "PrefabsManager.hpp"
@@ -748,8 +749,21 @@ namespace MapEditor {
 			return;
 		}
 
-		if (isPlantTool())
+		if (isPlantTool()) {
+			std::shared_ptr<Prefabs::Plant> plant = std::dynamic_pointer_cast<Prefabs::Plant>(_object.lock());
+			int plantId = -1;
+
+			if (plant)
+				plantId = plant->_id;
+
+			std::vector<std::shared_ptr<Chunk>> plantChunks = mapa->getChunksInRect(center, radius);
+			
+			mapa->paintPlants(plantChunks, center, radius, plantId, dt * 4.f, tools->_toolType == ToolTerrainType::PlantEraser);	// full grass in the middle after 0.25 s
+			
+			for (auto& chunk : plantChunks)
+				chunk->generatePlants(mapa->_grassTexture);
 			return;
+		}
 
 		std::vector<std::shared_ptr<Chunk>> chunks = mapa->getChunksInRect(center, radius);
 

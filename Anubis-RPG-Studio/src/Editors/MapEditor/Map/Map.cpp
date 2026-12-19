@@ -25,6 +25,7 @@ namespace MapEditor {
 		_noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
 		_noise->_texture->setRepeated(true);
 		_noise->_texture->setSmooth(true);
+		_grassTexture = Anubis::generateGrassTexture();
 		// sound
 		addSounds();
 	}
@@ -244,8 +245,10 @@ namespace MapEditor {
 			}
 		}
 
-		for (auto& chunk : toRebuild)
+		for (auto& chunk : toRebuild) {
 			chunk->generateVertexBuffer();
+			chunk->generatePlants(_grassTexture);
+		}
 
 		// water meshes keep the terrain height under them (depth of the water)
 		std::vector<sf::Vector2i> coords;
@@ -310,6 +313,51 @@ namespace MapEditor {
 					}
 
 					chunk->_weights[index + terrain] = (std::uint8_t)(255 - total);
+				}
+			}
+		}
+	}
+
+	// Brush: the plant grows, the other plants get smaller. Eraser: all plants get smaller.
+	void Map::paintPlants(std::vector<std::shared_ptr<Chunk>> chunks, sf::Vector2f center, float radius, int plant, float amount, bool erase) {
+
+		int wc = Chunk::weightsCols;
+
+		if (!erase && plant < 0)
+			return;
+
+		for (auto& chunk : chunks) {
+
+			if (!erase)
+				chunk->addPlantMask(plant);
+
+			sf::Vector2f position = chunk->getWorldPosition();
+			float step = chunk->getWeightStep();
+
+			for (int y = 0; y < wc; y++) {
+				for (int x = 0; x < wc; x++) {
+
+					sf::Vector2f point(position.x + float(x) * step, position.y + float(y) * step);
+					float a = std::clamp(getBrushFalloff(point - center, radius, false) * amount, 0.f, 1.f);
+
+					if (a <= 0.f)
+						continue;
+
+					int index = y * wc + x;
+					float change = a * 255.f;
+
+					for (int p = 0; p < (int)chunk->_plants.size(); p++) {
+
+						if (chunk->_plants[p].empty())
+							continue;
+
+						float value = (float)chunk->_plants[p][index];
+
+						if (!erase && p == plant) value += change;
+						else value -= change;
+
+						chunk->_plants[p][index] = (std::uint8_t)std::clamp(std::round(value), 0.f, 255.f);
+					}
 				}
 			}
 		}
@@ -664,6 +712,29 @@ namespace MapEditor {
 
 		glDepthMask(GL_TRUE);
 		glDisable(GL_BLEND);
+	}
+
+	// grass of the visible chunks - after the models, in the same pass as the models (sun, wind)
+	void Map::drawPlants() {
+
+		std::shared_ptr<Anubis::Scene> scene = MapEditor::editor->_scene;
+
+		GLfloat view[16];
+		GLfloat projection[16];
+		glGetFloatv(GL_MODELVIEW_MATRIX, view);
+		glGetFloatv(GL_PROJECTION_MATRIX, projection);
+
+		if (!scene->beginModelPass(view, projection, false, false))
+			return;
+
+		GLfloat tint[4] = { 1.f, 1.f, 1.f, 1.f };
+
+		for (auto& chunk : _visibleChunks) {
+			if (chunk->_plantsModel)
+				scene->drawModelFast(*chunk->_plantsModel, tint, nullptr);
+		}
+
+		scene->endModelPass();
 	}
 
 	

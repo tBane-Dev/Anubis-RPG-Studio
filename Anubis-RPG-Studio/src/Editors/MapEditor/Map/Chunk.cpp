@@ -99,6 +99,93 @@ namespace MapEditor {
 		_weights[point * terrainsCount + biggest] = (std::uint8_t)(int(_weights[point * terrainsCount + biggest]) + 255 - total);
 	}
 
+	// empty mask for the plant (if the chunk does not have it yet)
+	void Chunk::addPlantMask(int plant) {
+
+		if ((int)_plants.size() <= plant)
+			_plants.resize(plant + 1);
+
+		if (_plants[plant].empty())
+			_plants[plant].assign(weightsCols * weightsCols, 0);
+	}
+
+	// blades of all plants in one mesh. The mask says how many blades grow in a cell (4 x 4 world units).
+	void Chunk::generatePlants(std::shared_ptr<Anubis::Texture> texture) {
+
+		_plantsModel = nullptr;
+
+		int bladesPerCell = 5;
+		int parts = 3;
+		float grassHeight = 10.f;
+
+		std::vector<Anubis::Vertex3D> vertices;
+		std::vector<std::uint32_t> indices;
+
+		sf::Vector2f position = getWorldPosition();
+		float step = getWeightStep();
+		int cells = weightsCols - 1;
+
+		for (int p = 0; p < (int)_plants.size(); p++) {
+
+			if (_plants[p].empty())
+				continue;
+
+			for (int y = 0; y < cells; y++) {
+				for (int x = 0; x < cells; x++) {
+
+					// mask of the cell = average of its 4 points
+					float mask = float(
+						_plants[p][y * weightsCols + x] +
+						_plants[p][y * weightsCols + x + 1] +
+						_plants[p][(y + 1) * weightsCols + x] +
+						_plants[p][(y + 1) * weightsCols + x + 1]
+						) / (4.f * 255.f);
+
+					if (mask <= 0.f)
+						continue;
+
+					// the same cell of the world always gets the same blades
+					int cellX = _coords.x * cells + x;
+					int cellY = _coords.y * cells + y;
+
+					for (int b = 0; b < bladesPerCell; b++) {
+
+						int n = (p * bladesPerCell + b) * 8;
+
+						// less mask = less blades (thin edges of the grass)
+						if (Anubis::randomValue(cellX, cellY, n) >= mask)
+							continue;
+
+						float localX = (float(x) + Anubis::randomValue(cellX, cellY, n + 1)) * step;
+						float localZ = (float(y) + Anubis::randomValue(cellX, cellY, n + 2)) * step;
+						float groundY = getHeight(position.x + localX, position.y + localZ);
+
+						float angle = Anubis::randomValue(cellX, cellY, n + 3) * 6.2831853f;
+						float height = grassHeight * (0.4f + 0.6f * mask) * (0.7f + 0.3f * Anubis::randomValue(cellX, cellY, n + 4));
+						float bend = grassHeight * (0.1f + 0.3f * Anubis::randomValue(cellX, cellY, n + 5));
+						float width = grassHeight * (0.05f + 0.03f * Anubis::randomValue(cellX, cellY, n + 6));
+						float u = Anubis::randomValue(cellX, cellY, n + 7);
+
+						Anubis::addGrassBlade(vertices, indices, sf::Vector3f(localX, groundY, localZ), height, angle, bend, width, u, parts);
+					}
+				}
+			}
+		}
+
+		if (vertices.empty())
+			return;
+
+		std::shared_ptr<Anubis::Mesh3D> mesh = std::make_shared<Anubis::Mesh3D>();
+		mesh->uploadToGPU(vertices, indices);
+		mesh->setTexture(texture);
+
+		_plantsModel = std::make_shared<Anubis::Model3D>();
+		_plantsModel->addMesh(mesh);
+		_plantsModel->_position = sf::Vector3f(position.x, 0.f, position.y);
+		_plantsModel->_windStrength = 0.004f;
+		_plantsModel->_windHeight = grassHeight;
+	}
+
 	// height of a point of the grid, points outside this chunk are taken from the neighbours
 	float Chunk::getHeightPoint(int x, int y) {
 

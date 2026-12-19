@@ -216,6 +216,7 @@ namespace MapEditor {
 		_scene->setProjection();
 		_scene->setCamera();
 
+		// map terrain with shadows
 		_scene->renderShadowMap();
 		_map->draw();
 
@@ -229,6 +230,9 @@ namespace MapEditor {
 		_scene->setCamera();
 
 		_scene->draw();
+
+		// plants 
+		_map->drawPlants();
 
 		// waters at the end - transparent, they use the depth of the terrain and of the models
 		_scene->setViewport();

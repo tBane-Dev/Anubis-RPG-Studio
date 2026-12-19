@@ -3,6 +3,7 @@
 #include "Editors/MapEditor/Map/Tile.hpp"
 #include "Objects/PlacedGameObject.hpp"
 #include "3D/Mesh3D.hpp"
+#include "3D/Model3D.hpp"
 #include <array>
 #include <cstdint>
 
@@ -25,7 +26,8 @@ namespace MapEditor {
 		std::vector<std::uint8_t> _weights;							// weightsCols * weightsCols * terrainsCount, sum of one point = 255
 		std::shared_ptr<Anubis::Mesh3D> _mesh;
 		std::vector<std::shared_ptr<sf::Texture>> _splatTextures;	// [0] = weights of terrains 0-3, [1] = terrains 4-7
-
+		std::vector<std::vector<std::uint8_t>> _plants;				// [plant id][weightsCols * weightsCols], 0 - 255 = how much of the plant
+		std::shared_ptr<Anubis::Model3D> _plantsModel;				// blades of all plants of the chunk (nullptr = no plants)
 		bool _isVisible;
 		std::unique_ptr<sf::Text> _coordsText;
 
@@ -44,6 +46,8 @@ namespace MapEditor {
 
 		void fill(int terrain, float height);
 		void setWeights(int point, std::array<float, 8> weights);
+		void addPlantMask(int plant);
+		void generatePlants(std::shared_ptr<Anubis::Texture> texture);
 		float getHeightPoint(int x, int y);
 		float getHeight(float x, float z);
 

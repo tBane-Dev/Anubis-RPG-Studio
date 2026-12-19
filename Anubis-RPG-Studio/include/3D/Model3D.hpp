@@ -29,6 +29,7 @@ namespace Anubis {
 		Quaternion _rotation;
 		float _scale;
 		float _windStrength;
+		float _windHeight;			// > 0 = grass of the map: the height of the blade is in the texture (v), in model units
 		float _noiseStrength;
 		bool _isSelectable;
 		bool _isAnimating;
