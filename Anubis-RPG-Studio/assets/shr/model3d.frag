@@ -16,6 +16,8 @@ uniform float uNoiseStrength;	// 0 = off
 
 uniform vec3 uSunDirection;
 
+uniform vec4 uWind;
+
 out vec4 fragColor;
 
 // deeper and lighter places, the hue stays the same (like terrainWithNoise)
@@ -23,6 +25,18 @@ vec3 modelWithNoise(vec3 color, vec3 p, float strength) {
     vec2 q = p.xz + vec2(p.y * 0.7, p.y * 0.4);	// height too, so trunks are not striped
     float n1 = texture(uNoise, q / 128.0).r;
     float n2 = texture(uNoise, q / 32.0 + vec2(0.37, 0.11)).r;
+    float m = smoothstep(0.3, 0.7, n1 * 0.7 + n2 * 0.3);
+
+    float gray = dot(color, vec3(0.299, 0.587, 0.114));
+    color = mix(vec3(gray), color, mix(1.0, mix(0.94, 1.17, m), strength));
+
+    return color * mix(1.0, mix(1.06, 0.82, m), strength);
+}
+
+// grass of the map - the same spots as the terrain under it
+vec3 grassWithNoise(vec3 color, vec2 p, float strength) {
+    float n1 = texture(uNoise, p / 1024.0).r;
+    float n2 = texture(uNoise, p / 256.0 + vec2(0.37, 0.11)).r;
     float m = smoothstep(0.3, 0.7, n1 * 0.7 + n2 * 0.3);
 
     float gray = dot(color, vec3(0.299, 0.587, 0.114));
@@ -46,7 +60,9 @@ void main() {
 
     fragColor = baseColor * uTint;
 
-    if (uNoiseStrength > 0.0)
+    if (uNoiseStrength > 0.0 && uWind.z > 0.0)
+        fragColor.rgb = grassWithNoise(fragColor.rgb, vWorldPos.xz, uNoiseStrength);
+    else if (uNoiseStrength > 0.0)
         fragColor.rgb = modelWithNoise(fragColor.rgb, vWorldPos, uNoiseStrength);
 
     vec3 toSun = -normalize(uSunDirection);

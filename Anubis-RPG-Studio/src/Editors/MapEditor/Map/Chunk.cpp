@@ -184,6 +184,7 @@ namespace MapEditor {
 		_plantsModel->_position = sf::Vector3f(position.x, 0.f, position.y);
 		_plantsModel->_windStrength = 0.004f;
 		_plantsModel->_windHeight = grassHeight;
+		_plantsModel->_noiseStrength = 1.f;
 	}
 
 	// height of a point of the grid, points outside this chunk are taken from the neighbours
