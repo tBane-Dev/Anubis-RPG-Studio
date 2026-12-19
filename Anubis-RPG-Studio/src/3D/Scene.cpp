@@ -139,6 +139,7 @@ namespace Anubis {
 		_modelShader.setUniform("uTint", sf::Glsl::Vec4(1.f, 1.f, 1.f, 1.f));
 		_modelShader.setUniform("uPickColor", sf::Glsl::Vec3(0.f, 0.f, 0.f));
 		_modelShader.setUniform("uNoise", 2);
+		_modelShader.setUniform("uShadowMap", 3);
 
 		// Uniform locations for the fast drawing path (beginModelPass / drawModelFast).
 		GLuint program = _modelShader.getNativeHandle();
@@ -155,6 +156,9 @@ namespace Anubis {
 			_locWind = GL::getUniformLocation(program, "uWind");
 			_locNoiseStrength = GL::getUniformLocation(program, "uNoiseStrength");
 			_locSunDirection = GL::getUniformLocation(program, "uSunDirection");
+			_locLightViewProjection = GL::getUniformLocation(program, "uLightViewProjection");
+			_locShadowStrength = GL::getUniformLocation(program, "uShadowStrength");
+			_locShadowSamples = GL::getUniformLocation(program, "uShadowSamples");
 
 			_fastPathReady = _locModel >= 0 && _locView >= 0 && _locProjection >= 0;
 		}
@@ -372,6 +376,14 @@ namespace Anubis {
 			GL::activeTexture(0x84C0);
 		}
 
+		GL::activeTexture(0x84C3);		// GL_TEXTURE3 - uShadowMap
+		glBindTexture(GL_TEXTURE_2D, _shadowDepth);
+		GL::activeTexture(0x84C0);
+
+		GL::uniformMatrix4fv(_locLightViewProjection, 1, GL_FALSE, _lightViewProjection.data());
+		GL::uniform1f(_locShadowStrength, 0.45f);
+		GL::uniform1i(_locShadowSamples, _shadowSamples);
+
 		return true;
 	}
 
@@ -463,6 +475,9 @@ namespace Anubis {
 		glBindTexture(GL::TextureBuffer, 0);
 
 		GL::activeTexture(0x84C2);
+		glBindTexture(GL_TEXTURE_2D, 0);
+
+		GL::activeTexture(0x84C3);
 		glBindTexture(GL_TEXTURE_2D, 0);
 
 		GL::activeTexture(0x84C0);

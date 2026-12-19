@@ -81,6 +81,9 @@ namespace Anubis {
 		GLint _locWind = -1;
 		GLint _locNoiseStrength = -1;
 		GLint _locSunDirection = -1;
+		GLint _locLightViewProjection = -1;
+		GLint _locShadowStrength = -1;
+		GLint _locShadowSamples = -1;
 
 
 		// State of the current pass (beginModelPass .. endModelPass).
