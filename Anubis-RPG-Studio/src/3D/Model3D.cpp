@@ -25,6 +25,7 @@ namespace Anubis {
 		_windStrength = 0.0f;
 		_windHeight = 0.0f;
 		_noiseStrength = 0.0f;
+		_haveShadows = false;
 		_isSelectable = false;
 		_isAnimating = true;
 
@@ -46,6 +47,7 @@ namespace Anubis {
 		_windStrength = 0.0f;
 		_windHeight = 0.0f;
 		_noiseStrength = 0.0f;
+		_haveShadows = false;
 		_isSelectable = false;
 		_isAnimating = true;
 
@@ -66,6 +68,7 @@ namespace Anubis {
 		_windStrength = other._windStrength;
 		_windHeight = other._windHeight;
 		_noiseStrength = other._noiseStrength;
+		_haveShadows = other._haveShadows;
 		_isSelectable = other._isSelectable;
 		_isAnimating = true;
 

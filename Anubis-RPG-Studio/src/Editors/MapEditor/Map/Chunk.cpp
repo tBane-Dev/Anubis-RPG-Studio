@@ -185,6 +185,7 @@ namespace MapEditor {
 		_plantsModel->_windStrength = 0.004f;
 		_plantsModel->_windHeight = grassHeight;
 		_plantsModel->_noiseStrength = 1.f;
+		_plantsModel->_haveShadows = true;
 	}
 
 	// height of a point of the grid, points outside this chunk are taken from the neighbours

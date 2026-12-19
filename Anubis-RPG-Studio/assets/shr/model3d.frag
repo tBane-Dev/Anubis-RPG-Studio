@@ -18,6 +18,7 @@ uniform vec3 uSunDirection;
 
 uniform vec4 uWind;
 
+uniform bool uHaveShadows;
 uniform mat4 uLightViewProjection;
 uniform sampler2D uShadowMap;
 uniform float uShadowStrength;	// 0 = no shadows, 1 = black shadows
@@ -97,6 +98,6 @@ void main() {
     float light = max(dot(normalize(vNormal), toSun), 0.0) / flatLight;
     fragColor.rgb *= mix(0.8, 1.05, clamp(light, 0.0, 1.0));
 
-    if (uWind.z > 0.0)
+    if (uHaveShadows)
         fragColor.rgb *= 1.0 - uShadowStrength * shadowAmount(uLightViewProjection * vec4(vWorldPos, 1.0));
 }
