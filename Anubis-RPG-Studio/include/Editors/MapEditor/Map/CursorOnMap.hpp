@@ -81,6 +81,9 @@ namespace MapEditor {
 		void startWaterDrag(std::shared_ptr<Water> clickedWater);
 		void dragWaters();
 		void endWaterDrag();
+
+		bool isPlantTool();
+
 		void drawPlacementPreview(std::shared_ptr<Prefabs::GameObject> prefab);
 
 		std::shared_ptr<PlacedGameObject> getObjectUnderCursor();

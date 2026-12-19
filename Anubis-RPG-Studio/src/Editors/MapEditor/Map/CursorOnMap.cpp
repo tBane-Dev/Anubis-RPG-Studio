@@ -563,7 +563,7 @@ namespace MapEditor {
 		if (!(Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == MapEditor::editor->_map))
 			return;
 
-		if (_object.lock()->_type == ObjectType::Terrain || _object.lock()->_type == ObjectType::Water) {
+		if (_object.lock()->_type == ObjectType::Terrain || _object.lock()->_type == ObjectType::Water || _object.lock()->_type == ObjectType::Plant) {
 			handleTerrainEvent(event);
 			return;
 		}
@@ -748,6 +748,9 @@ namespace MapEditor {
 			return;
 		}
 
+		if (isPlantTool())
+			return;
+
 		std::vector<std::shared_ptr<Chunk>> chunks = mapa->getChunksInRect(center, radius);
 
 		if (chunks.empty())
@@ -846,7 +849,7 @@ namespace MapEditor {
 
 		bool square = tools->_toolType == ToolTerrainType::Rect;
 
-		// red = terrains, blue = heights, cyan = water brush, white = water eraser
+		// red = terrains, blue = heights, cyan = water brush, white = erasers, green = plant brush
 		sf::Color color(255, 47, 47, 95);
 
 		if (!(tools->_toolType == ToolTerrainType::Circle || tools->_toolType == ToolTerrainType::Rect))
@@ -855,6 +858,8 @@ namespace MapEditor {
 		if (tools->_toolType == ToolTerrainType::WaterBrush) color = sf::Color(47, 207, 255, 95);
 		if (tools->_toolType == ToolTerrainType::WaterEraser) color = sf::Color(255, 255, 255, 95);
 		if (tools->_toolType == ToolTerrainType::WaterSeabed) color = sf::Color(255, 207, 47, 95);
+		if (tools->_toolType == ToolTerrainType::PlantBrush) color = sf::Color(79, 207, 47, 95);
+		if (tools->_toolType == ToolTerrainType::PlantEraser) color = sf::Color(255, 255, 255, 95);
 
 		sf::Vector2f position(_worldPosition.x, _worldPosition.z);
 		sf::Vector2f start = position;
@@ -1091,6 +1096,16 @@ namespace MapEditor {
 		_isDraggingWater = false;
 	}
 
+	bool CursorOnMap::isPlantTool() {
+
+		std::shared_ptr<ToolsTerrain> tools = std::dynamic_pointer_cast<ToolsTerrain>(MapEditor::editor->_palette->_tools);
+
+		if (!tools)
+			return false;
+
+		return tools->_toolType == ToolTerrainType::PlantBrush || tools->_toolType == ToolTerrainType::PlantEraser;
+	}
+
 	void CursorOnMap::drawPlacementPreview(std::shared_ptr<Prefabs::GameObject> prefab) {
 
 		std::shared_ptr<Anubis::Scene> scene = MapEditor::editor->_scene;
@@ -1181,7 +1196,7 @@ namespace MapEditor {
 		if (_object.expired() || !_isOnTerrain)
 			return;
 
-		if (_object.lock()->_type == ObjectType::Terrain || _object.lock()->_type == ObjectType::Water) {
+		if (_object.lock()->_type == ObjectType::Terrain || _object.lock()->_type == ObjectType::Water || _object.lock()->_type == ObjectType::Plant) {
 			drawTerrainBrush();
 			Anubis::render_window->resetGLStates();
 			return;

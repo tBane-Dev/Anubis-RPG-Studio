@@ -4,7 +4,14 @@
 #include "Objects/Object.hpp"
 #include "TexturesManager.hpp"
 
-enum class ToolTerrainType { None, Circle, Rect, Decrease, Increase, Raise, Lower, Flatten, Slope, WaterFill, WaterSeabed, WaterBrush, WaterEraser,  };
+enum class ToolTerrainType { 
+	None, Circle, Rect, Decrease, Increase, 
+	Raise, Lower, 
+	Flatten, Slope, 
+	WaterFill, WaterSeabed, 
+	WaterBrush, WaterEraser,  
+	PlantBrush, PlantEraser
+};
 
 class ToolTerrainButton : public ButtonWithSprite {
 public:

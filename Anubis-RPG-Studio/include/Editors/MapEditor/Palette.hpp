@@ -12,6 +12,7 @@ namespace MapEditor {
 
 		virtual void addTools();
 		void selectFirstSlot();
+		void unselectSlot();
 		virtual void loadAll(int index);
 
 		virtual void cursorHover();
