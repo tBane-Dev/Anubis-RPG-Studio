@@ -345,13 +345,6 @@ namespace MapEditor {
 						h += amount * f;
 					else if (tool == ToolTerrainType::Lower)
 						h -= amount * f;
-					else if (tool == ToolTerrainType::Smooth) {
-						float average = (
-							chunk->getHeightPoint(x - 1, y) + chunk->getHeightPoint(x + 1, y) +
-							chunk->getHeightPoint(x, y - 1) + chunk->getHeightPoint(x, y + 1)
-						) * 0.25f;
-						h += (average - h) * std::min(amount * f, 1.f);
-					}
 					else if (tool == ToolTerrainType::Flatten)
 						h += (flattenHeight - h) * std::min(amount * f, 1.f);
 

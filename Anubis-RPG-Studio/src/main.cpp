@@ -352,7 +352,7 @@ int main() {
 
                 if (event->is<sf::Event::Closed>()) {
                     Anubis::render_window->close();
-                    exit(0)
+                    exit(0);
                 }
 
                 if (event->is<sf::Event::Resized>()) {

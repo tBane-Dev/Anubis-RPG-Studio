@@ -641,7 +641,7 @@ namespace MapEditor {
 		if (!tools)
 			return false;
 
-		return tools->_toolType == ToolTerrainType::Raise || tools->_toolType == ToolTerrainType::Lower || tools->_toolType == ToolTerrainType::Smooth || tools->_toolType == ToolTerrainType::Flatten || tools->_toolType == ToolTerrainType::Slope || tools->_toolType == ToolTerrainType::WaterSeabed;
+		return tools->_toolType == ToolTerrainType::Raise || tools->_toolType == ToolTerrainType::Lower || tools->_toolType == ToolTerrainType::Flatten || tools->_toolType == ToolTerrainType::Slope || tools->_toolType == ToolTerrainType::WaterSeabed;
 	}
 
 	// terrain and height tools: start and end of a brush stroke - painting itself is in update() (every frame while the button is held)

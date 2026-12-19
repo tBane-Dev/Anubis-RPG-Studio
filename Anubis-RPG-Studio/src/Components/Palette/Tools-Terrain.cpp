@@ -76,7 +76,7 @@ void ToolsTerrain::addTool(std::shared_ptr<Anubis::Texture> texture, std::shared
 void ToolsTerrain::setTool(std::shared_ptr<ToolTerrainButton> button, ToolTerrainType type) {
 
 	if (_selectedTool) {
-		_selectedTool->_isSelected - false;
+		_selectedTool->_isSelected = false;
 	}
 
 	_selectedTool = button;
