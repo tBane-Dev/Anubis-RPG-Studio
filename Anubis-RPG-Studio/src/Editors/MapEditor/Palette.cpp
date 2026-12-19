@@ -339,6 +339,55 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\seabed.png"),
+				[this, t]() { t->setTool(t->_tools[4], ToolTerrainType::WaterSeabed); }
+			);
+
+			t->addTool(
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
+				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
+			);
+
+			t->addTool(
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
+				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
+			);
+
+			t->addTool(
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
+				[this, t]() {
+					// cursor without a kind of water - waters can be selected and their level changed
+					t->setTool(t->_tools[0], ToolTerrainType::None);
+					_slots->selectSlot(-1);
+					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<Object>();
+				}
+			);
+
+			t->addTool(
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
+				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\water_brush.png"),
 				[this, t]() { t->setTool(t->_tools[2], ToolTerrainType::WaterBrush); selectFirstSlot(); }
 			);
@@ -352,17 +401,6 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\eraser.png"),
 				[this, t]() { t->setTool(t->_tools[3], ToolTerrainType::WaterEraser); selectFirstSlot(); }
-			);
-
-			t->addTool(
-				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
-				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_hover.png"),
-				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool_press.png"),
-				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected.png"),
-				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_hover.png"),
-				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\selected_press.png"),
-				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\seabed.png"),
-				[this, t]() { t->setTool(t->_tools[4], ToolTerrainType::WaterSeabed); }
 			);
 
 			t->addTool(
