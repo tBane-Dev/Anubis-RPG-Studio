@@ -322,7 +322,7 @@ namespace MapEditor {
 				monster->_angle = reader.read_float();
 				monster->_timer = reader.read_float();
 				monster->_state = (MonsterState)reader.read_int8();
-				
+
 				if (prefab) {
 					monster->_model = std::make_shared<Anubis::Model3D>(*prefab->_model.lock());
 					monster->_model->_scale = getModelScale(prefab);
