@@ -35,6 +35,7 @@ namespace Anubis {
 		bool _isPressedRight = false;
 		float _panPlaneY = 0.f;		// height of the grabbed terrain point while panning with the middle button
 		bool _cameraIsMoving = false;
+		bool _cameraIsRotating = false;
 
 		std::vector<std::shared_ptr<Model3D>> _models;
 		sf::Shader _modelShader;

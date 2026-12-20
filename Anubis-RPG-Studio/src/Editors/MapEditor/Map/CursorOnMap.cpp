@@ -491,7 +491,7 @@ namespace MapEditor {
 				}
 			}
 
-			if (const auto* mbr = event.getIf<sf::Event::MouseButtonReleased>(); mbr && mbr->button == sf::Mouse::Button::Right) {
+			if (const auto* mbr = event.getIf<sf::Event::MouseButtonReleased>(); MapEditor::editor->_scene->_cameraIsRotating == false && mbr && mbr->button == sf::Mouse::Button::Right) {
 				if (!_selectedObjects.empty()) {
 					for (auto& object : _selectedObjects) {
 						if (object->_object)

@@ -77,6 +77,7 @@ namespace Anubis {
 
 		_panPlaneY = 0.f;
 		_cameraIsMoving = false;
+		_cameraIsRotating = false;
 
 		_viewport = sf::IntRect(sf::Vector2i(0, 0), sf::Vector2i(0, 0));
 
@@ -1331,6 +1332,7 @@ namespace Anubis {
 			if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>(); pressed && pressed->button == sf::Mouse::Button::Right) {
 				_lastCameraMouse = pressed->position;
 				_isPressedRight = true;
+				_cameraIsRotating = false;
 				return;
 			}
 
@@ -1342,6 +1344,7 @@ namespace Anubis {
 			if (const auto* moved = event.getIf<sf::Event::MouseMoved>(); moved && _isPressedRight) {
 				rotateByPixels(moved->position - _lastCameraMouse);
 				_lastCameraMouse = moved->position;
+				_cameraIsRotating = true;
 				return;
 			}
 		}
@@ -1351,6 +1354,7 @@ namespace Anubis {
 			if (const auto* pressed = event.getIf<sf::Event::MouseButtonPressed>(); pressed && pressed->button == sf::Mouse::Button::Middle) {
 				_lastCameraMouse = pressed->position;
 				_isPressedMiddle = true;
+				_cameraIsRotating = false;
 				return;
 			}
 
@@ -1362,6 +1366,7 @@ namespace Anubis {
 			if (const auto* moved = event.getIf<sf::Event::MouseMoved>(); moved && _isPressedMiddle) {
 				rotateByPixels(moved->position - _lastCameraMouse);
 				_lastCameraMouse = moved->position;
+				_cameraIsRotating = true;
 				return;
 			}
 
@@ -1384,7 +1389,6 @@ namespace Anubis {
 			// The grabbed point stays under the cursor at every zoom level.
 			sf::Vector2f last((float)_lastCameraMouse.x + 0.5f, (float)_lastCameraMouse.y + 0.5f);
 			panByPixels(last, sf::Vector2f(moved->position - _lastCameraMouse));
-
 			_lastCameraMouse = moved->position;
 		}
 
