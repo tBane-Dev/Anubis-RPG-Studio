@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <functional>
 #include "GUIManager.hpp"
+#include "WindowsManager.hpp"
 
 namespace Anubis {
 
@@ -1396,6 +1397,10 @@ namespace Anubis {
 
 		if (!Anubis::render_window->hasFocus())
 			return;
+
+		if (Main::windows_manager->get_back()) {
+			return;
+		}
 
 		if (!_cameraCanMove) {
 			return;
