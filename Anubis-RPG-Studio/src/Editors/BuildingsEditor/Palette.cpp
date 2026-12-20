@@ -19,6 +19,7 @@ namespace BuildingsEditor {
 			ObjectType::None,
 			[this]() { loadAll(0); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Walls", L"Select this category to edit walls");
 
 
 		_categories->addCategory(
@@ -32,6 +33,7 @@ namespace BuildingsEditor {
 			ObjectType::None,
 			[this]() { loadAll(1); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Floors", L"Select this category to edit floors");
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
@@ -44,6 +46,7 @@ namespace BuildingsEditor {
 			ObjectType::None,
 			[this]() { loadAll(2); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Doors", L"Select this category to edit doors");
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
@@ -56,6 +59,7 @@ namespace BuildingsEditor {
 			ObjectType::None,
 			[this]() { loadAll(3); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Windows", L"Select this category to edit windows");
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
@@ -68,6 +72,7 @@ namespace BuildingsEditor {
 			ObjectType::None,
 			[this]() { loadAll(4); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Wall Objects", L"Select this category to edit objects hung on walls");
 
 		_tools = std::make_shared<ToolsTerrain>();
 		_slots = std::make_shared<Slots>();
