@@ -165,7 +165,12 @@ namespace MapEditor {
 		std::erase_if(_placedGameObjectsOnScreen,
 			[&](const std::shared_ptr<PlacedGameObject>& object)
 			{
-				return object == objectToRemove;
+				bool result = object == objectToRemove;
+
+				if (objectToRemove->_model != nullptr)
+					MapEditor::editor->_scene->removeModel(objectToRemove->_model);
+
+				return result;
 			});
 	}
 
@@ -182,12 +187,16 @@ namespace MapEditor {
 				if (!object)
 					return true;
 
-				auto objectPrefab = object->_prefab.lock();
+				std::shared_ptr<Prefabs::GameObject> objectPrefab = object->_prefab.lock();
 
-				if (!objectPrefab)
-					return true;
+				// other prefab - stays
+				if (objectPrefab && objectPrefab != prefabPtr)
+					return false;
 
-				return objectPrefab == prefabPtr;
+				if (object->_model != nullptr)
+					MapEditor::editor->_scene->removeModel(object->_model);
+
+				return true;
 			});
 	}
 
