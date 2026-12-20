@@ -103,18 +103,19 @@ namespace ModelsEditor {
 	void MainMenu::handleEvent(const sf::Event& event) {
 		Components::MainMenu::handleEvent(event);
 
-		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Escape) {
-			_file_back_to_map_editor->click();
-		}
+		if (Anubis::GUI_manager->Shortcut_Key == sf::Keyboard::Key::Unknown) {
+			if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::Escape) {
+				_file_back_to_map_editor->click();
+			}
 
-		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::C) {
-			_render_colliders->_checkbox->nextValue();
-		}
+			if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::C) {
+				_render_colliders->_checkbox->nextValue();
+			}
 
-		if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::V) {
-			_render_skeleton->_checkbox->nextValue();
+			if (const auto* kp = event.getIf<sf::Event::KeyPressed>(); kp && kp->code == sf::Keyboard::Key::V) {
+				_render_skeleton->_checkbox->nextValue();
+			}
 		}
-		
 	}
 
 	void MainMenu::update() {

@@ -62,6 +62,8 @@ namespace ModelsEditor {
 		if (Main::windows_manager->get_back())
 			return;
 
+		
+		_preview_panel->handleEvent(event); // Because Escape For Unselecting Caollider
 		_main_menu->handleEvent(event);
 
 		if (_main_menu->_state != Components::MainMenuStates::Closed)
@@ -70,11 +72,11 @@ namespace ModelsEditor {
 		_name_panel->handleEvent(event);
 		_list_panel->handleEvent(event);
 		_actions_panel->handleEvent(event);
-		_preview_panel->handleEvent(event);
 		_model_panel->handleEvent(event);
 		_player_panel->handleEvent(event);
 		_statistics_panel->handleEvent(event);
 		_colliders_panel->handleEvent(event);
+		
 
 	}
 

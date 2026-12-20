@@ -310,6 +310,7 @@ namespace ModelsEditor {
 				_selectedCollider = nullptr;
 				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
 				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
+				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Escape;
 			}
 		}
 
@@ -319,6 +320,7 @@ namespace ModelsEditor {
 				_selectedCollider = nullptr;
 				ModelsEditor::editor->_colliders_panel->_sphere->_isSelected = false;
 				ModelsEditor::editor->_colliders_panel->_cuboid->_isSelected = false;
+				Anubis::GUI_manager->Shortcut_Key = sf::Keyboard::Key::Delete;
 
 			}
 		}
