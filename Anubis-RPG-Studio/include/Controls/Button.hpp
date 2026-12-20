@@ -62,7 +62,7 @@ public:
 
 	virtual void activateByEnter(bool activate);
 
-	virtual void setTooltip(int tooltipWitdh, std::wstring title, std::wstring description);
+	virtual void setTooltip(int tooltipWitdh, std::wstring title, std::wstring description = L"");
 
 	
 

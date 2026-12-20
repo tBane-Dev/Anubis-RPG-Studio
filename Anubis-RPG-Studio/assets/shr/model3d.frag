@@ -95,9 +95,20 @@ void main() {
 
     vec3 toSun = -normalize(uSunDirection);
     float flatLight = max(toSun.y, 0.05);
-    float light = max(dot(normalize(vNormal), toSun), 0.0) / flatLight;
-    fragColor.rgb *= mix(0.8, 1.05, clamp(light, 0.0, 1.0));
+    float light = clamp(max(dot(normalize(vNormal), toSun), 0.0) / flatLight, 0.0, 1.0);
+    float shadow = 0.0;
 
     if (uHaveShadows)
-        fragColor.rgb *= 1.0 - uShadowStrength * shadowAmount(uLightViewProjection * vec4(vWorldPos, 1.0));
+        shadow = shadowAmount(uLightViewProjection * vec4(vWorldPos, 1.0));
+
+    // grass of the map - the same light and shadow as the terrain under it
+    if (uWind.z > 0.0) {
+        fragColor.rgb *= mix(0.8, 1.05, light);
+        fragColor.rgb *= 1.0 - uShadowStrength * shadow;
+        return;
+    }
+
+    // models - brighter, the shadow is not darker than the side without the sun
+    light = min(light, 1.0 - shadow);
+        fragColor.rgb *= mix(0.8, 1.1, light);
 }

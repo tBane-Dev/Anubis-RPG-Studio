@@ -21,6 +21,7 @@ namespace MapEditor {
 				loadAll(0);
 			}
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Terrain", L"Select this category to paint the terrain");
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
@@ -33,6 +34,7 @@ namespace MapEditor {
 			ObjectType::Water,
 			[this]() { loadAll(1); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Water", L"Select this category to paint the water");
 
 		// TO-DO - add ( before that add moving/scrolling categories in palette)
 		//_categories->addCategory(
@@ -58,6 +60,7 @@ namespace MapEditor {
 			ObjectType::Plant,
 			[this]() { loadAll(2); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Plants", L"Select this category to paint the plants");
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
@@ -70,7 +73,7 @@ namespace MapEditor {
 			ObjectType::Nature,
 			[this]() { loadAll(3); }
 		);
-
+		_categories->_categories.back()->setTooltip(256.0f, L"Nature", L"Select this category to place nature objects");
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
@@ -83,8 +86,7 @@ namespace MapEditor {
 			ObjectType::Monster,
 			[this]() { loadAll(4); }
 		);
-
-		
+		_categories->_categories.back()->setTooltip(256.0f, L"Monsters", L"Select this category to place monsters");
 
 		_slots = std::make_shared<Slots>();
 
@@ -127,6 +129,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
 				[this, t]() { t->setTool(t->_tools[0]); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Cursor", L"Use this tool to select objects on the map");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -147,6 +150,7 @@ namespace MapEditor {
 					}
 				}
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Circular Brush", L"Use a circular brush shape to paint terrain");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -167,6 +171,7 @@ namespace MapEditor {
 					}
 				}
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Rectangular Brush", L"Use a rectangular brush shape to paint terrain");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -179,6 +184,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Decrease", L"Make the brush smaller");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -191,6 +197,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Increase", L"Make the brush bigger");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -203,6 +210,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
 				[this, t]() { t->setTool(t->_tools[5]); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Cursor", L"Use this tool to select objects on the map");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -215,6 +223,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\raise.png"),
 				[this, t]() { t->setTool(t->_tools[6]); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Raise", L"Use this tool to raise the terrain");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -227,6 +236,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\lower.png"),
 				[this, t]() { t->setTool(t->_tools[7]); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Lower", L"Use this tool to lower the terrain");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -239,6 +249,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Decrease", L"Make the brush smaller");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -251,6 +262,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Increase", L"Make the brush bigger");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -263,6 +275,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\cursor.png"),
 				[this, t]() { t->setTool(t->_tools[10]); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Cursor", L"Use this tool to select objects on the map");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -275,6 +288,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\flatten.png"),
 				[this, t]() { t->setTool(t->_tools[11]); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Flatten", L"Use this tool to flatten the terrain");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -287,6 +301,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\slope.png"),
 				[this, t]() { t->setTool(t->_tools[12]); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Slope", L"Use this tool to make a slope on the terrain");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -299,6 +314,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Decrease", L"Make the brush smaller");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -311,6 +327,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Increase", L"Make the brush bigger");
 
 			t->setTool(t->_tools[0]);
 		}
@@ -335,6 +352,7 @@ namespace MapEditor {
 					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<Object>();
 				}
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Cursor", L"Use this tool to select objects on the map");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -347,6 +365,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\fill.png"),
 				[this, t]() { t->setTool(t->_tools[1]); selectFirstSlot(); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Fill", L"Use this tool to fill an area with water");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -359,6 +378,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\seabed.png"),
 				[this, t]() { t->setTool(t->_tools[2]); unselectSlot(); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Seabed", L"Use this tool to shape the seabed under the water");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -371,6 +391,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Decrease", L"Make the brush smaller");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -383,6 +404,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Increase", L"Make the brush bigger");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -400,6 +422,7 @@ namespace MapEditor {
 					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<Object>();
 				}
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Cursor", L"Use this tool to select objects on the map");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -412,6 +435,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\water_brush.png"),
 				[this, t]() { t->setTool(t->_tools[6]); selectFirstSlot(); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Brush", L"Use this tool to paint water");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -424,6 +448,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\eraser.png"),
 				[this, t]() { t->setTool(t->_tools[7]); selectFirstSlot(); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Eraser", L"Use this tool to erase water");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -436,6 +461,8 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Decrease", L"Make the brush smaller");
+
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -448,6 +475,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Increase", L"Make the brush bigger");
 
 			t->setTool(t->_tools[0]);
 		}
@@ -471,6 +499,7 @@ namespace MapEditor {
 					MapEditor::editor->_cursor_on_map->_object = std::weak_ptr<Object>();
 				}
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Cursor", L"Use this tool to select objects on the map");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -483,6 +512,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\circle.png"),
 				[this, t]() { t->setTool(t->_tools[1]); selectFirstSlot(); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Brush", L"Use this tool to paint plants");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -495,6 +525,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\eraser.png"),
 				[this, t]() { t->setTool(t->_tools[2]); selectFirstSlot(); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Eraser", L"Use this tool to erase plants");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -507,6 +538,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\decrease.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize - 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Decrease", L"Make the brush smaller");
 
 			t->addTool(
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\tool.png"),
@@ -519,6 +551,7 @@ namespace MapEditor {
 				Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\increase.png"),
 				[this, t]() { MapEditor::editor->_palette->_brushSize = std::clamp(MapEditor::editor->_palette->_brushSize + 1, MapEditor::editor->_palette->_minBrushSize, MapEditor::editor->_palette->_maxBrushSize); }
 			);
+			t->_tools.back()->setTooltip(256.0f, L"Increase", L"Make the brush bigger");
 
 			t->setTool(t->_tools[0]);
 		}

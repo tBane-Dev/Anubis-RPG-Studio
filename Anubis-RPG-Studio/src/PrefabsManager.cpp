@@ -135,7 +135,10 @@ namespace Anubis {
                 loader->nextStep(name);
                 int stepSize = reader.read_int32();
                 std::shared_ptr<Prefabs::GameObject> prefab = std::make_shared<Prefabs::Monster>(name, stepSize, Anubis::models_manager->getModel(name));
-                if(!prefab->_model.expired()) prefab->_model.lock()->_haveShadows = true;
+                if (!prefab->_model.expired()) {
+                    prefab->_model.lock()->_haveShadows = true;
+                    prefab->_model.lock()->_noiseStrength = 0.0f;
+                }
                 addPrefab(prefab);
                 DebugStat(name);
             }
@@ -144,7 +147,10 @@ namespace Anubis {
                 std::wstring name = reader.read_wstring();
                 loader->nextStep(name);
                 std::shared_ptr<Prefabs::GameObject> prefab = std::make_shared<Prefabs::Nature>(name, Anubis::models_manager->getModel(name));
-                if (!prefab->_model.expired()) prefab->_model.lock()->_haveShadows = true;
+                if (!prefab->_model.expired()) {
+                    prefab->_model.lock()->_haveShadows = true;
+                    prefab->_model.lock()->_noiseStrength = 0.6f;
+                }
                 addPrefab(prefab);
                 DebugStat(name);
             }
