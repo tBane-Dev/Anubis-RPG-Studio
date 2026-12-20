@@ -18,6 +18,8 @@ namespace PrefabsEditor {
 			ObjectType::Nature,
 			[this]() { loadAll(0); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Nature", L"Select this category to place nature objects");
+
 
 
 		_categories->addCategory(
@@ -31,6 +33,8 @@ namespace PrefabsEditor {
 			ObjectType::Monster,
 			[this]() { loadAll(1); }
 		);
+		_categories->_categories.back()->setTooltip(256.0f, L"Monsters", L"Select this category to place monsters");
+
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
