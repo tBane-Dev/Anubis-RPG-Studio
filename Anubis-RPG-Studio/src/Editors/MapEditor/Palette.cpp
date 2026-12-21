@@ -73,7 +73,7 @@ namespace MapEditor {
 			ObjectType::Nature,
 			[this]() { loadAll(3); }
 		);
-		_categories->_categories.back()->setTooltip(256.0f, L"Nature", L"Select this category to edit nature objects");
+		_categories->_categories.back()->setTooltip(256.0f, L"Nature", L"Select this category to place nature objects");
 
 		_categories->addCategory(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\category.png"),
@@ -86,7 +86,7 @@ namespace MapEditor {
 			ObjectType::Monster,
 			[this]() { loadAll(4); }
 		);
-		_categories->_categories.back()->setTooltip(256.0f, L"Monsters", L"Select this category to edit monsters");
+		_categories->_categories.back()->setTooltip(256.0f, L"Monsters", L"Select this category to place monsters");
 
 		_slots = std::make_shared<Slots>();
 
