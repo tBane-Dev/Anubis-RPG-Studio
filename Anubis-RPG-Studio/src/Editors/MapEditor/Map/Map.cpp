@@ -25,7 +25,6 @@ namespace MapEditor {
 		_noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
 		_noise->_texture->setRepeated(true);
 		_noise->_texture->setSmooth(true);
-		_grassTexture = Anubis::generateGrassTexture(sf::Color(25, 88, 34), sf::Color(55, 150, 54));		
 		
 		// sound
 		addSounds();
@@ -248,7 +247,7 @@ namespace MapEditor {
 
 		for (auto& chunk : toRebuild) {
 			chunk->generateVertexBuffer();
-			chunk->generatePlants(_grassTexture);
+			chunk->generatePlants();
 		}
 
 		// water meshes keep the terrain height under them (depth of the water)
@@ -350,6 +349,10 @@ namespace MapEditor {
 					for (int p = 0; p < (int)chunk->_plants.size(); p++) {
 
 						if (chunk->_plants[p].empty())
+							continue;
+
+						// eraser removes only the selected plant
+						if (erase && plant >= 0 && p != plant)
 							continue;
 
 						float value = (float)chunk->_plants[p][index];

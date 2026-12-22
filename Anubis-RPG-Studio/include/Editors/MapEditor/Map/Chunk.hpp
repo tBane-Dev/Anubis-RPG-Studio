@@ -47,7 +47,7 @@ namespace MapEditor {
 		void fill(int terrain, float height);
 		void setWeights(int point, std::array<float, 8> weights);
 		void addPlantMask(int plant);
-		void generatePlants(std::shared_ptr<Anubis::Texture> texture);
+		void generatePlants();
 		float getHeightPoint(int x, int y);
 		float getHeight(float x, float z);
 

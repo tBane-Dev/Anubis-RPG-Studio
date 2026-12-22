@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <algorithm>
 #include <cmath>
+#include "Components/Palette/Palette.hpp"
 
 namespace MapEditor {
 
@@ -110,16 +111,15 @@ namespace MapEditor {
 	}
 
 	// blades of all plants in one mesh. The mask says how many blades grow in a cell (4 x 4 world units).
-	void Chunk::generatePlants(std::shared_ptr<Anubis::Texture> texture) {
+	void Chunk::generatePlants() {
 
 		_plantsModel = nullptr;
+
+		std::shared_ptr<Anubis::Model3D> model = std::make_shared<Anubis::Model3D>();
 
 		int bladesPerCell = 5;
 		int parts = 3;
 		float grassHeight = 10.f;
-
-		std::vector<Anubis::Vertex3D> vertices;
-		std::vector<std::uint32_t> indices;
 
 		sf::Vector2f position = getWorldPosition();
 		float step = getWeightStep();
@@ -129,6 +129,9 @@ namespace MapEditor {
 
 			if (_plants[p].empty())
 				continue;
+
+			std::vector<Anubis::Vertex3D> vertices;
+			std::vector<std::uint32_t> indices;
 
 			for (int y = 0; y < cells; y++) {
 				for (int x = 0; x < cells; x++) {
@@ -170,17 +173,20 @@ namespace MapEditor {
 					}
 				}
 			}
+
+			if (vertices.empty())
+				continue;
+
+			std::shared_ptr<Anubis::Mesh3D> mesh = std::make_shared<Anubis::Mesh3D>();
+			mesh->uploadToGPU(vertices, indices);
+			mesh->setTexture(Components::Palette::plants[p]->_texture);
+			model->addMesh(mesh);
 		}
 
-		if (vertices.empty())
+		if (model->_meshes.empty())
 			return;
 
-		std::shared_ptr<Anubis::Mesh3D> mesh = std::make_shared<Anubis::Mesh3D>();
-		mesh->uploadToGPU(vertices, indices);
-		mesh->setTexture(texture);
-
-		_plantsModel = std::make_shared<Anubis::Model3D>();
-		_plantsModel->addMesh(mesh);
+		_plantsModel = model;
 		_plantsModel->_position = sf::Vector3f(position.x, 0.f, position.y);
 		_plantsModel->_windStrength = 0.004f;
 		_plantsModel->_windHeight = grassHeight;

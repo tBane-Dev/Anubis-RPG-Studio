@@ -761,7 +761,7 @@ namespace MapEditor {
 			mapa->paintPlants(plantChunks, center, radius, plantId, dt * 4.f, tools->_toolType == ToolTerrainType::PlantEraser);	// full grass in the middle after 0.25 s
 			
 			for (auto& chunk : plantChunks)
-				chunk->generatePlants(mapa->_grassTexture);
+				chunk->generatePlants();
 			return;
 		}
 

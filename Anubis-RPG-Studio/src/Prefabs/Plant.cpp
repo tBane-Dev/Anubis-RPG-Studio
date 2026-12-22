@@ -1,4 +1,5 @@
 #include "Prefabs/Plant.hpp"
+#include "3D/Mesh3D.hpp"
 
 namespace Prefabs {
 	Plant::Plant(int id, std::wstring name, sf::Color bottomColor, sf::Color topColor) : Object() {
@@ -9,6 +10,8 @@ namespace Prefabs {
 		_name = name;
 		_bottomColor = bottomColor;
 		_topColor = topColor;
+
+		_texture = Anubis::generateGrassTexture(bottomColor, topColor);
 	}
 
 	Plant::~Plant() {
