@@ -288,9 +288,9 @@ namespace Anubis {
 
 		size_t after = _models.size();
 
-		DebugStat(L"Models before: " + std::to_wstring(before));
-		DebugStat(L"Models after: " + std::to_wstring(after));
-		DebugStat(L"Removed: " + std::to_wstring(before - after));
+		//DebugStat(L"Models before: " + std::to_wstring(before));
+		//DebugStat(L"Models after: " + std::to_wstring(after));
+		//DebugStat(L"Removed: " + std::to_wstring(before - after));
 	}
 
 	void Scene::drawModels() {

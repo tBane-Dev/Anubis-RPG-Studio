@@ -57,5 +57,5 @@ namespace Anubis {
 	float randomValue(int x, int y, int n);
 	void addGrassBlade(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, sf::Vector3f position, float height, float bendAngle, float bend, float width, float u, int parts);
 	std::shared_ptr<Texture> generateGrassTexture(sf::Color bottomColor, sf::Color topColor);
-	std::shared_ptr<Mesh3D> generateGrass(int count, sf::Color bottomColor, sf::Color topColor);
+	std::shared_ptr<Mesh3D> generateGrass(int count, sf::Color bottomColor, sf::Color topColor, float width, float height);
 }

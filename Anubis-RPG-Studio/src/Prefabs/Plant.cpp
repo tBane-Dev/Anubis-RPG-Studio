@@ -2,14 +2,17 @@
 #include "3D/Mesh3D.hpp"
 
 namespace Prefabs {
-	Plant::Plant(int id, std::wstring name, sf::Color bottomColor, sf::Color topColor) : Object() {
+	Plant::Plant(int id, std::wstring name, int count, sf::Color bottomColor, sf::Color topColor, float width, float height) : Object() {
 		
 		_type = ObjectType::Plant;
 
 		_id = id;
 		_name = name;
+		_count = count;
 		_bottomColor = bottomColor;
 		_topColor = topColor;
+		_width = width;
+		_height = height;
 
 		_texture = Anubis::generateGrassTexture(bottomColor, topColor);
 	}
