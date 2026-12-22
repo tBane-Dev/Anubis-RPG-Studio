@@ -2,7 +2,7 @@
 #include "3D/Mesh3D.hpp"
 
 namespace Prefabs {
-	Plant::Plant(int id, std::wstring name, int count, sf::Color bottomColor, sf::Color topColor, float width, float height) : Object() {
+	Plant::Plant(int id, std::wstring name, int count, sf::Color bottomColor, sf::Color topColor, float width, float height, float bend) : Object() {
 		
 		_type = ObjectType::Plant;
 
@@ -11,6 +11,7 @@ namespace Prefabs {
 		_count = count;
 		_bottomColor = bottomColor;
 		_topColor = topColor;
+		_bend = bend;
 		_width = width;
 		_height = height;
 

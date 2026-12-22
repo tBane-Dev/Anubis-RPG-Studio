@@ -549,7 +549,7 @@ namespace Anubis {
 	}
 
 	// clump of curved blades, about 1 unit big, the bottom is at y = 0
-	std::shared_ptr<Mesh3D> generateGrass(int count, sf::Color bottomColor, sf::Color topColor, float width, float height) {
+	std::shared_ptr<Mesh3D> generateGrass(int count, sf::Color bottomColor, sf::Color topColor, float width, float height, float bend) {
 
 		std::vector<Vertex3D> vertices;
 		std::vector<std::uint32_t> indices;
@@ -564,11 +564,11 @@ namespace Anubis {
 			// blades near the edge are lower and bend outside
 			float bladeHeight = height * (1.f - 0.35f * radius) * (0.75f + 0.25f * randomValue(i * 7 + 3));
 			float bendAngle = angle + (randomValue(i * 7 + 4) - 0.5f) * 2.5f;
-			float bend = height * (0.1f + 0.3f * randomValue(i * 7 + 5));
+			float bladeBend = bend * height * (0.1f + 0.3f * randomValue(i * 7 + 5));
 			float bladeWidth = width * (0.016f + 0.012f * randomValue(i * 7 + 6));
 			float u = randomValue(i * 7 + 7);
 
-			addGrassBlade(vertices, indices, sf::Vector3f(x, 0.f, z), bladeHeight, bendAngle, bend, bladeWidth, u, parts);
+			addGrassBlade(vertices, indices, sf::Vector3f(x, 0.f, z), bladeHeight, bendAngle, bladeBend, bladeWidth, u, parts);
 		}
 
 		std::shared_ptr<Mesh3D> grass = std::make_shared<Mesh3D>();

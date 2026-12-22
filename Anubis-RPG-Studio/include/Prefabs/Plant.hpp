@@ -13,9 +13,10 @@ namespace Prefabs {
 		int _count;
 		float _width;
 		float _height;
+		float _bend;
 		std::shared_ptr<Anubis::Texture> _texture;
 
-		Plant(int id, std::wstring name, int count, sf::Color bottomColor, sf::Color topColor, float width = 1.0f, float height = 1.0f);
+		Plant(int id, std::wstring name, int count, sf::Color bottomColor, sf::Color topColor, float width = 1.0f, float height = 1.0f, float bend = 1.0f);
 		~Plant();
 
 		std::wstring getName();

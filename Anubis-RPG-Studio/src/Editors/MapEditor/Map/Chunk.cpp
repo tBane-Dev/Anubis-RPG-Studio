@@ -134,6 +134,7 @@ namespace MapEditor {
 			std::vector<std::uint32_t> indices;
 			float plantHeight = grassHeight * Components::Palette::plants[p]->_height;
 			float plantWidth = grassHeight * Components::Palette::plants[p]->_width;
+			float plantBend = plantHeight * Components::Palette::plants[p]->_bend;
 			float density = (float)Components::Palette::plants[p]->_count / 100.f;	// 100 = full grass
 
 			for (int y = 0; y < cells; y++) {
@@ -168,8 +169,8 @@ namespace MapEditor {
 
 						float angle = Anubis::randomValue(cellX, cellY, n + 3) * 6.2831853f;
 						float height = plantHeight * (0.4f + 0.6f * mask) * (0.7f + 0.3f * Anubis::randomValue(cellX, cellY, n + 4));
-						float bend = plantHeight * (0.1f + 0.3f * Anubis::randomValue(cellX, cellY, n + 5));
 						float width = plantWidth * (0.05f + 0.03f * Anubis::randomValue(cellX, cellY, n + 6));
+						float bend = plantBend * (0.1f + 0.3f * Anubis::randomValue(cellX, cellY, n + 5));
 						float u = Anubis::randomValue(cellX, cellY, n + 7);
 
 						Anubis::addGrassBlade(vertices, indices, sf::Vector3f(localX, groundY, localZ), height, angle, bend, width, u, parts);
