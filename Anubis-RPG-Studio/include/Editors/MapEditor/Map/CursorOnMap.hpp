@@ -10,6 +10,7 @@
 namespace MapEditor {
 	class Chunk;
 	class TerrainSnapshot;
+	class PlantsSnapshot;
 
 	class CursorOnMap : public Cursors::CursorWithObject {
 	public:
@@ -32,6 +33,7 @@ namespace MapEditor {
 		bool _heightsChanged = false;		// meshes of _chunksToRebuild need a rebuild (not only splat textures)
 		float _flattenHeight = 0.f;			// Flatten tool: height under the cursor at the start of the stroke
 		std::vector<std::shared_ptr<TerrainSnapshot>> _strokeSnapshots;	// chunks changed by the stroke (undo)
+		std::vector<std::shared_ptr<PlantsSnapshot>> _plantsSnapshots;	// chunks with plants changed by the stroke (undo)
 		std::set<std::shared_ptr<Chunk>> _chunksToRebuild;	// terrain brush: refreshed once per frame in update()
 
 		// slope tool: LMB pressed at the top of the slope, released at the bottom
@@ -83,6 +85,8 @@ namespace MapEditor {
 		void endWaterDrag();
 
 		bool isPlantTool();
+		void addPlantsToStroke(std::shared_ptr<Chunk> chunk);
+		void endPlantsStroke();
 
 		void drawPlacementPreview(std::shared_ptr<Prefabs::GameObject> prefab);
 

@@ -77,4 +77,12 @@ namespace MapEditor {
 		std::vector<std::uint8_t> _newWeights;
 	};
 
+	// Plants of one chunk before and after a brush stroke (undo / redo).
+	class PlantsSnapshot {
+	public:
+		std::shared_ptr<Chunk> _chunk;
+		std::vector<std::vector<std::uint8_t>> _oldPlants;
+		std::vector<std::vector<std::uint8_t>> _newPlants;
+	};
+
 }

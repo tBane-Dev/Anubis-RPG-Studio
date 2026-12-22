@@ -56,7 +56,6 @@ void EditTerrain::redo() {
     MapEditor::editor->_map->refreshChunks(chunks, true);
 }
 
-
 AddGameObjectOnMap::AddGameObjectOnMap(std::shared_ptr<PlacedGameObject> object, sf::Vector2i position) : Step() {
 	_object = object;
 	_position = position;
@@ -134,6 +133,28 @@ void EditWater::undo() {
 
 void EditWater::redo() {
     apply(_newState, _newExists);
+}
+
+EditPlants::EditPlants(std::vector<std::shared_ptr<MapEditor::PlantsSnapshot>> snapshots) {
+    _snapshots = snapshots;
+}
+
+EditPlants::~EditPlants() {
+
+}
+
+void EditPlants::undo() {
+    for (auto& snapshot : _snapshots) {
+        snapshot->_chunk->_plants = snapshot->_oldPlants;
+        snapshot->_chunk->generatePlants();
+    }
+}
+
+void EditPlants::redo() {
+    for (auto& snapshot : _snapshots) {
+        snapshot->_chunk->_plants = snapshot->_newPlants;
+        snapshot->_chunk->generatePlants();
+    }
 }
 
 MoveGameObjectsOnMap::MoveGameObjectsOnMap(std::vector<std::shared_ptr<SelectedPlacedGameObject>> objects) : Step() {
@@ -220,6 +241,7 @@ void History::addStep(std::shared_ptr<Step> step) {
     if(std::dynamic_pointer_cast<RemoveGameObjectsOnMap>(step)) type = L"Remove";
     if(std::dynamic_pointer_cast<MoveGameObjectsOnMap>(step)) type = L"Move";
     if(std::dynamic_pointer_cast<EditTerrain>(step)) type = L"Edit Terrain";
+    if (std::dynamic_pointer_cast<EditPlants>(step)) type = L"Edit Plants";
     DebugLog(L"Add Step: " + type);
 
 

@@ -41,6 +41,16 @@ public:
 	virtual void redo();
 };
 
+class EditPlants : public Step {
+public:
+	std::vector<std::shared_ptr<MapEditor::PlantsSnapshot>> _snapshots;
+
+	EditPlants(std::vector<std::shared_ptr<MapEditor::PlantsSnapshot>> snapshots);
+	~EditPlants();
+	virtual void undo();
+	virtual void redo();
+};
+
 class AddGameObjectOnMap : public Step {
 public:
 

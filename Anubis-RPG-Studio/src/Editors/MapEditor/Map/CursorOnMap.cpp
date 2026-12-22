@@ -758,6 +758,9 @@ namespace MapEditor {
 
 			std::vector<std::shared_ptr<Chunk>> plantChunks = mapa->getChunksInRect(center, radius);
 			
+			for (auto& chunk : plantChunks)
+				addPlantsToStroke(chunk);
+
 			mapa->paintPlants(plantChunks, center, radius, plantId, dt * 4.f, tools->_toolType == ToolTerrainType::PlantEraser);	// full grass in the middle after 0.25 s
 			
 			for (auto& chunk : plantChunks)
@@ -798,6 +801,7 @@ namespace MapEditor {
 	void CursorOnMap::endTerrainStroke() {
 
 		endWaterStroke();
+		endPlantsStroke();
 
 		if (!_strokeSnapshots.empty()) {
 			for (auto& snapshot : _strokeSnapshots) {
@@ -1119,6 +1123,40 @@ namespace MapEditor {
 
 		return tools->_toolType == ToolTerrainType::PlantBrush || tools->_toolType == ToolTerrainType::PlantEraser;
 	}
+
+	// keeps the plants of the chunk from before the stroke (undo)
+	void CursorOnMap::addPlantsToStroke(std::shared_ptr<Chunk> chunk) {
+
+		for (auto& snapshot : _plantsSnapshots) {
+			if (snapshot->_chunk == chunk)
+				return;
+		}
+
+		std::shared_ptr<PlantsSnapshot> snapshot = std::make_shared<PlantsSnapshot>();
+		snapshot->_chunk = chunk;
+		snapshot->_oldPlants = chunk->_plants;
+		_plantsSnapshots.push_back(snapshot);
+	}
+
+	void CursorOnMap::endPlantsStroke() {
+
+		bool changed = false;
+
+		for (auto& snapshot : _plantsSnapshots) {
+			snapshot->_newPlants = snapshot->_chunk->_plants;
+
+			if (snapshot->_newPlants != snapshot->_oldPlants)
+				changed = true;
+		}
+
+		if (changed) {
+			std::shared_ptr<EditPlants> step = std::make_shared<EditPlants>(_plantsSnapshots);
+			history->addStep(step);
+		}
+
+		_plantsSnapshots.clear();
+	}
+
 
 	void CursorOnMap::drawPlacementPreview(std::shared_ptr<Prefabs::GameObject> prefab) {
 
