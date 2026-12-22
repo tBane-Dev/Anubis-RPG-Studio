@@ -27,7 +27,7 @@ namespace MapEditor {
 		std::shared_ptr<Anubis::Mesh3D> _mesh;
 		std::vector<std::shared_ptr<sf::Texture>> _splatTextures;	// [0] = weights of terrains 0-3, [1] = terrains 4-7
 		std::vector<std::vector<std::uint8_t>> _plants;				// [plant id][weightsCols * weightsCols], 0 - 255 = how much of the plant
-		std::shared_ptr<Anubis::Model3D> _plantsModel;				// blades of all plants of the chunk (nullptr = no plants)
+		std::vector<std::shared_ptr<Anubis::Model3D>> _plantsModels;	// one model per plant (every plant has its own wind)
 		bool _isVisible;
 		std::unique_ptr<sf::Text> _coordsText;
 

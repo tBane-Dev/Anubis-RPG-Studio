@@ -734,8 +734,8 @@ namespace MapEditor {
 		GLfloat tint[4] = { 1.f, 1.f, 1.f, 1.f };
 
 		for (auto& chunk : _visibleChunks) {
-			if (chunk->_plantsModel)
-				scene->drawModelFast(*chunk->_plantsModel, tint, nullptr);
+			for (auto& model : chunk->_plantsModels)
+				scene->drawModelFast(*model, tint, nullptr);
 		}
 
 		scene->endModelPass();

@@ -112,10 +112,8 @@ namespace MapEditor {
 
 	// blades of all plants in one mesh. The mask says how many blades grow in a cell (4 x 4 world units).
 	void Chunk::generatePlants() {
-
-		_plantsModel = nullptr;
-
-		std::shared_ptr<Anubis::Model3D> model = std::make_shared<Anubis::Model3D>();
+		
+		_plantsModels.clear();
 
 		int bladesPerCell = 5;
 		int parts = 3;
@@ -132,6 +130,11 @@ namespace MapEditor {
 
 			std::vector<Anubis::Vertex3D> vertices;
 			std::vector<std::uint32_t> indices;
+			
+			std::vector<Anubis::Vertex3D> headVertices;
+			std::vector<std::uint32_t> headIndices;
+			bool isReed = Components::Palette::plants[p]->_plantType == Prefabs::PlantType::Reed;
+
 			float plantHeight = grassHeight * Components::Palette::plants[p]->_height;
 			float plantWidth = grassHeight * Components::Palette::plants[p]->_width;
 			float plantBend = plantHeight * Components::Palette::plants[p]->_bend;
@@ -173,29 +176,44 @@ namespace MapEditor {
 						float bend = plantBend * (0.1f + 0.3f * Anubis::randomValue(cellX, cellY, n + 5));
 						float u = Anubis::randomValue(cellX, cellY, n + 7);
 
-						Anubis::addGrassBlade(vertices, indices, sf::Vector3f(localX, groundY, localZ), height, angle, bend, width, u, parts);
+						if (isReed) {
+							int seed = (int)(u * 10000.f);
+							Anubis::addReed(vertices, indices, headVertices, headIndices, sf::Vector3f(localX, groundY, localZ), height, width * 0.8f, Components::Palette::plants[p]->_bend, seed);
+						}
+						else
+							Anubis::addGrassBlade(vertices, indices, sf::Vector3f(localX, groundY, localZ), height, angle, bend, width, u, parts);
 					}
 				}
 			}
 
 			if (vertices.empty())
-				continue;
+			continue;
+
+			std::shared_ptr<Anubis::Model3D> model = std::make_shared<Anubis::Model3D>();
 
 			std::shared_ptr<Anubis::Mesh3D> mesh = std::make_shared<Anubis::Mesh3D>();
 			mesh->uploadToGPU(vertices, indices);
 			mesh->setTexture(Components::Palette::plants[p]->_texture);
 			model->addMesh(mesh);
+
+			if (!headVertices.empty()) {
+				std::shared_ptr<Anubis::Mesh3D> heads = std::make_shared<Anubis::Mesh3D>();
+				heads->uploadToGPU(headVertices, headIndices);
+				heads->setTexture(Components::Palette::plants[p]->_headTexture);
+				model->addMesh(heads);
+			}
+
+			float wind = 0.04f;
+			if (isReed)
+				wind = 0.08f;
+
+			model->_position = sf::Vector3f(position.x, 0.f, position.y);
+			model->_windStrength = wind * Components::Palette::plants[p]->_bend / plantHeight;
+			model->_windHeight = plantHeight;
+			model->_noiseStrength = 1.f;
+			model->_haveShadows = true;
+			_plantsModels.push_back(model);
 		}
-
-		if (model->_meshes.empty())
-			return;
-
-		_plantsModel = model;
-		_plantsModel->_position = sf::Vector3f(position.x, 0.f, position.y);
-		_plantsModel->_windStrength = 0.004f;
-		_plantsModel->_windHeight = grassHeight;
-		_plantsModel->_noiseStrength = 1.f;
-		_plantsModel->_haveShadows = true;
 	}
 
 	// height of a point of the grid, points outside this chunk are taken from the neighbours

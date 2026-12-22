@@ -22,8 +22,18 @@ void PlantSlot::setObject(std::shared_ptr<Object> object) {
 
 	std::shared_ptr<Anubis::Model3D> model = std::make_shared<Anubis::Model3D>();
 
-	model->addMesh(Anubis::generateGrass(plant->_count, plant->_bottomColor, plant->_topColor, plant->_width, plant->_height, plant->_bend));
-	model->_windStrength = 0.08f * plant->_bend / plant->_height;
+	if (plant->_plantType == Prefabs::PlantType::Reed) {
+		for (auto& mesh : Anubis::generateReed(plant->_count, plant->_bottomColor, plant->_topColor, plant->_width, plant->_height, plant->_bend))
+			model->addMesh(mesh);
+		model->_windStrength = 0.16f * plant->_bend / plant->_height;
+	}
+
+	if (plant->_plantType == Prefabs::PlantType::Grass) {
+		model->addMesh(Anubis::generateGrass(plant->_count, plant->_bottomColor, plant->_topColor, plant->_width, plant->_height, plant->_bend));
+		model->_windStrength = 0.08f;
+	}
+
+	
 
 	setModel(model);
 	_modelRadius *= 0.8f;
