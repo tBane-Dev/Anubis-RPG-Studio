@@ -1,10 +1,14 @@
 #include "Prefabs/Plant.hpp"
 
 namespace Prefabs {
-	Plant::Plant(int id, std::wstring name) : Object() {
+	Plant::Plant(int id, std::wstring name, sf::Color bottomColor, sf::Color topColor) : Object() {
+		
+		_type = ObjectType::Plant;
+
 		_id = id;
 		_name = name;
-		_type = ObjectType::Plant;
+		_bottomColor = bottomColor;
+		_topColor = topColor;
 	}
 
 	Plant::~Plant() {

@@ -33,8 +33,12 @@ namespace Components {
 			Palette::waters.emplace_back(std::make_shared<Prefabs::Water>(2, L"Lava", sf::IntRect(sf::Vector2i(0, 128), sf::Vector2i(64, 64))));
 		}
 
-		if (Palette::plants.empty())
-			Palette::plants.emplace_back(std::make_shared<Prefabs::Plant>(0, L"Grass"));
+		if (Palette::plants.empty()) {
+			Palette::plants.emplace_back(std::make_shared<Prefabs::Plant>(0, L"Green Grass", sf::Color(25, 88, 34), sf::Color(55, 150, 54)));
+			Palette::plants.emplace_back(std::make_shared<Prefabs::Plant>(1, L"Dark Green Grass", sf::Color(12, 50, 22), sf::Color(30, 95, 40)));
+			Palette::plants.emplace_back(std::make_shared<Prefabs::Plant>(2, L"Dry Grass", sf::Color(98, 88, 38), sf::Color(196, 170, 88)));
+			Palette::plants.emplace_back(std::make_shared<Prefabs::Plant>(3, L"Dark Dry Grass", sf::Color(58, 46, 24), sf::Color(128, 102, 54)));
+		}
 
 		sf::Vector2i size;
 		size.x = 600;

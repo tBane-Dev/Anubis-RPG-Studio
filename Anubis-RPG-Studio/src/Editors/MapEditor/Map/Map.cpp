@@ -25,7 +25,8 @@ namespace MapEditor {
 		_noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
 		_noise->_texture->setRepeated(true);
 		_noise->_texture->setSmooth(true);
-		_grassTexture = Anubis::generateGrassTexture();
+		_grassTexture = Anubis::generateGrassTexture(sf::Color(25, 88, 34), sf::Color(55, 150, 54));		
+		
 		// sound
 		addSounds();
 	}

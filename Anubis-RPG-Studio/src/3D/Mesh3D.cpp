@@ -525,7 +525,7 @@ namespace Anubis {
 	}
 
 	// gradient: dark bottom, light top. Column = brightness of the blade
-	std::shared_ptr<Texture> generateGrassTexture() {
+	std::shared_ptr<Texture> generateGrassTexture(sf::Color bottomColor, sf::Color topColor) {
 
 		sf::Vector2u size(16, 32);
 		std::shared_ptr<sf::Image> image = std::make_shared<sf::Image>(size);
@@ -536,9 +536,9 @@ namespace Anubis {
 				float light = 0.7f + 0.2f * x / (size.x - 1);
 
 				image->setPixel(sf::Vector2u(x, y), sf::Color(
-					(std::uint8_t)((25.f + 30.f * t) * light),
-					(std::uint8_t)((88.f + 62.f * t) * light),
-					(std::uint8_t)((34.f + 20.f * t) * light)
+					(std::uint8_t)((bottomColor.r + (topColor.r - bottomColor.r) * t) * light),
+					(std::uint8_t)((bottomColor.g + (topColor.g - bottomColor.g) * t) * light),
+					(std::uint8_t)((bottomColor.b + (topColor.b - bottomColor.b) * t) * light)
 				));
 			}
 		}
@@ -549,7 +549,7 @@ namespace Anubis {
 	}
 
 	// clump of curved blades, about 1 unit big, the bottom is at y = 0
-	std::shared_ptr<Mesh3D> generateGrass(int count) {
+	std::shared_ptr<Mesh3D> generateGrass(int count, sf::Color bottomColor, sf::Color topColor) {
 
 		std::vector<Vertex3D> vertices;
 		std::vector<std::uint32_t> indices;
@@ -573,7 +573,7 @@ namespace Anubis {
 
 		std::shared_ptr<Mesh3D> grass = std::make_shared<Mesh3D>();
 		grass->uploadToGPU(vertices, indices);
-		grass->setTexture(generateGrassTexture());
+		grass->setTexture(generateGrassTexture(bottomColor, topColor));
 		return grass;
 	}
 }

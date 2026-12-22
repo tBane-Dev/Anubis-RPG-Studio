@@ -22,10 +22,8 @@ void PlantSlot::setObject(std::shared_ptr<Object> object) {
 
 	std::shared_ptr<Anubis::Model3D> model = std::make_shared<Anubis::Model3D>();
 
-	if (plant->_id == 0) {
-		model->addMesh(Anubis::generateGrass(140));
-		model->_windStrength = 0.08f;
-	}
+	model->addMesh(Anubis::generateGrass(140, plant->_bottomColor, plant->_topColor));
+	model->_windStrength = 0.08f;
 
 	setModel(model);
 	_modelRadius *= 0.8f;
