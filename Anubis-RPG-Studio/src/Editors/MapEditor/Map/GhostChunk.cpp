@@ -272,8 +272,10 @@ namespace MapEditor {
 				map->addChunk(newChunk, 2);
 
 				// refresh all chunks, because existing chunks may have changed position
-				for (auto& c : map->_chunks)
+				for (auto& c : map->_chunks) {
 					c->generateVertexBuffer();
+					c->generatePlants();
+				}
 
 				for (auto& water : map->_waters)
 					water->updateAllChunks();
