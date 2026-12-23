@@ -116,6 +116,9 @@ namespace MapEditor {
 		
 		_plantsModels.clear();
 
+		if (!_isVisible)
+			return;
+
 		int bladesPerCell = 5;
 		int parts = 3;
 		float grassHeight = 10.f;
@@ -422,6 +425,10 @@ namespace MapEditor {
 
 		_isVisible = true;
 		MapEditor::editor->_map->_visibleChunks.push_back(shared_from_this());
+
+		// new visible chunk (was not visible before) generates plants
+		if (_plantsModels.empty())
+			generatePlants();
 
 		for (auto& placedGameObject : _gameObjectsOnMap) {
 			if (placedGameObject) {

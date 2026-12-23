@@ -11,6 +11,7 @@
 #include <functional>
 #include "GUIManager.hpp"
 #include "WindowsManager.hpp"
+#include "Noise.hpp"
 
 namespace Anubis {
 
@@ -370,8 +371,6 @@ namespace Anubis {
 		_passSkinned = false;
 		_passTexture = 0;
 		glBindTexture(GL_TEXTURE_2D, 0);
-
-		std::shared_ptr<Texture> noise = textures_manager->getTexture(L"assets\\tex\\noise.png");
 
 		if (noise && noise->_texture) {
 			GL::activeTexture(0x84C2);		// GL_TEXTURE2 - uNoise

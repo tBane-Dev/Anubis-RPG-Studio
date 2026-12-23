@@ -10,9 +10,7 @@ namespace Anubis {
 		// value 0 - 1 of the noise for a point of the world (channel 0 = r, 1 = g, 2 = b, 3 = a)
 
 		if (!noise_image) {
-			noise_image = std::make_shared<sf::Image>();
-			if (!noise_image->loadFromFile(L"assets\\tex\\noise.png"))
-				DebugError(L"Can't load the noise for the plants");
+			DebugError(L"Can't load the noise");
 		}
 
 		int w = (int)noise_image->getSize().x;

@@ -16,16 +16,13 @@
 #include <cmath>
 #include "SoundsManager.hpp"
 #include "TexturesManager.hpp"
-
+#include "Noise.hpp"
 
 namespace MapEditor {
 	Map::Map() {
 		_ghostChunk = std::make_shared<GhostChunk>();
 		_texture = Anubis::textures_manager->getTexture(L"assets\\tex\\tileset.png");
-		_noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
-		_noise->_texture->setRepeated(true);
-		_noise->_texture->setSmooth(true);
-		
+
 		// sound
 		addSounds();
 	}
@@ -520,10 +517,13 @@ namespace MapEditor {
 
 	void Map::setVisibleChunks() {
 
+		std::vector<std::shared_ptr<Chunk>> oldVisibleChunks = _visibleChunks;
+
 		for (auto& chunk : _visibleChunks)
 			chunk->_isVisible = false;
 
 		_visibleChunks.clear();
+
 		MapEditor::editor->_game_objects->_placedGameObjectsOnScreen.clear();
 
 		MapEditor::editor->_scene->setProjection();
@@ -604,6 +604,13 @@ namespace MapEditor {
 				}
 			}
 		}
+
+		// chunks that are not visible anymore remove their plants
+		for (auto& chunk : oldVisibleChunks) {
+			if (!chunk->_isVisible)
+				chunk->_plantsModels.clear();
+		}
+
 	}
 
 	// WATERS ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -671,13 +678,8 @@ namespace MapEditor {
 		if (_waters.empty() || !shader || shader->getNativeHandle() == 0)
 			return;
 
-		std::shared_ptr<Anubis::Texture> noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
-
-		if (!noise || !noise->_texture)
+		if (!Anubis::noise || !Anubis::noise->_texture)
 			return;
-
-		noise->_texture->setRepeated(true);
-		noise->_texture->setSmooth(true);
 
 		sf::Vector2u windowSize = Anubis::render_window->getSize();
 
@@ -706,7 +708,7 @@ namespace MapEditor {
 		Anubis::GL::activeTexture(0x84C1); // GL_TEXTURE1
 		glBindTexture(GL_TEXTURE_2D, map_editor->_scene->_shadowDepth);
 		Anubis::GL::activeTexture(0x84C0); // GL_TEXTURE0
-		glBindTexture(GL_TEXTURE_2D, noise->_texture->getNativeHandle());
+		glBindTexture(GL_TEXTURE_2D, Anubis::noise->_texture->getNativeHandle());
 
 		for (auto& water : _waters)
 			water->draw();
@@ -773,6 +775,11 @@ namespace MapEditor {
 				writer.write_float(height);
 
 			writer.write_data(chunk->_weights);
+
+			writer.write_int32((int32_t)chunk->_plants.size());
+
+			for (auto& plant : chunk->_plants)
+				writer.write_data(plant);
 		}
 
 		// waters
@@ -798,6 +805,7 @@ namespace MapEditor {
 				writer.write_data(state._removed[i]);
 			}
 		}
+
 	}
 
 	void Map::loadFromProject(std::ifstream& file, std::shared_ptr<Anubis::Loader>& loader) {
@@ -829,6 +837,28 @@ namespace MapEditor {
 				chunk->_weights = *weights;
 			else
 				DebugError(L"Wrong size of the terrain weights in chunk " + std::to_wstring(chunkCoords.x) + L"x" + std::to_wstring(chunkCoords.y));
+
+			// plants
+			int plantsCount = reader.read_int32();
+			size_t plantSize = Chunk::weightsCols * Chunk::weightsCols;
+
+			for (int p = 0; p < plantsCount; p++) {
+
+				std::shared_ptr<std::vector<uint8_t>> plant = reader.read_data();
+
+				if (p >= (int)Components::Palette::plants.size())
+					continue;
+
+				if (!plant->empty() && plant->size() != plantSize) {
+					DebugError(L"Wrong size of the plants in chunk " + std::to_wstring(chunkCoords.x) + L"x" + std::to_wstring(chunkCoords.y));
+					continue;
+				}
+
+				if ((int)chunk->_plants.size() <= p)
+					chunk->_plants.resize(p + 1);
+
+				chunk->_plants[p] = *plant;
+			}
 
 			_chunks.push_back(chunk);
 		}
@@ -1187,7 +1217,7 @@ namespace MapEditor {
 		shader->setUniform("uShadowMap", 4);
 		shader->setUniform("uShadowStrength", 0.45f);
 		shader->setUniform("uShadowSamples", map_editor->_scene->_shadowSamples);
-		shader->setUniform("uNoise", *_noise->_texture);
+		shader->setUniform("uNoise", *Anubis::noise->_texture);
 
 		glEnable(GL_DEPTH_TEST);
 		glDepthFunc(GL_LESS);

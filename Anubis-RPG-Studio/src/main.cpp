@@ -197,14 +197,19 @@ int main() {
 
     loadTheme(); // TO-DO - must be a shared_ptr
     
+    // managers
     Anubis::textures_manager = std::make_shared<Anubis::TexturesManager>();
     Anubis::shaders_manager = std::make_shared<Anubis::ShadersManager>();
     Anubis::models_manager = std::make_shared<Anubis::ModelsManager>();
     Anubis::sounds_manager = std::make_shared<Anubis::SoundsManager>();
     Anubis::prefabs_manager = std::make_shared<Anubis::PrefabsManager>();
 
+    // noise 
     Anubis::noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
+    Anubis::noise->_texture->setRepeated(true);
+    Anubis::noise->_texture->setSmooth(true);
     Anubis::noise_image = std::make_shared<sf::Image>(Anubis::noise->_texture->copyToImage());
+    //
 
     Cursors::cursor = std::make_shared<Cursors::Cursor>();
     
