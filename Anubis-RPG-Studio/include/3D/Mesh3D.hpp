@@ -62,7 +62,7 @@ namespace Anubis {
 	std::shared_ptr<Mesh3D> generateGrass(int count, sf::Color bottomColor, sf::Color topColor, float width, float height, float bend);
 
 	// generate reed mesh
-	void addReed(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, std::vector<Vertex3D>& headVertices, std::vector<std::uint32_t>& headIndices, sf::Vector3f position, float height, float width, float bend, int seed);
+	void addReed(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, std::vector<Vertex3D>& headVertices, std::vector<std::uint32_t>& headIndices, sf::Vector3f position, sf::Vector2f worldPosition, float height, float width, float bend, int seed);
 	std::shared_ptr<Texture> generateReedTexture(sf::Color bottomColor, sf::Color topColor);
 	void addReedHead(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, sf::Vector3f position, float height, float bendAngle, float bend, float radius, float u);
 	std::shared_ptr<Texture> generateReedHeadTexture();

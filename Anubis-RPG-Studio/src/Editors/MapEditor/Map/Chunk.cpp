@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 #include "Components/Palette/Palette.hpp"
+#include "Noise.hpp"
 
 namespace MapEditor {
 
@@ -162,23 +163,27 @@ namespace MapEditor {
 
 						int n = (p * bladesPerCell + b) * 8;
 
-						// less mask = less blades (thin edges of the grass)
-						if (Anubis::randomValue(cellX, cellY, n) >= mask * density)
-							continue;
-
 						float localX = (float(x) + Anubis::randomValue(cellX, cellY, n + 1)) * step;
 						float localZ = (float(y) + Anubis::randomValue(cellX, cellY, n + 2)) * step;
-						float groundY = getHeight(position.x + localX, position.y + localZ);
+						float worldX = position.x + localX;
+						float worldZ = position.y + localZ;
 
-						float angle = Anubis::randomValue(cellX, cellY, n + 3) * 6.2831853f;
-						float height = plantHeight * (0.4f + 0.6f * mask) * (0.7f + 0.3f * Anubis::randomValue(cellX, cellY, n + 4));
-						float width = plantWidth * (0.05f + 0.03f * Anubis::randomValue(cellX, cellY, n + 6));
-						float bend = plantBend * (0.1f + 0.3f * Anubis::randomValue(cellX, cellY, n + 5));
-						float u = Anubis::randomValue(cellX, cellY, n + 7);
+						// less mask = less blades (thin edges of the grass), noise makes groups
+						float noiseDensity = Anubis::getNoise(worldX + 401.f, worldZ + 157.f, 3);
+						if (Anubis::randomValue(cellX, cellY, n) >= mask * density * (0.4f + 0.9f * noiseDensity))
+							continue;
+
+						float groundY = getHeight(worldX, worldZ);
+
+						float angle = (Anubis::getNoise(worldX + 173.f, worldZ + 291.f, 0) + (Anubis::randomValue(cellX, cellY, n + 3) - 0.5f) * 0.3f) * 6.2831853f;
+						float height = plantHeight * (0.4f + 0.6f * mask) * (0.6f + 0.3f * Anubis::getNoise(worldX, worldZ, 0) + 0.1f * Anubis::randomValue(cellX, cellY, n + 4));
+						float width = plantWidth * (0.05f + 0.03f * Anubis::getNoise(worldX, worldZ, 2));
+						float bend = plantBend * (0.1f + 0.3f * Anubis::getNoise(worldX, worldZ, 1));
+						float u = Anubis::getNoise(worldX * 4.f, worldZ * 4.f, 3);
 
 						if (isReed) {
 							int seed = (int)(u * 10000.f);
-							Anubis::addReed(vertices, indices, headVertices, headIndices, sf::Vector3f(localX, groundY, localZ), height, width * 0.8f, Components::Palette::plants[p]->_bend, seed);
+							Anubis::addReed(vertices, indices, headVertices, headIndices, sf::Vector3f(localX, groundY, localZ), sf::Vector2f(position.x + localX, position.y + localZ), height, width * 0.8f, Components::Palette::plants[p]->_bend, seed);
 						}
 						else
 							Anubis::addGrassBlade(vertices, indices, sf::Vector3f(localX, groundY, localZ), height, angle, bend, width, u, parts);

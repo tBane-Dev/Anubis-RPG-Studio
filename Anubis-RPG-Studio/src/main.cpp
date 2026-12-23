@@ -19,6 +19,7 @@
 #include "ModelsManager.hpp"
 #include "SoundsManager.hpp"
 #include "PrefabsManager.hpp"
+#include "Noise.hpp"
 #include "Cursor.hpp"
 #include "WindowsManager.hpp"
 #include "GUIManager.hpp"
@@ -201,6 +202,9 @@ int main() {
     Anubis::models_manager = std::make_shared<Anubis::ModelsManager>();
     Anubis::sounds_manager = std::make_shared<Anubis::SoundsManager>();
     Anubis::prefabs_manager = std::make_shared<Anubis::PrefabsManager>();
+
+    Anubis::noise = Anubis::textures_manager->getTexture(L"assets\\tex\\noise.png");
+    Anubis::noise_image = std::make_shared<sf::Image>(Anubis::noise->_texture->copyToImage());
 
     Cursors::cursor = std::make_shared<Cursors::Cursor>();
     

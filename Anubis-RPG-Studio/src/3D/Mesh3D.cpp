@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <limits>
 #include "DebugLog.hpp"
+#include "Noise.hpp"
 
 namespace Anubis {
 
@@ -561,12 +562,16 @@ namespace Anubis {
 			float x = std::cos(angle) * radius * 0.45f;
 			float z = std::sin(angle) * radius * 0.45f;
 
+			// position on the noise
+			float nx = x * 100.f;
+			float nz = z * 100.f;
+
 			// blades near the edge are lower and bend outside
-			float bladeHeight = height * (1.f - 0.35f * radius) * (0.75f + 0.25f * randomValue(i * 7 + 3));
-			float bendAngle = angle + (randomValue(i * 7 + 4) - 0.5f) * 2.5f;
-			float bladeBend = bend * height * (0.1f + 0.3f * randomValue(i * 7 + 5));
-			float bladeWidth = width * (0.016f + 0.012f * randomValue(i * 7 + 6));
-			float u = randomValue(i * 7 + 7);
+			float bladeHeight = height * (1.f - 0.35f * radius) * (0.6f + 0.4f * getNoise(nx, nz, 0));
+			float bendAngle = angle + (getNoise(nx + 173.f, nz + 291.f, 0) - 0.5f) * 2.5f;
+			float bladeBend = bend * height * (0.1f + 0.3f * getNoise(nx, nz, 1));
+			float bladeWidth = width * (0.016f + 0.012f * getNoise(nx, nz, 2));
+			float u = getNoise(nx * 4.f, nz * 4.f, 3);
 
 			addGrassBlade(vertices, indices, sf::Vector3f(x, 0.f, z), bladeHeight, bendAngle, bladeBend, bladeWidth, u, parts);
 		}
@@ -578,25 +583,30 @@ namespace Anubis {
 	}
 
 	// one reed: straight stem with a head and leaves around it
-	void addReed(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, std::vector<Vertex3D>& headVertices, std::vector<std::uint32_t>& headIndices, sf::Vector3f position, float height, float width, float bend, int seed) {
+	void addReed(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, std::vector<Vertex3D>& headVertices, std::vector<std::uint32_t>& headIndices, sf::Vector3f position, sf::Vector2f worldPosition, float height, float width, float bend, int seed) {
+
+		float noiseHeight = getNoise(worldPosition.x, worldPosition.y, 0);
+		float noiseBend = getNoise(worldPosition.x, worldPosition.y, 1);
+		float noiseLeaves = getNoise(worldPosition.x, worldPosition.y, 2);
 
 		int parts = 6;
-		float angle = randomValue(seed + 1) * 6.2831853f;
-		float u = randomValue(seed + 2);
-		float stemBend = height * bend * 0.15f;
+		float angle = getNoise(worldPosition.x + 173.f, worldPosition.y + 291.f, 0) * 6.2831853f;
+		float u = getNoise(worldPosition.x, worldPosition.y, 3);
+		height = height * (0.6f + 0.6f * noiseHeight);
+		float stemBend = height * bend * (0.05f + 0.2f * noiseBend);
 
 		addGrassBlade(vertices, indices, position, height, angle, stemBend, width * 0.5f, u, parts);
 
-		if (randomValue(seed + 3) < 0.6f)
+		if (randomValue(seed + 3) < 0.3f + 0.5f * noiseLeaves)
 			addReedHead(headVertices, headIndices, position, height, angle, stemBend, width * 0.9f, u);
 
-		int leaves = 4 + (int)(randomValue(seed + 4) * 3.f);
+		int leaves = 3 + (int)(noiseLeaves * 3.f + randomValue(seed + 4) * 2.f);
 
 		for (int i = 0; i < leaves; i++) {
 			int n = seed + 10 + i * 4;
 			float leafHeight = height * (0.5f + 0.35f * randomValue(n));
 			float leafAngle = angle + (float)i / leaves * 6.2831853f + (randomValue(n + 1) - 0.5f) * 0.8f;
-			float leafBend = height * bend * (0.25f + 0.6f * randomValue(n + 2));
+			float leafBend = height * bend * (0.15f + 0.4f * noiseBend + 0.3f * randomValue(n + 2));
 
 			addGrassBlade(vertices, indices, position, leafHeight, leafAngle, leafBend, width, randomValue(n + 3), parts);
 		}
@@ -692,7 +702,7 @@ namespace Anubis {
 			float reedHeight = height * (0.75f + 0.25f * randomValue(i * 7 + 3));
 			float reedWidth = width * (0.04f + 0.024f * randomValue(i * 7 + 6));
 
-			addReed(vertices, indices, headVertices, headIndices, position, reedHeight, reedWidth, bend, i * 97);
+			addReed(vertices, indices, headVertices, headIndices, position, sf::Vector2f(position.x * 100.f, position.z * 100.f), reedHeight, reedWidth, bend, i * 97);
 		}
 
 		std::shared_ptr<Mesh3D> blades = std::make_shared<Mesh3D>();
