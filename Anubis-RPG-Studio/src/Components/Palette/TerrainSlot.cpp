@@ -55,7 +55,7 @@ void TerrainSlot::draw() {
 
 	states.shader = &*Anubis::shaders_manager->terrain2D_shader;
 	Anubis::shaders_manager->terrain2D_shader->setUniform("startPos", sf::Vector2f(_rect.position));
-	std::shared_ptr<Anubis::Texture> texture = Anubis::textures_manager->getTexture(L"assets\\tex\\tileset.png");
+	std::shared_ptr<Anubis::Texture> texture = Anubis::textures_manager->getTexture(L"assets\\tex\\terrain.png");
 
 	sf::Sprite sprite(*texture->_texture);
 	sprite.setTextureRect(terrain->_textureRect);

@@ -21,7 +21,7 @@
 namespace MapEditor {
 	Map::Map() {
 		_ghostChunk = std::make_shared<GhostChunk>();
-		_texture = Anubis::textures_manager->getTexture(L"assets\\tex\\tileset.png");
+		_texture = Anubis::textures_manager->getTexture(L"assets\\tex\\terrain.png");
 
 		// sound
 		addSounds();
