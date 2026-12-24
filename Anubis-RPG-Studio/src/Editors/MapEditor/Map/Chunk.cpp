@@ -164,22 +164,25 @@ namespace MapEditor {
 
 					for (int b = 0; b < bladesPerCell; b++) {
 
-						int n = (p * bladesPerCell + b) * 8;
+						// every blade gets other pixel of the noise (far from each other)
+						int k = p * bladesPerCell + b;
+						float bx = (float)cellX * 74.f + (float)k * 26.f;
+						float bz = (float)cellY * 46.f + (float)k * 58.f;
 
-						float localX = (float(x) + Anubis::randomValue(cellX, cellY, n + 1)) * step;
-						float localZ = (float(y) + Anubis::randomValue(cellX, cellY, n + 2)) * step;
+						float localX = (float(x) + Anubis::getNoise(bx, bz, 0)) * step;
+						float localZ = (float(y) + Anubis::getNoise(bx, bz, 1)) * step;
 						float worldX = position.x + localX;
 						float worldZ = position.y + localZ;
 
 						// less mask = less blades (thin edges of the grass), noise makes groups
 						float noiseDensity = Anubis::getNoise(worldX + 401.f, worldZ + 157.f, 3);
-						if (Anubis::randomValue(cellX, cellY, n) >= mask * density * (0.4f + 0.9f * noiseDensity))
+						if (Anubis::getNoise(bx, bz, 2) >= mask * density * (0.4f + 0.9f * noiseDensity))
 							continue;
 
 						float groundY = getHeight(worldX, worldZ);
 
-						float angle = (Anubis::getNoise(worldX + 173.f, worldZ + 291.f, 0) + (Anubis::randomValue(cellX, cellY, n + 3) - 0.5f) * 0.3f) * 6.2831853f;
-						float height = plantHeight * (0.4f + 0.6f * mask) * (0.6f + 0.3f * Anubis::getNoise(worldX, worldZ, 0) + 0.1f * Anubis::randomValue(cellX, cellY, n + 4));
+						float angle = (Anubis::getNoise(worldX + 173.f, worldZ + 291.f, 0) + (Anubis::getNoise(bx, bz, 3) - 0.5f) * 0.3f) * 6.2831853f;
+						float height = plantHeight * (0.4f + 0.6f * mask) * (0.6f + 0.3f * Anubis::getNoise(worldX, worldZ, 0) + 0.1f * Anubis::getNoise(bx + 1000.f, bz + 1000.f, 0));
 						float width = plantWidth * (0.05f + 0.03f * Anubis::getNoise(worldX, worldZ, 2));
 						float bend = plantBend * (0.1f + 0.3f * Anubis::getNoise(worldX, worldZ, 1));
 						float u = Anubis::getNoise(worldX * 4.f, worldZ * 4.f, 3);

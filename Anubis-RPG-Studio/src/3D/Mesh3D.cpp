@@ -490,18 +490,6 @@ namespace Anubis {
 		return cube;
 	}
 
-	float randomValue(int seed) {
-		float value = std::abs(std::sin(seed * 12.9898f) * 43758.5453f);
-		return value - std::floor(value);
-	}
-	// random value 0 - 1 for a point of the world (always the same for the same x, y, n)
-	float randomValue(int x, int y, int n) {
-		unsigned int h = (unsigned int)x * 73856093u ^ (unsigned int)y * 19349663u ^ (unsigned int)n * 83492791u;
-		h = (h ^ (h >> 13)) * 1274126177u;
-		h = h ^ (h >> 16);
-		return float(h & 0xFFFFFF) / 16777215.f;
-	}
-
 	// one curved blade, position = the bottom of the blade, v of the texture = 0 bottom, 1 top
 	void addGrassBlade(std::vector<Vertex3D>& vertices, std::vector<std::uint32_t>& indices, sf::Vector3f position, float height, float bendAngle, float bend, float width, float u, int parts) {
 
@@ -557,8 +545,11 @@ namespace Anubis {
 		int parts = 8;
 
 		for (int i = 0; i < count; i++) {
-			float angle = randomValue(i * 7 + 1) * 6.2831853f;
-			float radius = std::sqrt(randomValue(i * 7 + 2));
+			// every blade gets other pixel of the noise (far from each other)
+			float ix = (float)i * 74.f;
+			float iz = (float)i * 46.f;
+			float angle = getNoise(ix, iz, 0) * 6.2831853f;
+			float radius = std::sqrt(getNoise(ix, iz, 1));
 			float x = std::cos(angle) * radius * 0.45f;
 			float z = std::sin(angle) * radius * 0.45f;
 
@@ -597,18 +588,23 @@ namespace Anubis {
 
 		addGrassBlade(vertices, indices, position, height, angle, stemBend, width * 0.5f, u, parts);
 
-		if (randomValue(seed + 3) < 0.3f + 0.5f * noiseLeaves)
+		float noiseHead = getNoise(worldPosition.x + 517.f, worldPosition.y + 389.f, 1);
+		if (noiseHead < 0.3f + 0.5f * noiseLeaves)
 			addReedHead(headVertices, headIndices, position, height, angle, stemBend, width * 0.9f, u);
 
-		int leaves = 3 + (int)(noiseLeaves * 3.f + randomValue(seed + 4) * 2.f);
+		float noiseLeavesCount = getNoise(worldPosition.x + 517.f, worldPosition.y + 389.f, 2);
+		int leaves = 3 + (int)(noiseLeaves * 3.f + noiseLeavesCount * 2.f);
 
 		for (int i = 0; i < leaves; i++) {
-			int n = seed + 10 + i * 4;
-			float leafHeight = height * (0.5f + 0.35f * randomValue(n));
-			float leafAngle = angle + (float)i / leaves * 6.2831853f + (randomValue(n + 1) - 0.5f) * 0.8f;
-			float leafBend = height * bend * (0.15f + 0.4f * noiseBend + 0.3f * randomValue(n + 2));
+			// every leaf gets other pixel of the noise
+			float lx = worldPosition.x + 1000.f + (float)i * 74.f;
+			float lz = worldPosition.y + 1000.f + (float)i * 46.f;
 
-			addGrassBlade(vertices, indices, position, leafHeight, leafAngle, leafBend, width, randomValue(n + 3), parts);
+			float leafHeight = height * (0.5f + 0.35f * getNoise(lx, lz, 0));
+			float leafAngle = angle + (float)i / leaves * 6.2831853f + (getNoise(lx, lz, 1) - 0.5f) * 0.8f;
+			float leafBend = height * bend * (0.15f + 0.4f * noiseBend + 0.3f * getNoise(lx, lz, 2));
+
+			addGrassBlade(vertices, indices, position, leafHeight, leafAngle, leafBend, width, getNoise(lx, lz, 3), parts);
 		}
 	}
 
@@ -622,8 +618,8 @@ namespace Anubis {
 		for (unsigned int y = 0; y < size.y; y++) {
 			for (unsigned int x = 0; x < size.x; x++) {
 				float t = (float)y / (size.y - 1);
-				float light = (0.7f + 0.2f * x / (size.x - 1)) * (0.75f + 0.35f * randomValue((int)x, (int)y / 3, 1));
-				float dry = 0.45f * randomValue((int)x, (int)y / 5, 2) * t;
+				float light = (0.7f + 0.2f * x / (size.x - 1)) * (0.75f + 0.35f * getNoise((float)x * 74.f, (float)((int)y / 3) * 46.f, 1));
+				float dry = 0.45f * getNoise((float)x * 74.f + 1000.f, (float)((int)y / 5) * 46.f + 1000.f, 2) * t;
 
 				float r = bottomColor.r + (topColor.r - bottomColor.r) * t;
 				float g = bottomColor.g + (topColor.g - bottomColor.g) * t;
@@ -695,12 +691,16 @@ namespace Anubis {
 		int parts = 8;
 
 		for (int i = 0; i < count; i++) {
-			float angle = randomValue(i * 7 + 1) * 6.2831853f;
-			float radius = std::sqrt(randomValue(i * 7 + 2));
+			// every reed gets other pixel of the noise (far from each other)
+			float nx = (float)i * 74.f;
+			float nz = (float)i * 46.f;
+
+			float angle = getNoise(nx, nz, 0) * 6.2831853f;
+			float radius = std::sqrt(getNoise(nx, nz, 1));
 			sf::Vector3f position(std::cos(angle) * radius * 0.45f, 0.f, std::sin(angle) * radius * 0.45f);
 
-			float reedHeight = height * (0.75f + 0.25f * randomValue(i * 7 + 3));
-			float reedWidth = width * (0.04f + 0.024f * randomValue(i * 7 + 6));
+			float reedHeight = height * (0.75f + 0.25f * getNoise(nx, nz, 2));
+			float reedWidth = width * (0.04f + 0.024f * getNoise(nx, nz, 3));
 
 			addReed(vertices, indices, headVertices, headIndices, position, sf::Vector2f(position.x * 100.f, position.z * 100.f), reedHeight, reedWidth, bend, i * 97);
 		}
