@@ -15,7 +15,7 @@ namespace Prefabs {
 		_bend = bend;
 		_width = width;
 		_height = height;
-
+		
 		_texture = Anubis::generateGrassTexture(bottomColor, topColor);
 		_headTexture = nullptr;
 

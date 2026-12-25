@@ -92,7 +92,7 @@ namespace Anubis {
 		_nearPlane = 0.1f;
 		_farPlane = 10000.f;
 
-		_shadowMapSize = 2048;
+		_shadowMapSize = 4096;
 		_shadowDepthComponent = 0x81A7;
 		_shadowSamples = 3;
 		_maxShadowRadius = 4000.f;
@@ -770,6 +770,9 @@ namespace Anubis {
 		for (auto& model : _models)
 			if (isCaster(model))
 				drawModelFast(*model, nullptr, nullptr);
+
+		for (auto& model : _shadowModels)
+			drawModelFast(*model, nullptr, nullptr);
 
 		endModelPass();
 	}

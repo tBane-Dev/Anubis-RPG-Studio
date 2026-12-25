@@ -67,6 +67,7 @@ namespace Anubis {
 		GLuint _shadowDepth = 0;
 		sf::Vector3f _sunDirection = { 0.1f, -1.0f, -0.1f };
 		std::array<float, 16> _lightViewProjection{};
+		std::vector<std::shared_ptr<Model3D>> _shadowModels;	// cast shadows, but are not in _models (reeds)
 
 		// Fast model drawing: the model shader is bound once per pass, only per-model / per-mesh data changes.
 		// Uniform locations are read once in initializeModel3DShaders().

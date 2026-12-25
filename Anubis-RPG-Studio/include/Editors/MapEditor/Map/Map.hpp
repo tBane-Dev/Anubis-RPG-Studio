@@ -63,6 +63,7 @@ namespace MapEditor {
 		float getHeight(float x, float z);
 		
 		// PLANTS
+		void updatePlantsShadows();
 		void drawPlants();
 
 		// WATERS

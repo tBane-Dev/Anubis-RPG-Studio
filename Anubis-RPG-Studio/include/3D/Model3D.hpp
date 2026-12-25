@@ -31,6 +31,7 @@ namespace Anubis {
 		float _windStrength;
 		float _windHeight;			// > 0 = grass of the map: the height of the blade is in the texture (v), in model units
 		float _noiseStrength;
+		bool _castsShadow;
 		bool _haveShadows;			// shadows of other models fall on this model
 		bool _isSelectable;
 		bool _isAnimating;

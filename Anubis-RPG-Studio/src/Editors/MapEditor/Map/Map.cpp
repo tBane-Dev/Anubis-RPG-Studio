@@ -721,6 +721,19 @@ namespace MapEditor {
 		glDisable(GL_BLEND);
 	}
 
+	void Map::updatePlantsShadows() {
+
+		std::shared_ptr<Anubis::Scene> scene = MapEditor::editor->_scene;
+		scene->_shadowModels.clear();
+
+		for (auto& chunk : _visibleChunks) {
+			for (auto& model : chunk->_plantsModels) {
+				if (model->_castsShadow)
+					scene->_shadowModels.push_back(model);
+			}
+		}
+	}
+
 	// grass of the visible chunks - after the models, in the same pass as the models (sun, wind)
 	void Map::drawPlants() {
 

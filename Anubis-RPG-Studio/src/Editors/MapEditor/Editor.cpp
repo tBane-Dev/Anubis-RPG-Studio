@@ -217,6 +217,7 @@ namespace MapEditor {
 		_scene->setCamera();
 
 		// map terrain with shadows
+		_map->updatePlantsShadows();
 		_scene->renderShadowMap();
 		_map->draw();
 

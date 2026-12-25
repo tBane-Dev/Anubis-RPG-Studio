@@ -216,14 +216,17 @@ namespace MapEditor {
 			}
 
 			float wind = 0.04f;
-			if (isReed)
+			if (isReed) {
 				wind = 0.08f;
+			}
+				
 
 			model->_position = sf::Vector3f(position.x, 0.f, position.y);
 			model->_windStrength = wind * Anubis::prefabs_manager->_plants[p]->_bend / plantHeight;
 			model->_windHeight = plantHeight;
 			model->_noiseStrength = 1.f;
 			model->_haveShadows = true;
+			model->_castsShadow = isReed;
 			_plantsModels.push_back(model);
 		}
 	}
