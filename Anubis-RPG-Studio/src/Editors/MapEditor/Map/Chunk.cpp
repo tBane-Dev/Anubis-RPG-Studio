@@ -11,6 +11,7 @@
 #include <cmath>
 #include "Components/Palette/Palette.hpp"
 #include "Noise.hpp"
+#include "PrefabsManager.hpp"
 
 namespace MapEditor {
 
@@ -137,12 +138,12 @@ namespace MapEditor {
 			
 			std::vector<Anubis::Vertex3D> headVertices;
 			std::vector<std::uint32_t> headIndices;
-			bool isReed = Components::Palette::plants[p]->_plantType == Prefabs::PlantType::Reed;
+			bool isReed = Anubis::prefabs_manager->_plants[p]->_plantType == Prefabs::PlantType::Reed;
 
-			float plantHeight = grassHeight * Components::Palette::plants[p]->_height;
-			float plantWidth = grassHeight * Components::Palette::plants[p]->_width;
-			float plantBend = plantHeight * Components::Palette::plants[p]->_bend;
-			float density = (float)Components::Palette::plants[p]->_count / 100.f;	// 100 = full grass
+			float plantHeight = grassHeight * Anubis::prefabs_manager->_plants[p]->_height;
+			float plantWidth = grassHeight * Anubis::prefabs_manager->_plants[p]->_width;
+			float plantBend = plantHeight * Anubis::prefabs_manager->_plants[p]->_bend;
+			float density = (float)Anubis::prefabs_manager->_plants[p]->_count / 100.f;	// 100 = full grass
 
 			for (int y = 0; y < cells; y++) {
 				for (int x = 0; x < cells; x++) {
@@ -189,7 +190,7 @@ namespace MapEditor {
 
 						if (isReed) {
 							int seed = (int)(u * 10000.f);
-							Anubis::addReed(vertices, indices, headVertices, headIndices, sf::Vector3f(localX, groundY, localZ), sf::Vector2f(position.x + localX, position.y + localZ), height, width * 0.8f, Components::Palette::plants[p]->_bend, seed);
+							Anubis::addReed(vertices, indices, headVertices, headIndices, sf::Vector3f(localX, groundY, localZ), sf::Vector2f(position.x + localX, position.y + localZ), height, width * 0.8f, Anubis::prefabs_manager->_plants[p]->_bend, seed);
 						}
 						else
 							Anubis::addGrassBlade(vertices, indices, sf::Vector3f(localX, groundY, localZ), height, angle, bend, width, u, parts);
@@ -204,13 +205,13 @@ namespace MapEditor {
 
 			std::shared_ptr<Anubis::Mesh3D> mesh = std::make_shared<Anubis::Mesh3D>();
 			mesh->uploadToGPU(vertices, indices);
-			mesh->setTexture(Components::Palette::plants[p]->_texture);
+			mesh->setTexture(Anubis::prefabs_manager->_plants[p]->_texture);
 			model->addMesh(mesh);
 
 			if (!headVertices.empty()) {
 				std::shared_ptr<Anubis::Mesh3D> heads = std::make_shared<Anubis::Mesh3D>();
 				heads->uploadToGPU(headVertices, headIndices);
-				heads->setTexture(Components::Palette::plants[p]->_headTexture);
+				heads->setTexture(Anubis::prefabs_manager->_plants[p]->_headTexture);
 				model->addMesh(heads);
 			}
 
@@ -219,7 +220,7 @@ namespace MapEditor {
 				wind = 0.08f;
 
 			model->_position = sf::Vector3f(position.x, 0.f, position.y);
-			model->_windStrength = wind * Components::Palette::plants[p]->_bend / plantHeight;
+			model->_windStrength = wind * Anubis::prefabs_manager->_plants[p]->_bend / plantHeight;
 			model->_windHeight = plantHeight;
 			model->_noiseStrength = 1.f;
 			model->_haveShadows = true;

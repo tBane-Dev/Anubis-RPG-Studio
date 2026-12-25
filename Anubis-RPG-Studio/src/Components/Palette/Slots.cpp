@@ -70,7 +70,7 @@ std::vector<std::shared_ptr<Object>> Slots::getObjects() {
 	else if (_type == ObjectType::Water)
 		for (auto& water : Components::Palette::waters) objects.push_back(water);
 	else if (_type == ObjectType::Plant)
-		for (auto& plant : Components::Palette::plants) objects.push_back(plant);
+		for (auto& plant : Anubis::prefabs_manager->_plants) objects.push_back(plant);
 	else
 		for (auto& prefab : Anubis::prefabs_manager->getPrefabs(_type)) objects.push_back(prefab);
 

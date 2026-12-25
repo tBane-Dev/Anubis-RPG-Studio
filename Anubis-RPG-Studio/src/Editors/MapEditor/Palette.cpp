@@ -1,6 +1,7 @@
 ﻿#include "Editors/MapEditor/Palette.hpp"
 #include "Editors/MapEditor/Editor.hpp"
 #include "DebugLog.hpp"
+#include "Prefabs/Plant.hpp"
 
 namespace MapEditor {
 

@@ -56,23 +56,21 @@ namespace MapEditor {
 		void removeGameObjectsFromChunksByPrefab(std::shared_ptr<Prefabs::GameObject> object);
 
 		void setVisibleChunks();
-
-		// Point of the terrain surface under a window pixel. Works for any terrain heights:
-		// only the terrain is drawn into the scene's picking depth buffer and the depth is unprojected.
+		
+		// CURSOR
 		bool pickTerrain(sf::Vector2i pixel, sf::Vector3f& hit);
-
-		// Brush on the terrain surface (soft circle or square). start != end: along the line (slope tool).
 		void drawBrushOverlay(sf::Vector2f start, float radius, bool square, sf::Color color, sf::Vector2f end);
-
-		// Terrain height at a map point (0 outside the map).
 		float getHeight(float x, float z);
+		
+		// PLANTS
+		void drawPlants();
 
 		// WATERS
 		void addWater(std::shared_ptr<Water> water);
 		void removeWater(std::shared_ptr<Water> water);
 		std::shared_ptr<Water> getWaterUnderCursor(sf::Vector2i pixel);
 		void drawWaters(sf::Glsl::Mat4 view, sf::Glsl::Mat4 projection);
-		void drawPlants();
+		
 		float getDistance(sf::Vector2f position);
 		float getDistanceToWater(sf::Vector2f position, int kind, sf::Vector2f& nearest);
 

@@ -51,6 +51,7 @@ namespace Anubis {
 		bool isOutsideView(GLfloat* modelView, GLfloat* projection);
 	};
 
+	// generate cube
 	std::shared_ptr<Mesh3D> generateCube(float size);
 	std::shared_ptr<Mesh3D> generateCube(sf::Vector3f size);
 

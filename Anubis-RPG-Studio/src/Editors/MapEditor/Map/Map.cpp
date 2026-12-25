@@ -17,6 +17,7 @@
 #include "SoundsManager.hpp"
 #include "TexturesManager.hpp"
 #include "Noise.hpp"
+#include "PrefabsManager.hpp"
 
 namespace MapEditor {
 	Map::Map() {
@@ -846,7 +847,7 @@ namespace MapEditor {
 
 				std::shared_ptr<std::vector<uint8_t>> plant = reader.read_data();
 
-				if (p >= (int)Components::Palette::plants.size())
+				if (p >= (int)Anubis::prefabs_manager->_plants.size())
 					continue;
 
 				if (!plant->empty() && plant->size() != plantSize) {
