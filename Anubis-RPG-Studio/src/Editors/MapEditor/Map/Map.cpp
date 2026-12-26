@@ -1278,13 +1278,14 @@ namespace MapEditor {
 			sf::Vector2f size_rect(mapRect.size);
 			sf::Vector2f position_rect(mapRect.position);
 
-			std::shared_ptr<sf::Shader> shader = Anubis::shaders_manager->grid_shader;
+			std::shared_ptr<sf::Shader> shader = Anubis::shaders_manager->grid3D_shader;
 			shader->setUniform("uView", sf::Glsl::Mat4(viewMatrix));
 			shader->setUniform("uProjection", sf::Glsl::Mat4(projectionMatrix));
 			shader->setUniform("rectPosition", position_rect);
 			shader->setUniform("gridSize", float(Tile::tileSize));
 			shader->setUniform("chunkSize", float(Chunk::tilesCols));
 			shader->setUniform("gridWidth", 2.f);
+			shader->setUniform("backgroundColor", sf::Glsl::Vec4(sf::Color(0, 0, 0, 0)));
 			shader->setUniform("gridMainColor", sf::Glsl::Vec4(sf::Color(7, 7, 7, 255)));
 			shader->setUniform("gridSecondColor", sf::Glsl::Vec4(sf::Color(47, 47, 47, 255)));
 			shader->setUniform("position", position_rect);

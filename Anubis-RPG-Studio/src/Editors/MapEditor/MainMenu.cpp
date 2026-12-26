@@ -3,6 +3,7 @@
 #include "Editors/ModelsEditor/Editor.hpp"
 #include "Editors/PrefabsEditor/Editor.hpp"
 #include "Editors/BuildingsEditor/Editor.hpp"
+#include "Editors/QuestsEditor/Editor.hpp"
 #include "WindowsManager.hpp"
 #include "Windows/FileDialog/FileDialog.hpp"
 #include "Windows/ConfirmDialog.hpp"
@@ -307,10 +308,26 @@ namespace MapEditor {
 			}
 			};
 
+		_tool_quests_editor = std::make_shared<OptionWithIcon>(
+			L"Quests editor",
+			nullptr,
+			nullptr
+		);
+		_tool_quests_editor->_onclick_func = [this]() {
+			if (QuestsEditor::editor == nullptr) {
+				closeMenu();
+				Anubis::sounds_manager->clear();
+				QuestsEditor::editor = std::make_shared<QuestsEditor::Editor>();
+				QuestsEditor::editor->create();
+				Main::editor_manager->push_back(QuestsEditor::editor);
+			}
+			};
+
 		_tools->addOption(_tool_palette);
 		_tools->addOption(_tool_models_editor);
 		_tools->addOption(_tool_prefabs_editor);
 		_tools->addOption(_tool_buildings_editor);	
+		_tools->addOption(_tool_quests_editor);
 
 		// POSITIONING
 
