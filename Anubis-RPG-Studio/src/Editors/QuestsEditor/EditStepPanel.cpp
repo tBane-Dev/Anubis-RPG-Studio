@@ -13,38 +13,81 @@ namespace QuestsEditor {
 		_title->setFillColor(basic_text_color);
 		_title->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 16));
 
-
+			
 		int m = 16;									// margin
 		int mt = basicFont.getLineSpacing(20) + 8;	// margin top
 		_fieldsRect.size = getSize() - sf::Vector2i(2 * m, 2 * m + mt);
 		_fieldsRect.position = getPosition() + sf::Vector2i(m, m + mt);
 
 		createFields();
+		createScrollbar();
 	}
 
 	EditStepPanel::~EditStepPanel() {
-
+		_fields.clear();
 	}
 
 	void EditStepPanel::createFields() {
 
 		_fields.clear();
+
+		sf::Vector2i position = _fieldsRect.position;
+		sf::Color color1 = sf::Color(55, 55, 55, 255);
+		sf::Color color2 = sf::Color(39, 39, 39, 255);
+		for (int i = 0; i < 16; i += 1) {
+			std::shared_ptr<Field> field = std::make_shared<Field>();
+			field->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
+			field->setPosition(position);
+			field->setBackgroundColor( i%2 == 0 ? color1 : color2);
+			position += sf::Vector2i(0, field->getRect().size.y);
+			_fields.push_back(field);
+		}
 	}
 
+	sf::Vector2i EditStepPanel::getAllFieldsRect() {
+
+		sf::Vector2i size = sf::Vector2i(_fieldsRect.size.x, 0);
+
+		for (auto& field : _fields) {
+			size.y += field->getRect().size.y;
+		}
+
+		return size;
+	}
+
+	void EditStepPanel::createScrollbar() {
+		int w = 32;
+		int h = _fieldsRect.size.y;
+		int x = _fieldsRect.position.x + _fieldsRect.size.x - w;
+		int y = _fieldsRect.position.y;
+		int min = 0;
+		int max = getAllFieldsRect().y - _fieldsRect.size.y;
+		int ss = _fieldsRect.size.y;
+
+		_scrollbar = std::make_shared<Scrollbar>(x, y, w, h, min, max, ss, 0);
+		_scrollbar->_func = [this]() {
+			sf::Vector2i position = _fieldsRect.position;
+
+			for (auto& field : _fields) {
+				field->setPosition(position - sf::Vector2i(0, _scrollbar->getValue()));
+				position += sf::Vector2i(0, field->getRect().size.y);
+			}
+		};
+	}
 
 	void EditStepPanel::cursorHover() {
 		Components::Panel::cursorHover();
-	
+		_scrollbar->cursorHover();
 	}
 
 	void EditStepPanel::handleEvent(const sf::Event& event) {
 		Components::Panel::handleEvent(event);
-
+		_scrollbar->handleEvent(event);
 	}
 
 	void EditStepPanel::update() {
 		Components::Panel::update();
-
+		_scrollbar->update();
 	}
 
 	void EditStepPanel::draw() {
@@ -56,5 +99,33 @@ namespace QuestsEditor {
 		rect.setPosition(sf::Vector2f(_fieldsRect.position));
 		rect.setFillColor(sf::Color(47, 47, 47, 255));
 		Anubis::render_window->draw(rect);
+
+		// fields
+		sf::FloatRect viewRect = sf::FloatRect(_fieldsRect);
+		sf::View view(viewRect);
+
+		sf::FloatRect vp(
+			sf::Vector2f(
+				viewRect.position.x / Anubis::GUI_manager->_view.getSize().x,
+				viewRect.position.y / Anubis::GUI_manager->_view.getSize().y
+			),
+
+			sf::Vector2f(
+				viewRect.size.x / Anubis::GUI_manager->_view.getSize().x,
+				viewRect.size.y / Anubis::GUI_manager->_view.getSize().y
+			)
+		);
+
+		view.setViewport(vp);
+		Anubis::render_window->setView(view);
+
+		for (auto& field : _fields) {
+			field->draw();
+		}
+
+		_scrollbar->draw();
+
+		//
+		Anubis::GUI_manager->setView();
 	}
 }
