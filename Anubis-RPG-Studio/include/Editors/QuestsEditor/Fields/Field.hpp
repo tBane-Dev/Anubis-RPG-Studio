@@ -9,7 +9,7 @@ namespace QuestsEditor {
 
 		sf::IntRect _rect;
 		sf::Color _backgroundColor;
-		std::unique_ptr<sf::Text> _title;
+		std::unique_ptr<sf::Text> _name;
 
 		Field();
 		~Field();
@@ -18,11 +18,12 @@ namespace QuestsEditor {
 		sf::IntRect getRect();
 		void setSize(sf::Vector2i size);
 		void setPosition(sf::Vector2i position);
+		void setName(std::wstring title);
 
-		void cursorHover();
-		void handleEvent(const sf::Event& event);
-		void update();
-		void draw();
+		virtual void cursorHover();
+		virtual void handleEvent(const sf::Event& event);
+		virtual void update();
+		virtual void draw();
 
 	};
 }

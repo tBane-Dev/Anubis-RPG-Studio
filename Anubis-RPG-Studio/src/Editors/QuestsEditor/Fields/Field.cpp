@@ -9,10 +9,10 @@ namespace QuestsEditor {
 
 		static int id = 0;
 
-		_title = std::make_unique<sf::Text>(basicFont, L"label" + std::to_wstring(id++), 17u);
-		_title->setFillColor(basic_text_color);
-		_title->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (_rect.size.y - basicFont.getLineSpacing(17u)) / 2)));
-	
+		_name = std::make_unique<sf::Text>(basicFont, L"label" + std::to_wstring(id++), 17u);
+		_name->setFillColor(basic_text_color);
+		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (_rect.size.y - basicFont.getLineSpacing(17u)) / 2)));
+
 	}
 
 	Field::~Field() {
@@ -33,7 +33,11 @@ namespace QuestsEditor {
 
 	void Field::setPosition(sf::Vector2i position) {
 		_rect.position = position;
-		_title->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (_rect.size.y - basicFont.getLineSpacing(17u)) / 2)));
+		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (_rect.size.y - basicFont.getLineSpacing(17u)) / 2)));
+	}
+
+	void Field::setName(std::wstring title) {
+		_name->setString(title);
 	}
 
 	void Field::cursorHover() {
@@ -57,6 +61,6 @@ namespace QuestsEditor {
 		rect.setOutlineThickness(border);
 		Anubis::render_window->draw(rect);
 
-		Anubis::render_window->draw(*_title);
+		Anubis::render_window->draw(*_name);
 	}
 }

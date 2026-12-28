@@ -3,6 +3,7 @@
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 #include "DebugLog.hpp"
+#include "Editors/QuestsEditor/Fields/StepName.hpp"
 
 namespace QuestsEditor {
 	
@@ -12,7 +13,6 @@ namespace QuestsEditor {
 		_title = std::make_unique<sf::Text>(basicFont, L"Step Edit", 20);
 		_title->setFillColor(basic_text_color);
 		_title->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 16));
-
 			
 		int m = 16;									// margin
 		int mt = basicFont.getLineSpacing(20) + 8;	// margin top
@@ -34,7 +34,22 @@ namespace QuestsEditor {
 		sf::Vector2i position = _fieldsRect.position;
 		sf::Color color1 = sf::Color(55, 55, 55, 255);
 		sf::Color color2 = sf::Color(39, 39, 39, 255);
+
 		for (int i = 0; i < 16; i += 1) {
+
+			// step name field
+			if (i == 0) {
+
+				std::shared_ptr<StepName> field = std::make_shared<StepName>();
+				field->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
+				field->setPosition(position);
+				field->setBackgroundColor(i % 2 == 0 ? color1 : color2);
+				position += sf::Vector2i(0, field->getRect().size.y);
+				_fields.push_back(field);
+
+				continue;
+			}
+
 			std::shared_ptr<Field> field = std::make_shared<Field>();
 			field->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
 			field->setPosition(position);
@@ -78,16 +93,29 @@ namespace QuestsEditor {
 	void EditStepPanel::cursorHover() {
 		Components::Panel::cursorHover();
 		_scrollbar->cursorHover();
+
+		for (auto& field : _fields) {
+			field->cursorHover();
+		}
 	}
 
 	void EditStepPanel::handleEvent(const sf::Event& event) {
 		Components::Panel::handleEvent(event);
 		_scrollbar->handleEvent(event);
+
+		for (auto& field : _fields) {
+			field->handleEvent(event);
+		}
+
 	}
 
 	void EditStepPanel::update() {
 		Components::Panel::update();
 		_scrollbar->update();
+
+		for (auto& field : _fields) {
+			field->update();
+		}
 	}
 
 	void EditStepPanel::draw() {
