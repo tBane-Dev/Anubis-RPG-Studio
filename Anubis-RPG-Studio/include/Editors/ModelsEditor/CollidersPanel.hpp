@@ -10,8 +10,8 @@ namespace ModelsEditor {
 
 		std::unique_ptr<sf::Text> _title;
 		
-		std::shared_ptr<ButtonWithTextAndSprite> _sphere;
-		std::shared_ptr<ButtonWithTextAndSprite> _cuboid;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _sphere;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _cuboid;
 
 		CollidersPanel(sf::Vector2i margin);
 		~CollidersPanel();

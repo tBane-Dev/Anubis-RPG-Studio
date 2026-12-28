@@ -36,8 +36,8 @@ namespace QuestsEditor {
 		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (_rect.size.y - basicFont.getLineSpacing(17u)) / 2)));
 	}
 
-	void Field::setName(std::wstring title) {
-		_name->setString(title);
+	void Field::setName(std::wstring name) {
+		_name->setString(name);
 	}
 
 	void Field::cursorHover() {

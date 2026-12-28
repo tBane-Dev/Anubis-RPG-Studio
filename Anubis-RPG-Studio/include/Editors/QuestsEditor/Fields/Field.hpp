@@ -17,8 +17,8 @@ namespace QuestsEditor {
 		void setBackgroundColor(sf::Color color);
 		sf::IntRect getRect();
 		void setSize(sf::Vector2i size);
-		void setPosition(sf::Vector2i position);
-		void setName(std::wstring title);
+		virtual void setPosition(sf::Vector2i position);
+		void setName(std::wstring name);
 
 		virtual void cursorHover();
 		virtual void handleEvent(const sf::Event& event);

@@ -22,7 +22,7 @@ namespace Main {
 		_titleText->setFillColor(basic_text_color);
 		_titleText->setPosition(sf::Vector2f(_rect.position) + sf::Vector2f(10, 4));
 
-		_closeButton = std::make_shared<ButtonWithSprite>(
+		_closeButton = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\close.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\close_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\close_press.png"),

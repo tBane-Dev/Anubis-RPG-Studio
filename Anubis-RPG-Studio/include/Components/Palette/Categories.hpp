@@ -2,7 +2,7 @@
 #include "Controls/ButtonWithSprite.hpp"
 #include "Objects/Object.hpp"
 
-class CategoryButton : public ButtonWithSprite {
+class CategoryButton : public Controls::ButtonWithSprite {
 public:
 	std::shared_ptr<Anubis::Texture> _categoryTexture;
 	ObjectType _type;
@@ -36,7 +36,7 @@ public:
 
 	std::unique_ptr<sf::Text> _text;
 	
-	std::shared_ptr<ButtonWithSprite> _prev, _next;
+	std::shared_ptr<Controls::ButtonWithSprite> _prev, _next;
 	std::vector<std::shared_ptr<CategoryButton>> _categories;
 	int _selectedCategory = -1;
 	ObjectType _selectedType = ObjectType::None;

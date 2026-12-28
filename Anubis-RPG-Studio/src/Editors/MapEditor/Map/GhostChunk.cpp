@@ -101,13 +101,13 @@ namespace MapEditor {
 		if (_isActive) {
 			switch (_state)
 			{
-			case ButtonState::Idle:
+			case Controls::ButtonState::Idle:
 				texture = _texture;
 				break;
-			case ButtonState::Hover:
+			case Controls::ButtonState::Hover:
 				texture = _hoverTexture;
 				break;
-			case ButtonState::Pressed:
+			case Controls::ButtonState::Pressed:
 				texture = _pressTexture;
 				break;
 			default:

@@ -26,21 +26,21 @@ namespace ModelsEditor {
 
 		// FILE
 
-		_file_back_to_map_editor = std::make_shared<OptionWithIcon>(
+		_file_back_to_map_editor = std::make_shared<Controls::OptionWithIcon>(
 			L"Back to map editor",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			L"Esc"
 		);
 
-		_file_import = std::make_shared<OptionWithIcon>(
+		_file_import = std::make_shared<Controls::OptionWithIcon>(
 			L"Import model",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			L"Ctrl+I"
 		);
 
-		_file_export = std::make_shared<OptionWithIcon>(
+		_file_export = std::make_shared<Controls::OptionWithIcon>(
 			L"Export model",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
@@ -54,7 +54,7 @@ namespace ModelsEditor {
 			MapEditor::editor->_map->addSounds();
 			};
 
-		_file_exit = std::make_shared<OptionWithIcon>(
+		_file_exit = std::make_shared<Controls::OptionWithIcon>(
 			L"Exit",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png") // TO-DO
@@ -70,7 +70,7 @@ namespace ModelsEditor {
 
 		// RENDER
 
-		_render_colliders = std::make_shared<OptionWithCheckbox>(L"Colliders", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"), L"C");
+		_render_colliders = std::make_shared<Controls::OptionWithCheckbox>(L"Colliders", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"), L"C");
 		_render_colliders->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 		_render_colliders->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\big_checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\big_checked_hover.png"));
 		_render_colliders->_checkbox->setValue(1);
@@ -81,7 +81,7 @@ namespace ModelsEditor {
 
 		//
 
-		_render_skeleton = std::make_shared<OptionWithCheckbox>(L"Skeleton", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"), L"V");
+		_render_skeleton = std::make_shared<Controls::OptionWithCheckbox>(L"Skeleton", Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\unchecked_hover.png"), L"V");
 		_render_skeleton->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\checked.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\checked_hover.png"));
 
 		_render_skeleton->_checkbox->_onclick_func = [this]() {

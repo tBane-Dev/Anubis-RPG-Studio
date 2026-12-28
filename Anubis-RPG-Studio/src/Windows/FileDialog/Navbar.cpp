@@ -43,7 +43,7 @@ NavBarItem::NavBarItem(std::filesystem::path path, sf::Vector2i position) : Butt
 
 	);
 
-	_arrow = std::make_shared<ButtonWithSprite>(
+	_arrow = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\arrow_press.png"),
@@ -171,7 +171,7 @@ void NavBar::handleEvent(const sf::Event& event) {
 void NavBar::update() {
 
 	for (auto& item : _items) {
-		if (item->_state == ButtonState::Pressed) {
+		if (item->_state == Controls::ButtonState::Pressed) {
 			item->update();
 			break;
 		}

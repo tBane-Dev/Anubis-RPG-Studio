@@ -16,7 +16,7 @@ namespace ModelsEditor {
 
 		loadModel(nullptr);
 
-		_sphere = std::make_shared<ButtonWithTextAndSprite>(
+		_sphere = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Sphere",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
@@ -28,7 +28,7 @@ namespace ModelsEditor {
 			sf::Vector2i(getPosition().x + (getSize().x - 192) / 2 - 104, getPosition().y + (getSize().y - 64) / 2 + 16)
 		);
 
-		_cuboid = std::make_shared<ButtonWithTextAndSprite>(
+		_cuboid = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Cuboid",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),

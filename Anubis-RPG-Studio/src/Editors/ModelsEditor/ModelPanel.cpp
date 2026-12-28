@@ -17,7 +17,7 @@ namespace ModelsEditor {
 		_title->setFillColor(basic_text_color);
 		_title->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 16));
 
-		_btn = std::make_shared<ButtonWithTextAndSprite>(
+		_btn = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Load Model (*.glb)",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\mediumButton_hover.png"),

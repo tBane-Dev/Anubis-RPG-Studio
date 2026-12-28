@@ -15,49 +15,49 @@ namespace PrefabsEditor {
 		_title->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 16));
 
 		// buttons
-		_first = std::make_shared<ButtonWithSprite>(
+		_first = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\first.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\first_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\first_press.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\first_inactive.png"));
 
-		_prev = std::make_shared<ButtonWithSprite>(
+		_prev = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\prev.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\prev_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\prev_press.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\prev_inactive.png"));
 
-		_play = std::make_shared<ButtonWithSprite>(
+		_play = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\play.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\play_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\play_press.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\play_inactive.png"));
 
-		_pause = std::make_shared<ButtonWithSprite>(
+		_pause = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\pause.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\pause_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\pause_press.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\pause_inactive.png"));
 
-		_next = std::make_shared<ButtonWithSprite>(
+		_next = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\next.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\next_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\next_press.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\next_inactive.png"));
 
-		_last = std::make_shared<ButtonWithSprite>(
+		_last = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\last.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\last_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\last_press.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\last_inactive.png"));
 
-		_anim_prev = std::make_shared<ButtonWithSprite>(
+		_anim_prev = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\anim_prev.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\anim_prev_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\anim_prev_press.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\anim_prev_inactive.png"));
 
-		_anim_next = std::make_shared<ButtonWithSprite>(
+		_anim_next = std::make_shared<Controls::ButtonWithSprite>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\anim_next.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\anim_next_hover.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\anim_next_press.png"),
@@ -178,7 +178,7 @@ namespace PrefabsEditor {
 
 		loadStatsValues();
 
-		_set_animation = std::make_shared<ButtonWithTextAndSprite>(
+		_set_animation = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Set Animation",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),

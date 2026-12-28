@@ -13,7 +13,7 @@ enum class ToolTerrainType {
 	PlantBrush, PlantEraser
 };
 
-class ToolTerrainButton : public ButtonWithSprite {
+class ToolTerrainButton : public Controls::ButtonWithSprite {
 public:
 	ToolTerrainType _type = ToolTerrainType::None;
 	std::shared_ptr<Anubis::Texture> _toolTexture;
@@ -40,7 +40,7 @@ public:
 class ToolsTerrain : public Tools {
 public:
 	
-	std::shared_ptr<ButtonWithSprite> _prev, _next;
+	std::shared_ptr<Controls::ButtonWithSprite> _prev, _next;
 	std::vector<std::shared_ptr<ToolTerrainButton>> _tools;
 	std::shared_ptr<ToolTerrainButton> _selectedTool = nullptr;
 	ToolTerrainType _toolType = ToolTerrainType::None;

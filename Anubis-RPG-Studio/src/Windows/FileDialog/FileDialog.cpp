@@ -50,7 +50,7 @@ FileDialog::FileDialog(std::wstring title, std::wstring confirmButtonText, std::
 	setTheVisibleLocations();
 	createBottom(confirmButtonText, function);
 
-	_leftScrollbar = std::make_shared<Scrollbar>(
+	_leftScrollbar = std::make_shared<Controls::Scrollbar>(
 		_leftInnerRect->position.x + _leftInnerRect->size.x + 4,
 		_leftInnerRect->position.y,
 		_scrollbarWidth,
@@ -63,7 +63,7 @@ FileDialog::FileDialog(std::wstring title, std::wstring confirmButtonText, std::
 	_leftScrollbar->_func = [this]() { setTheVisibleLocations(); };
 	_leftScrollbar->setScrollArea(_leftInnerRect, (float)basic_text_rect_height*0.25f);
 
-	_rightScrollbar = std::make_shared<Scrollbar>(
+	_rightScrollbar = std::make_shared<Controls::Scrollbar>(
 		_rightInnerRect->position.x + _rightInnerRect->size.x + 4,
 		_rightInnerRect->position.y,
 		_scrollbarWidth,
@@ -88,7 +88,7 @@ void FileDialog::createTop() {
 	int marginTop = (_topInnerRect->size.y - 32) / 2;
 	int marginLeft = 4;
 
-	_prevButton = std::make_shared<ButtonWithSprite>(
+	_prevButton = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\back_press.png"),
@@ -96,7 +96,7 @@ void FileDialog::createTop() {
 		_topInnerRect->position + sf::Vector2i(marginLeft, marginTop)
 	);
 
-	_nextButton = std::make_shared<ButtonWithSprite>(
+	_nextButton = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\next_press.png"),
@@ -104,7 +104,7 @@ void FileDialog::createTop() {
 		_topInnerRect->position + sf::Vector2i(32, 0) + sf::Vector2i(marginLeft, marginTop)
 	);
 
-	_upButton = std::make_shared<ButtonWithSprite>(
+	_upButton = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\up_press.png"),
@@ -488,13 +488,13 @@ void FileDialog::createBottom(std::wstring confirmButtonText, std::function<void
 	textInputSize.x = _bottomInnerRect->size.x - 32 - _fileNameText->getGlobalBounds().size.x - 32;
 	textInputSize.y = 32;
 
-	_fileNameInput = std::make_shared<TextInput>(textInputSize, L"", -1, basic_text_size);
+	_fileNameInput = std::make_shared<Controls::TextInput>(textInputSize, L"", -1, basic_text_size);
 	_fileNameInput->setColors(sf::Color(71, 71, 71), sf::Color(95, 95, 95), sf::Color(71, 71, 71), sf::Color(63,63,63));
 	_fileNameInput->setPosition(_bottomInnerRect->position + sf::Vector2i(32 + _fileNameText->getGlobalBounds().size.x + 16, 16));
 
 	sf::Vector2i position = _fileNameInput->getPosition() + sf::Vector2i(_fileNameInput->getSize().x - 2*128, 40);
 
-	_confirmButton = std::make_shared<ButtonWithTextAndSprite>(
+	_confirmButton = std::make_shared<Controls::ButtonWithTextAndSprite>(
 		confirmButtonText,
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
@@ -503,7 +503,7 @@ void FileDialog::createBottom(std::wstring confirmButtonText, std::function<void
 		position
 	);
 
-	_cancelButton = std::make_shared<ButtonWithTextAndSprite>(
+	_cancelButton = std::make_shared<Controls::ButtonWithTextAndSprite>(
 		L"cancel",
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
@@ -788,7 +788,7 @@ void FileDialog::update() {
 
 		bool openerPressed =
 			locationItem->_opener &&
-			locationItem->_opener->_state == CheckboxState::Pressed;
+			locationItem->_opener->_state == Controls::CheckboxState::Pressed;
 
 		locationItem->update();
 

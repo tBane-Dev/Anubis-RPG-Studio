@@ -7,7 +7,7 @@ namespace PrefabsEditor {
 	public:
 
 		std::unique_ptr<sf::Text> _title;
-		std::shared_ptr<ButtonWithTextAndSprite> _set_mesh;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _set_mesh;
 
 		MeshPanel(sf::Vector2i margin);
 		~MeshPanel();

@@ -16,7 +16,7 @@ public:
 
 	sf::Vector2i _slotsCount;
 	std::vector<std::shared_ptr<Slot>> _slots;
-	std::shared_ptr<Scrollbar> _scrollbar;
+	std::shared_ptr<Controls::Scrollbar> _scrollbar;
 	int _selectedSlotId = -1;
 	std::shared_ptr<Slot> _selectedSlot = nullptr;
 

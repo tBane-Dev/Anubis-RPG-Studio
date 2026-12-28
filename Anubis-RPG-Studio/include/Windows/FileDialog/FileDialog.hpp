@@ -34,9 +34,9 @@ public:
 	std::wstring _acceptableExtension;
 
 	// top rect
-	std::shared_ptr<ButtonWithSprite> _prevButton;
-	std::shared_ptr<ButtonWithSprite> _nextButton;
-	std::shared_ptr<ButtonWithSprite> _upButton;
+	std::shared_ptr<Controls::ButtonWithSprite> _prevButton;
+	std::shared_ptr<Controls::ButtonWithSprite> _nextButton;
+	std::shared_ptr<Controls::ButtonWithSprite> _upButton;
 	std::shared_ptr<NavBar> _navbar;
 	
 	// right rect
@@ -49,14 +49,14 @@ public:
 	std::vector<std::shared_ptr<LocationItem>> _visibleLocations;
 
 	// scrollbars
-	std::shared_ptr<Scrollbar> _leftScrollbar;
-	std::shared_ptr<Scrollbar> _rightScrollbar;
+	std::shared_ptr<Controls::Scrollbar> _leftScrollbar;
+	std::shared_ptr<Controls::Scrollbar> _rightScrollbar;
 
 	// bottomn rect
 	std::unique_ptr<sf::Text> _fileNameText;
-	std::shared_ptr<TextInput> _fileNameInput;
-	std::shared_ptr<ButtonWithTextAndSprite> _confirmButton;
-	std::shared_ptr<ButtonWithTextAndSprite> _cancelButton;
+	std::shared_ptr<Controls::TextInput> _fileNameInput;
+	std::shared_ptr<Controls::ButtonWithTextAndSprite> _confirmButton;
+	std::shared_ptr<Controls::ButtonWithTextAndSprite> _cancelButton;
 
 	FileDialog(std::wstring title, std::wstring confirmButtonText, std::function<void()> function = { });
 	~FileDialog();

@@ -7,7 +7,7 @@
 #include "Controls/TextInput.hpp"
 #include "Controls/ButtonWithText.hpp"
 
-class AnimationsListItem : public Button { 
+class AnimationsListItem : public Controls::Button {
 public:
 	
 	std::unique_ptr<sf::Text> _name;
@@ -38,19 +38,19 @@ public:
 	std::shared_ptr<sf::IntRect> _bottomInnerRect;
 
 	
-	std::shared_ptr<ButtonWithText> _name;
+	std::shared_ptr<Controls::ButtonWithText> _name;
 	int _offset;
-	std::shared_ptr<ButtonWithText> _animCount;
-	std::shared_ptr<ButtonWithText> _framesCount;
+	std::shared_ptr<Controls::ButtonWithText> _animCount;
+	std::shared_ptr<Controls::ButtonWithText> _framesCount;
 
 	std::vector<std::shared_ptr<AnimationsListItem>> _animationsItems;
 	int _selectedItemIndex = -1;
-	std::shared_ptr<Scrollbar> _scrollbar;
+	std::shared_ptr<Controls::Scrollbar> _scrollbar;
 	
 	std::unique_ptr<sf::Text> _fileNameText;
-	std::shared_ptr<TextInput> _fileNameInput;
-	std::shared_ptr<ButtonWithTextAndSprite> _confirmButton;
-	std::shared_ptr<ButtonWithTextAndSprite> _cancelButton;
+	std::shared_ptr<Controls::TextInput> _fileNameInput;
+	std::shared_ptr<Controls::ButtonWithTextAndSprite> _confirmButton;
+	std::shared_ptr<Controls::ButtonWithTextAndSprite> _cancelButton;
 
 
 	AnimationsListDialog();

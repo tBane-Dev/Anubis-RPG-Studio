@@ -59,7 +59,7 @@ void LocationItem::setFile(std::wstring name, std::shared_ptr<Location> location
 
 
 	if (_location && (*_location->_path.get() == std::filesystem::path() || hasChildren(*_location->_path))) { // std::filesystem::path() (This PC) or directory with children
-		_opener = std::make_shared<Checkbox>(
+		_opener = std::make_shared<Controls::Checkbox>(
 			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToOpen.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directoryToOpen_hover.png")
 		);
@@ -137,10 +137,10 @@ void LocationItem::draw() {
 		break;
 	case LocationItemType::Drive:
 		switch (_state) {
-			case ButtonState::Pressed:
+			case Controls::ButtonState::Pressed:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_press.png");
 				break;
-			case ButtonState::Hover:
+			case Controls::ButtonState::Hover:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_hover.png");
 				break;
 			default:
@@ -150,10 +150,10 @@ void LocationItem::draw() {
 		break;
 	case LocationItemType::Directory:
 		switch (_state) {
-			case ButtonState::Pressed:
+			case Controls::ButtonState::Pressed:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_press.png");
 				break;
-			case ButtonState::Hover:
+			case Controls::ButtonState::Hover:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_hover.png");
 				break;
 			default:
@@ -164,10 +164,10 @@ void LocationItem::draw() {
 
 	case LocationItemType::PC:
 		switch (_state) {
-		case ButtonState::Pressed:
+		case Controls::ButtonState::Pressed:
 			icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc_press.png");
 			break;
-		case ButtonState::Hover:
+		case Controls::ButtonState::Hover:
 			icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\pc_hover.png");
 			break;
 		default:

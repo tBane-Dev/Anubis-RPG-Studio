@@ -2,7 +2,7 @@
 #include "Controls/ButtonWithSprite.hpp"
 #include "Objects/Object.hpp"
 
-class Slot : public ButtonWithSprite {
+class Slot : public Controls::ButtonWithSprite {
 public:
 	std::weak_ptr<Object> _object;
 

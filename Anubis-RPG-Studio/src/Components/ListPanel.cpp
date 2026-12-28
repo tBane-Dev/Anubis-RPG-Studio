@@ -171,7 +171,7 @@ namespace Components {
 			if (value > max) value = max;
 		}
 
-		_scrollbar = std::make_shared<Scrollbar>(x, y, w, h, min, max, slider_size, value);
+		_scrollbar = std::make_shared<Controls::Scrollbar>(x, y, w, h, min, max, slider_size, value);
 		_scrollbar->setScrollArea(std::make_shared<sf::IntRect>(_list_rect), basic_text_rect_height/4);
 		_scrollbar->_func = [this]() {
 			loadList();

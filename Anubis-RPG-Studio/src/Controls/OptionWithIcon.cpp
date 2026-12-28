@@ -4,25 +4,26 @@
 #include "Cursor.hpp"
 #include "RenderWindow.hpp"
 
+namespace Controls {
 
-OptionWithIcon::OptionWithIcon(std::wstring text, std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::wstring shortcut, sf::Vector2i position) : Option(text, shortcut, position) {
-	_icon = texture;
-	_icon_hover = hoverTexture;
-}
+	OptionWithIcon::OptionWithIcon(std::wstring text, std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::wstring shortcut, sf::Vector2i position) : Option(text, shortcut, position) {
+		_icon = texture;
+		_icon_hover = hoverTexture;
+	}
 
-OptionWithIcon::~OptionWithIcon() {
+	OptionWithIcon::~OptionWithIcon() {
 
-}
+	}
 
-void OptionWithIcon::setText(std::wstring text) {
-	Option::setText(text);
-}
+	void OptionWithIcon::setText(std::wstring text) {
+		Option::setText(text);
+	}
 
-void OptionWithIcon::draw() {
-	Option::draw();
-	std::shared_ptr<Anubis::Texture> texture;
+	void OptionWithIcon::draw() {
+		Option::draw();
+		std::shared_ptr<Anubis::Texture> texture;
 
-	switch (_state) {
+		switch (_state) {
 		case ButtonState::Idle:
 			texture = _icon;
 			break;
@@ -35,12 +36,13 @@ void OptionWithIcon::draw() {
 		default:
 			texture = _icon;
 			break;
-	};
+		};
 
-	if (texture) {
-		sf::Sprite sprite(*texture->_texture);
-		sprite.setPosition(sf::Vector2f(_rect.position));
-		Anubis::render_window->draw(sprite);
+		if (texture) {
+			sf::Sprite sprite(*texture->_texture);
+			sprite.setPosition(sf::Vector2f(_rect.position));
+			Anubis::render_window->draw(sprite);
+		}
+
 	}
-
 }

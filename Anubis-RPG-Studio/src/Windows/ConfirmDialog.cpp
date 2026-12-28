@@ -33,7 +33,7 @@ ConfirmDialog::ConfirmDialog(std::wstring title, std::wstring text, sf::Vector2i
 		contentHeight + 2 * border + basic_text_rect_height
 	));
 
-	_confirmButton = std::make_shared<ButtonWithTextSpriteAndIcon>(
+	_confirmButton = std::make_shared<Controls::ButtonWithTextSpriteAndIcon>(
 		L"Confirm", 
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button_hover.png"),
@@ -50,7 +50,7 @@ ConfirmDialog::ConfirmDialog(std::wstring title, std::wstring text, sf::Vector2i
 		Main::windows_manager->push_back(newDialog);	
 		};
 
-	_cancelButton = std::make_shared<ButtonWithTextSpriteAndIcon>(
+	_cancelButton = std::make_shared<Controls::ButtonWithTextSpriteAndIcon>(
 		L"Cancel",
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\button_hover.png"),

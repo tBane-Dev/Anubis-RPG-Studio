@@ -17,14 +17,14 @@ namespace PrefabsEditor {
 		_nameText->setFillColor(basic_text_color);
 		_nameText->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 24));
 
-		_name = std::make_shared<TextInput>(sf::Vector2i(384, 48), L"Type here", 20, 20);
+		_name = std::make_shared<Controls::TextInput>(sf::Vector2i(384, 48), L"Type here", 20, 20);
 		_name->setPosition(sf::Vector2i(_rect.position.x + 16, _nameText->getGlobalBounds().position.y + 32));
 
 		_typeText = std::make_unique<sf::Text>(basicFont, L"Type", 20);
 		_typeText->setFillColor(basic_text_color);
 		_typeText->setPosition(sf::Vector2f(_rect.position.x + 16, _name->getPosition().y + _name->getSize().y + 32));
 
-		_type = std::make_shared<TextInput>(sf::Vector2i(384, 48), L"Type here", 20, 20);
+		_type = std::make_shared<Controls::TextInput>(sf::Vector2i(384, 48), L"Type here", 20, 20);
 		_type->setPosition(sf::Vector2i(_rect.position.x + 16, _typeText->getGlobalBounds().position.y + 32));
 		_type->setText(L"None");
 
@@ -33,7 +33,7 @@ namespace PrefabsEditor {
 		startPosition.y = _margin + getPosition().y + 512 + 16;
 		int distance_between_buttons = 16;
 
-		_save_prefab = std::make_shared<ButtonWithTextAndSprite>(
+		_save_prefab = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Save prefab",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
@@ -42,7 +42,7 @@ namespace PrefabsEditor {
 			sf::Vector2i(startPosition.x, startPosition.y)
 		);
 
-		_add_prefab = std::make_shared<ButtonWithTextAndSprite>(
+		_add_prefab = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Add prefab",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
@@ -51,7 +51,7 @@ namespace PrefabsEditor {
 			sf::Vector2i(startPosition.x, startPosition.y + _save_prefab->getSize().y + distance_between_buttons)
 		);
 
-		_remove_prefab = std::make_shared<ButtonWithTextAndSprite>(
+		_remove_prefab = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Remove prefab",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),

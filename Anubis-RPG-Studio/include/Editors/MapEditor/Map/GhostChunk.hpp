@@ -5,7 +5,7 @@
 
 namespace MapEditor {
 
-	class GhostChunkButton : public ButtonWithSprite {
+	class GhostChunkButton : public Controls::ButtonWithSprite {
 		public:
 			GhostChunkButton(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position = sf::Vector2i(0,0));
 			~GhostChunkButton();

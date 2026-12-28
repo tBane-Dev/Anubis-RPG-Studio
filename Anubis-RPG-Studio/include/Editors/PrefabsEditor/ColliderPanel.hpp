@@ -15,12 +15,12 @@ namespace PrefabsEditor {
 		std::unique_ptr<sf::Text> _wLabel;
 		std::unique_ptr<sf::Text> _hLabel;
 
-		std::shared_ptr<TextInput> _type;
+		std::shared_ptr<Controls::TextInput> _type;
 
-		std::shared_ptr<NumberInput> _x;
-		std::shared_ptr<NumberInput> _y;
-		std::shared_ptr<NumberInput> _w;
-		std::shared_ptr<NumberInput> _h;
+		std::shared_ptr<Controls::NumberInput> _x;
+		std::shared_ptr<Controls::NumberInput> _y;
+		std::shared_ptr<Controls::NumberInput> _w;
+		std::shared_ptr<Controls::NumberInput> _h;
 
 		ColliderPanel(sf::Vector2i margin);
 		~ColliderPanel();

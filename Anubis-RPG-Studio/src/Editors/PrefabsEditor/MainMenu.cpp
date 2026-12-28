@@ -27,7 +27,7 @@ namespace PrefabsEditor {
 
 		// FILE
 
-		_file_back_to_map_editor = std::make_shared<OptionWithIcon>(
+		_file_back_to_map_editor = std::make_shared<Controls::OptionWithIcon>(
 			L"Back to map editor",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
@@ -40,21 +40,21 @@ namespace PrefabsEditor {
 			MapEditor::editor->_map->addSounds();
 			};
 
-		_file_import = std::make_shared<OptionWithIcon>(
+		_file_import = std::make_shared<Controls::OptionWithIcon>(
 			L"Import Prefab",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			L"Ctrl+I"
 		);
 
-		_file_export = std::make_shared<OptionWithIcon>(
+		_file_export = std::make_shared<Controls::OptionWithIcon>(
 			L"Export Prefab",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\new_project.png"), // TO-DO
 			L"Ctrl+E"
 		);
 
-		_file_exit = std::make_shared<OptionWithIcon>(
+		_file_exit = std::make_shared<Controls::OptionWithIcon>(
 			L"Exit",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png"), // TO-DO
 			Anubis::textures_manager->getTexture(L"assets\\tex\\main_menu\\exit.png") // TO-DO

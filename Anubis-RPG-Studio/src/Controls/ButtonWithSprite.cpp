@@ -4,97 +4,100 @@
 #include "Cursor.hpp"
 #include "RenderWindow.hpp"
 
-ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position)
-: Button() {
+namespace Controls {
 
-	_texture = texture;
-	_hoverTexture = hoverTexture;
-	_pressTexture = pressTexture;
+	ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position)
+		: Button() {
 
-	_selectedTexture = nullptr;
-	_selectedHoverTexture = nullptr;
-	_selectedPressTexture = nullptr;
+		_texture = texture;
+		_hoverTexture = hoverTexture;
+		_pressTexture = pressTexture;
 
-	_inactiveTexture = (inactiveTexture) ? inactiveTexture : _texture;
+		_selectedTexture = nullptr;
+		_selectedHoverTexture = nullptr;
+		_selectedPressTexture = nullptr;
 
-	setSize(sf::Vector2i(_texture->_texture->getSize()));
-	setPosition(position);
+		_inactiveTexture = (inactiveTexture) ? inactiveTexture : _texture;
 
-}
+		setSize(sf::Vector2i(_texture->_texture->getSize()));
+		setPosition(position);
 
-ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position)
-	: Button() {
+	}
 
-	_texture = texture;
-	_hoverTexture = hoverTexture;
-	_pressTexture = pressTexture;
+	ButtonWithSprite::ButtonWithSprite(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture, std::shared_ptr<Anubis::Texture> pressTexture, std::shared_ptr<Anubis::Texture> selectedTexture, std::shared_ptr<Anubis::Texture> selectedHoverTexture, std::shared_ptr<Anubis::Texture> selectedPressTexture, std::shared_ptr<Anubis::Texture> inactiveTexture, sf::Vector2i position)
+		: Button() {
 
-	_selectedTexture = selectedTexture;
-	_selectedHoverTexture = selectedHoverTexture;
-	_selectedPressTexture = selectedPressTexture;
+		_texture = texture;
+		_hoverTexture = hoverTexture;
+		_pressTexture = pressTexture;
 
-	_inactiveTexture = (inactiveTexture) ? inactiveTexture : _texture;
+		_selectedTexture = selectedTexture;
+		_selectedHoverTexture = selectedHoverTexture;
+		_selectedPressTexture = selectedPressTexture;
 
-	setSize(sf::Vector2i(_texture->_texture->getSize()));
-	setPosition(position);
+		_inactiveTexture = (inactiveTexture) ? inactiveTexture : _texture;
 
-}
+		setSize(sf::Vector2i(_texture->_texture->getSize()));
+		setPosition(position);
 
-ButtonWithSprite::~ButtonWithSprite() {
-	
-}
+	}
 
-void ButtonWithSprite::draw() {
+	ButtonWithSprite::~ButtonWithSprite() {
 
-	Button::draw();
+	}
 
-	std::shared_ptr<Anubis::Texture> texture;
+	void ButtonWithSprite::draw() {
 
-	if (_isActive) {
-		if (_isSelected) {
-			switch (_state)
-			{
-			case ButtonState::Idle:
-				texture = _selectedTexture;
-				break;
-			case ButtonState::Hover:
-				texture = _selectedHoverTexture;
-				break;
-			case ButtonState::Pressed:
-				texture = _selectedPressTexture;
-				break;
-			default:
-				texture = _selectedTexture;
-				break;
+		Button::draw();
+
+		std::shared_ptr<Anubis::Texture> texture;
+
+		if (_isActive) {
+			if (_isSelected) {
+				switch (_state)
+				{
+				case ButtonState::Idle:
+					texture = _selectedTexture;
+					break;
+				case ButtonState::Hover:
+					texture = _selectedHoverTexture;
+					break;
+				case ButtonState::Pressed:
+					texture = _selectedPressTexture;
+					break;
+				default:
+					texture = _selectedTexture;
+					break;
+				}
+			}
+			else {
+				// not selected
+				switch (_state)
+				{
+				case ButtonState::Idle:
+					texture = _texture;
+					break;
+				case ButtonState::Hover:
+					texture = _hoverTexture;
+					break;
+				case ButtonState::Pressed:
+					texture = _pressTexture;
+					break;
+				default:
+					texture = _texture;
+					break;
+				}
 			}
 		}
 		else {
-			// not selected
-			switch (_state)
-			{
-			case ButtonState::Idle:
-				texture = _texture;
-				break;
-			case ButtonState::Hover:
-				texture = _hoverTexture;
-				break;
-			case ButtonState::Pressed:
-				texture = _pressTexture;
-				break;
-			default:
-				texture = _texture;
-				break;
-			}
+			texture = _inactiveTexture;
 		}
-	}
-	else {
-		texture = _inactiveTexture;
-	}
 
-	if (texture) {
-		sf::Sprite sprite(*texture->_texture);
-		sprite.setPosition(sf::Vector2f(_rect.position));
-		Anubis::render_window->draw(sprite);
-	}
+		if (texture) {
+			sf::Sprite sprite(*texture->_texture);
+			sprite.setPosition(sf::Vector2f(_rect.position));
+			Anubis::render_window->draw(sprite);
+		}
 
+	}
 }

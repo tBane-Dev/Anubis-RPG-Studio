@@ -205,7 +205,7 @@ void Slots::generateScrollbar() {
 	if (getSlotSize() == 80)
 		scrollStep = rowHeight / 10;
 
-	_scrollbar = std::make_shared<Scrollbar>(scrollbarPosition.x, scrollbarPosition.y, scrollbarSize.x, scrollbarSize.y, 0, maxValue, _slotsCount.y * rowHeight, 0);
+	_scrollbar = std::make_shared<Controls::Scrollbar>(scrollbarPosition.x, scrollbarPosition.y, scrollbarSize.x, scrollbarSize.y, 0, maxValue, _slotsCount.y * rowHeight, 0);
 	_scrollbar->setScrollArea(std::make_shared<sf::IntRect>(
 		sf::Vector2i(_rect.position.x + _outer_margin, _rect.position.y + _main_margin + _top_margin + _outer_margin),
 		sf::Vector2i(_rect.size.x - 32 - 2 * _outer_margin, _rect.size.y - 2 * _main_margin - _top_margin - _outer_margin)),

@@ -24,7 +24,7 @@ namespace BuildingsEditor {
 
 		int marginBetweenButtons = 8;
 
-		_saveBtn = std::make_shared<ButtonWithTextAndSprite>(
+		_saveBtn = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Save Building",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
@@ -33,7 +33,7 @@ namespace BuildingsEditor {
 			sf::Vector2i(startPosition.x+16, startPosition.y)
 		);
 
-		_addBtn = std::make_shared<ButtonWithTextAndSprite>(
+		_addBtn = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Add Building",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),
@@ -42,7 +42,7 @@ namespace BuildingsEditor {
 			sf::Vector2i(startPosition.x +16, _saveBtn->getPosition().y + _saveBtn->getSize().y + marginBetweenButtons)
 		);
 
-		_removeBtn = std::make_shared<ButtonWithTextAndSprite>(
+		_removeBtn = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Remove Building",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\largeButton_hover.png"),

@@ -12,14 +12,14 @@ namespace BuildingsEditor {
 		std::shared_ptr<Components::MenuButton> _settings;
 
 		// FILE
-		std::shared_ptr<OptionWithIcon> _file_back_to_map_editor;
-		std::shared_ptr<OptionWithIcon> _file_import;
-		std::shared_ptr<OptionWithIcon> _file_export;
-		std::shared_ptr<OptionWithIcon> _file_exit;
+		std::shared_ptr<Controls::OptionWithIcon> _file_back_to_map_editor;
+		std::shared_ptr<Controls::OptionWithIcon> _file_import;
+		std::shared_ptr<Controls::OptionWithIcon> _file_export;
+		std::shared_ptr<Controls::OptionWithIcon> _file_exit;
 
 		// RENDER
-		std::shared_ptr<OptionWithCheckbox>	_render_grid;
-		std::shared_ptr<OptionWithCheckbox>	_render_walls_look;
+		std::shared_ptr<Controls::OptionWithCheckbox>	_render_grid;
+		std::shared_ptr<Controls::OptionWithCheckbox>	_render_walls_look;
 
 		MainMenu();
 		~MainMenu();

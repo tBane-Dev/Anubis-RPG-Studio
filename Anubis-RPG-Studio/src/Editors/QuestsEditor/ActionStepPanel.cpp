@@ -13,7 +13,7 @@ namespace QuestsEditor {
 		_title->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 16));
 
 
-		_add = std::make_shared<ButtonWithTextAndSprite>(
+		_add = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Add",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),
@@ -25,7 +25,7 @@ namespace QuestsEditor {
 			sf::Vector2i(getPosition().x + (getSize().x - 192) / 2 - 104, getPosition().y + (getSize().y - 64) / 2 + 16)
 		);
 
-		_remove = std::make_shared<ButtonWithTextAndSprite>(
+		_remove = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Remove",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),

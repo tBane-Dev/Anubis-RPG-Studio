@@ -4,6 +4,7 @@
 #include "RenderWindow.hpp"
 #include "DebugLog.hpp"
 #include "Editors/QuestsEditor/Fields/StepName.hpp"
+#include "Editors/QuestsEditor/Fields/Option.hpp"
 
 namespace QuestsEditor {
 	
@@ -40,7 +41,7 @@ namespace QuestsEditor {
 			// step name field
 			if (i == 0) {
 
-				std::shared_ptr<StepName> field = std::make_shared<StepName>();
+				std::shared_ptr<QuestsEditor::StepName> field = std::make_shared<QuestsEditor::StepName>();
 				field->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
 				field->setPosition(position);
 				field->setBackgroundColor(i % 2 == 0 ? color1 : color2);
@@ -50,8 +51,9 @@ namespace QuestsEditor {
 				continue;
 			}
 
-			std::shared_ptr<Field> field = std::make_shared<Field>();
+			std::shared_ptr<QuestsEditor::Field> field = std::make_shared<QuestsEditor::Field>();
 			field->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
+			field->setName(L"Option #" + std::to_wstring(i));
 			field->setPosition(position);
 			field->setBackgroundColor( i%2 == 0 ? color1 : color2);
 			position += sf::Vector2i(0, field->getRect().size.y);
@@ -79,7 +81,7 @@ namespace QuestsEditor {
 		int max = getAllFieldsRect().y - _fieldsRect.size.y;
 		int ss = _fieldsRect.size.y;
 
-		_scrollbar = std::make_shared<Scrollbar>(x, y, w, h, min, max, ss, 0);
+		_scrollbar = std::make_shared<Controls::Scrollbar>(x, y, w, h, min, max, ss, 0);
 		_scrollbar->_func = [this]() {
 			sf::Vector2i position = _fieldsRect.position;
 

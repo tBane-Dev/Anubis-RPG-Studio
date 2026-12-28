@@ -13,7 +13,7 @@ namespace ModelsEditor {
 		_nameText->setFillColor(basic_text_color);
 		_nameText->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 24));
 
-		_name = std::make_shared<TextInput>(sf::Vector2i(384, 48), L"Type here", 32, 20);
+		_name = std::make_shared<Controls::TextInput>(sf::Vector2i(384, 48), L"Type here", 32, 20);
 		_name->setPosition(sf::Vector2i(_rect.position.x + 16, _nameText->getGlobalBounds().position.y + 32));
 
 

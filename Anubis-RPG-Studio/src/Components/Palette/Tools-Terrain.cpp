@@ -41,13 +41,13 @@ ToolsTerrain::ToolsTerrain() : Tools() {
 
 	_text->setString(L"Tools");
 
-	_prev = std::make_shared<ButtonWithSprite>(
+	_prev = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\prev_press.png")
 	);
 
-	_next = std::make_shared<ButtonWithSprite>(
+	_next = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\tools\\next_press.png")

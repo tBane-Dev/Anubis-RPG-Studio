@@ -12,10 +12,10 @@ namespace QuestsEditor {
 		std::shared_ptr<Components::MenuButton> _settings;
 
 		// FILE
-		std::shared_ptr<OptionWithIcon> _file_back_to_map_editor;
-		std::shared_ptr<OptionWithIcon> _file_import;
-		std::shared_ptr<OptionWithIcon> _file_export;
-		std::shared_ptr<OptionWithIcon> _file_exit;
+		std::shared_ptr<Controls::OptionWithIcon> _file_back_to_map_editor;
+		std::shared_ptr<Controls::OptionWithIcon> _file_import;
+		std::shared_ptr<Controls::OptionWithIcon> _file_export;
+		std::shared_ptr<Controls::OptionWithIcon> _file_exit;
 
 		MainMenu();
 		~MainMenu();

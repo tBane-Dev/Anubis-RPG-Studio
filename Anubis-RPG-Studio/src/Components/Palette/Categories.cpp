@@ -49,13 +49,13 @@ Categories::Categories() {
 	_text = std::make_unique<sf::Text>(basicFont, L"Categories", 20);
 	_text->setFillColor(basic_text_color);
 
-	_prev = std::make_shared<ButtonWithSprite>(
+	_prev = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\prev_press.png")
 	);
 
-	_next = std::make_shared<ButtonWithSprite>(
+	_next = std::make_shared<Controls::ButtonWithSprite>(
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next_hover.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\palette\\categories\\next_press.png")

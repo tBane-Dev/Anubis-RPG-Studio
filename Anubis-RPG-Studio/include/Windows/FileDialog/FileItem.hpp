@@ -6,7 +6,7 @@
 
 enum class FileItemType { Empty, Drive, Directory, File };
 
-class FileItem : public Button {
+class FileItem : public Controls::Button {
 public:
 	std::wstring _name;
 	std::filesystem::path _path;

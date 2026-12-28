@@ -3,57 +3,59 @@
 #include "SFML//Graphics.hpp"
 #include <functional>
 
-enum class TextInputState { Idle, Hover };
-enum class TextInputEditState { None, TextEntered, Selecting, Selected};
+namespace Controls {
+	enum class TextInputState { Idle, Hover };
+	enum class TextInputEditState { None, TextEntered, Selecting, Selected };
 
-class TextInput : public Anubis::Element {
-public:
+	class TextInput : public Anubis::Element {
+	public:
 
-	sf::IntRect _rect;
+		sf::IntRect _rect;
 
-	int _border = 2;
-	int _marginLeft = 4;
-	
-	sf::Color _textEnteredColor;
-	sf::Color _hoverColor;
-	sf::Color _idleColor;
-	sf::Color _outlineColor;
+		int _border = 2;
+		int _marginLeft = 4;
 
-	int _characterSize;
-	int _limitCharacters;
+		sf::Color _textEnteredColor;
+		sf::Color _hoverColor;
+		sf::Color _idleColor;
+		sf::Color _outlineColor;
 
-	std::unique_ptr<sf::Text> _defaultText;
-	std::wstring _textStr;
-	std::unique_ptr<sf::Text> _text;
+		int _characterSize;
+		int _limitCharacters;
 
-	TextInputState _state;
-	sf::Time _lastCLickTime;
-	TextInputEditState _editState;
-	int _cursorPosition;
-	int _selectionStart, _selectionEnd;
+		std::unique_ptr<sf::Text> _defaultText;
+		std::wstring _textStr;
+		std::unique_ptr<sf::Text> _text;
 
-	std::function<void()> _onClickedFunction;
-	std::function<void()> _onEditedFunction;
-	std::function<void()> _onEnteredFunction;
-	
+		TextInputState _state;
+		sf::Time _lastCLickTime;
+		TextInputEditState _editState;
+		int _cursorPosition;
+		int _selectionStart, _selectionEnd;
 
-	TextInput(sf::Vector2i size, std::wstring defaultText, int limitCharacters, int characterSize);
-	~TextInput();
-	
-	void setColors(sf::Color textEnteredColor, sf::Color hoverColor, sf::Color idleColor, sf::Color outlineColor);
-	void setPosition(sf::Vector2i position);
-	void setText(std::wstring text);
-	void setCursorOnEndText();
-	void setLimitCharacters(int limitCharacters);
-	std::wstring getText();
-	sf::Vector2i getPosition();
-	sf::Vector2i getSize();
-	void positioningCursorByMouse();
+		std::function<void()> _onClickedFunction;
+		std::function<void()> _onEditedFunction;
+		std::function<void()> _onEnteredFunction;
 
 
-	virtual void cursorHover();
-	virtual void handleEvent(const sf::Event& event);
-	virtual void update();
-	virtual void draw();
+		TextInput(sf::Vector2i size, std::wstring defaultText, int limitCharacters, int characterSize);
+		~TextInput();
 
-};
+		void setColors(sf::Color textEnteredColor, sf::Color hoverColor, sf::Color idleColor, sf::Color outlineColor);
+		void setPosition(sf::Vector2i position);
+		void setText(std::wstring text);
+		void setCursorOnEndText();
+		void setLimitCharacters(int limitCharacters);
+		std::wstring getText();
+		sf::Vector2i getPosition();
+		sf::Vector2i getSize();
+		void positioningCursorByMouse();
+
+
+		virtual void cursorHover();
+		virtual void handleEvent(const sf::Event& event);
+		virtual void update();
+		virtual void draw();
+
+	};
+}

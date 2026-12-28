@@ -21,7 +21,7 @@ namespace Main {
 
 		sf::IntRect _titleRect;
 		std::unique_ptr<sf::Text> _titleText;
-		std::shared_ptr<ButtonWithSprite> _closeButton;
+		std::shared_ptr<Controls::ButtonWithSprite> _closeButton;
 
 		sf::IntRect _contentRect;
 

@@ -12,7 +12,7 @@ namespace PrefabsEditor {
 		_title->setFillColor(basic_text_color);
 		_title->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 16));
 
-		_set_mesh = std::make_shared<ButtonWithTextAndSprite>(
+		_set_mesh = std::make_shared<Controls::ButtonWithTextAndSprite>(
 			L"Set Mesh",
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton.png"),
 			Anubis::textures_manager->getTexture(L"assets\\tex\\editors_ui\\bottomButton_hover.png"),

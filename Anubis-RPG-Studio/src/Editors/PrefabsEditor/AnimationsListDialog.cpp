@@ -102,7 +102,7 @@ AnimationsListDialog::AnimationsListDialog() : Main::Window(L"Animations List", 
 	setAnimationsItems();
 
 	// create scrollbar
-	_scrollbar = std::make_shared<Scrollbar>(
+	_scrollbar = std::make_shared<Controls::Scrollbar>(
 		_itemsRect.position.x + _itemsRect.size.x - scrollbarWidth,
 		_detailsRect.position.y,
 		scrollbarWidth,
@@ -125,26 +125,26 @@ AnimationsListDialog::~AnimationsListDialog() {
 
 void AnimationsListDialog::createAnimationsDetails() {
 
-	_name = std::make_shared<ButtonWithText>(
+	_name = std::make_shared<Controls::ButtonWithText>(
 		L"Name",
 		sf::Vector2i(_offset, _detailsInnerRect->size.y),
 		sf::Vector2i(_detailsInnerRect->position.x, _detailsInnerRect->position.y)
 	);
 
 	int buttonWidth = (_detailsInnerRect->size.x - _offset) / 2;
-	_animCount = std::make_shared<ButtonWithText>(
+	_animCount = std::make_shared<Controls::ButtonWithText>(
 		L"Anims",
 		sf::Vector2i(buttonWidth, _detailsInnerRect->size.y),
 		sf::Vector2i(_detailsInnerRect->position.x + _offset, _detailsInnerRect->position.y)
 	);
 
-	_framesCount = std::make_shared<ButtonWithText>(
+	_framesCount = std::make_shared<Controls::ButtonWithText>(
 		L"Frames",
 		sf::Vector2i(buttonWidth, _detailsInnerRect->size.y),
 		sf::Vector2i(_detailsInnerRect->position.x + _offset + buttonWidth, _detailsInnerRect->position.y)
 	);
 
-	_name->setAlignment(ButtonWithTextAlignment::Left);
+	_name->setAlignment(Controls::ButtonWithTextAlignment::Left);
 	//_animCount->setAlignment(ButtonWithTextAlignment::Left);
 	//_framesCount->setAlignment(ButtonWithTextAlignment::Left);
 
@@ -180,13 +180,13 @@ void AnimationsListDialog::createBottom(std::function<void()> function) {
 	textInputSize.x = _bottomInnerRect->size.x - 32 - _fileNameText->getGlobalBounds().size.x - 32;
 	textInputSize.y = 32;
 
-	_fileNameInput = std::make_shared<TextInput>(textInputSize, L"", -1, basic_text_size);
+	_fileNameInput = std::make_shared<Controls::TextInput>(textInputSize, L"", -1, basic_text_size);
 	_fileNameInput->setColors(sf::Color(71, 71, 71), sf::Color(95, 95, 95), sf::Color(71, 71, 71), sf::Color(63, 63, 63));
 	_fileNameInput->setPosition(_bottomInnerRect->position + sf::Vector2i(32 + _fileNameText->getGlobalBounds().size.x + 16, 16));
 
 	sf::Vector2i pos = _bottomInnerRect->position + sf::Vector2i(_bottomInnerRect->size.x - 2 * 128 - Main::Window::padding, _bottomInnerRect->size.y - 48 - Main::Window::padding);
 
-	_confirmButton = std::make_shared<ButtonWithTextAndSprite>(
+	_confirmButton = std::make_shared<Controls::ButtonWithTextAndSprite>(
 		L"select",
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),
@@ -195,7 +195,7 @@ void AnimationsListDialog::createBottom(std::function<void()> function) {
 		pos
 	);
 
-	_cancelButton = std::make_shared<ButtonWithTextAndSprite>(
+	_cancelButton = std::make_shared<Controls::ButtonWithTextAndSprite>(
 		L"cancel",
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button.png"),
 		Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\button_hover.png"),

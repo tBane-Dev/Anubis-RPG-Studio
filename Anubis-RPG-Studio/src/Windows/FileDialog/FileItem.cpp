@@ -6,7 +6,7 @@
 #include "RenderWindow.hpp"
 
 
-FileItem::FileItem() : Button() {
+FileItem::FileItem() : Controls::Button() {
 	_rect = sf::IntRect(sf::Vector2i(0,0), sf::Vector2i(256, basic_text_rect_height));
 	
 	_name = L"";
@@ -72,10 +72,10 @@ void FileItem::draw() {
 		break;
 	case FileItemType::Drive:
 		switch (_state) {
-			case ButtonState::Pressed:
+			case Controls::ButtonState::Pressed:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_press.png");
 				break;
-			case ButtonState::Hover:
+			case Controls::ButtonState::Hover:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\harddrive_hover.png");
 				break;
 			default:
@@ -85,10 +85,10 @@ void FileItem::draw() {
 		break;
 	case FileItemType::Directory:
 		switch (_state) {
-			case ButtonState::Pressed:
+			case Controls::ButtonState::Pressed:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_press.png");
 				break;
-			case ButtonState::Hover:
+			case Controls::ButtonState::Hover:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\directory_hover.png");
 				break;
 			default:
@@ -98,10 +98,10 @@ void FileItem::draw() {
 		break;
 	case FileItemType::File:
 		switch (_state) {
-			case ButtonState::Pressed:
+			case Controls::ButtonState::Pressed:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file_press.png");
 				break;
-			case ButtonState::Hover:
+			case Controls::ButtonState::Hover:
 				icon = Anubis::textures_manager->getTexture(L"assets\\tex\\windows\\file_dialog\\file_hover.png");
 				break;
 			default:

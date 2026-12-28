@@ -7,7 +7,7 @@
 
 namespace Components {
 
-	MenuButton::MenuButton(std::shared_ptr<MainMenu> menu, std::wstring text) : Button() {
+	MenuButton::MenuButton(std::shared_ptr<MainMenu> menu, std::wstring text) : Controls::Button() {
 
 		_menu = menu;
 
@@ -21,7 +21,7 @@ namespace Components {
 		_rectSelectHoverColor = menubox_open_color;
 		_rectSelectPressColor = menubox_open_color;
 
-		_state = ButtonState::Idle;
+		_state = Controls::ButtonState::Idle;
 		_isSelected = false;
 		_options.clear();
 	}
@@ -63,7 +63,7 @@ namespace Components {
 		_rect.size.y = menu_height;
 	}
 
-	void MenuButton::addOption(std::shared_ptr<Option> option) {
+	void MenuButton::addOption(std::shared_ptr<Controls::Option> option) {
 		_options.push_back(option);
 		resizeOptions();
 	}
@@ -125,14 +125,14 @@ namespace Components {
 
 			if (const auto* mbp = event.getIf<sf::Event::MouseButtonPressed>(); mbp && mbp->button == sf::Mouse::Button::Left) {
 				Anubis::GUI_manager->Element_pressed = this->shared_from_this();
-				_state = ButtonState::Pressed;
+				_state = Controls::ButtonState::Pressed;
 				_isSelected = true;
 				return;
 
 			}
 			else if (const auto* mm = event.getIf<sf::Event::MouseMoved>(); mm && _menu->_open_menu_button) {
 				Anubis::GUI_manager->Element_pressed = this->shared_from_this();
-				_state = ButtonState::Pressed;
+				_state = Controls::ButtonState::Pressed;
 				_isSelected = true;
 				return;
 			}else if (const auto* mbr = event.getIf<sf::Event::MouseButtonReleased>(); mbr && mbr->button == sf::Mouse::Button::Left) {
@@ -146,7 +146,7 @@ namespace Components {
 		else if (const auto* mbp = event.getIf<sf::Event::MouseButtonPressed>(); mbp && mbp->button == sf::Mouse::Button::Left) {
 			if (Anubis::GUI_manager->Element_pressed.get() == this) {
 				Anubis::GUI_manager->Element_pressed = nullptr;
-				_state = ButtonState::Idle;
+				_state = Controls::ButtonState::Idle;
 				_isSelected = false;
 				return;
 			}
@@ -162,7 +162,7 @@ namespace Components {
 	}
 
 	void MenuButton::update() {
-		if (_state == ButtonState::Pressed) {
+		if (_state == Controls::ButtonState::Pressed) {
 			if ((Anubis::currentTime - _clickTime).asSeconds() > 0.05f) {
 				if (_onclick_func) {
 					_onclick_func();

@@ -9,14 +9,14 @@ namespace PrefabsEditor {
 
 		std::unique_ptr<sf::Text> _title;
 
-		std::shared_ptr<ButtonWithSprite> _first;
-		std::shared_ptr<ButtonWithSprite> _prev;
-		std::shared_ptr<ButtonWithSprite> _play;
-		std::shared_ptr<ButtonWithSprite> _pause;
-		std::shared_ptr<ButtonWithSprite> _next;
-		std::shared_ptr<ButtonWithSprite> _last;
-		std::shared_ptr<ButtonWithSprite> _anim_prev;
-		std::shared_ptr<ButtonWithSprite> _anim_next;
+		std::shared_ptr<Controls::ButtonWithSprite> _first;
+		std::shared_ptr<Controls::ButtonWithSprite> _prev;
+		std::shared_ptr<Controls::ButtonWithSprite> _play;
+		std::shared_ptr<Controls::ButtonWithSprite> _pause;
+		std::shared_ptr<Controls::ButtonWithSprite> _next;
+		std::shared_ptr<Controls::ButtonWithSprite> _last;
+		std::shared_ptr<Controls::ButtonWithSprite> _anim_prev;
+		std::shared_ptr<Controls::ButtonWithSprite> _anim_next;
 
 		sf::IntRect _statsRect;
 		std::unique_ptr<sf::Text> _animations_name_label;
@@ -33,7 +33,7 @@ namespace PrefabsEditor {
 		std::unique_ptr<sf::Text> _frames_count;
 		std::unique_ptr<sf::Text> _frame_size;
 
-		std::shared_ptr<ButtonWithTextAndSprite> _set_animation;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _set_animation;
 
 		AnimationPanel(sf::Vector2i margin);
 		~AnimationPanel();

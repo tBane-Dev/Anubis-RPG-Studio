@@ -8,7 +8,7 @@ namespace QuestsEditor {
 
 	class StepName : public Field {
 	public:
-		std::shared_ptr<TextInput> _input;
+		std::shared_ptr<Controls::TextInput> _input;
 
 		StepName();
 		~StepName();

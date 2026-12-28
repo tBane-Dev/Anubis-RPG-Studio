@@ -4,11 +4,11 @@
 #include "Controls/Button.hpp"
 #include "Controls/ButtonWithSprite.hpp"
 
-class NavBarItem : public Button {
+class NavBarItem : public Controls::Button {
 public:
 	std::filesystem::path _path;
 	std::unique_ptr<sf::Text> _text;
-	std::shared_ptr<ButtonWithSprite> _arrow;
+	std::shared_ptr<Controls::ButtonWithSprite> _arrow;
 
 	NavBarItem(std::filesystem::path path, sf::Vector2i position);
 	~NavBarItem();
@@ -24,7 +24,7 @@ public:
 class NavBar {
 public:
 	sf::IntRect _rect;
-	std::shared_ptr<ButtonWithSprite> _iconPC;
+	std::shared_ptr<Controls::ButtonWithSprite> _iconPC;
 	std::vector<std::shared_ptr<NavBarItem>> _items;
 
 	NavBar(sf::Vector2i position, sf::Vector2i size);

@@ -8,13 +8,13 @@
 
 enum class LocationItemType { Empty, PC, Drive, Directory };
 
-class LocationItem : public Button {
+class LocationItem : public Controls::Button {
 public:
 	std::wstring _name;
 	std::shared_ptr<Location> _location;
 
 	LocationItemType _type;
-	std::shared_ptr<Checkbox> _opener;
+	std::shared_ptr<Controls::Checkbox> _opener;
 	std::unique_ptr<sf::Text> _text;
 
 	LocationItem();

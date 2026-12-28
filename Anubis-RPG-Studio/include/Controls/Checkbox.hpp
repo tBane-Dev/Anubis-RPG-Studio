@@ -4,35 +4,38 @@
 #include "TexturesManager.hpp"
 #include <functional>
 
-enum class CheckboxState { Idle, Hover, Pressed };
+namespace Controls {
+	enum class CheckboxState { Idle, Hover, Pressed };
 
-class Checkbox : public Anubis::Element {
-public:
-	int _value;
-	sf::IntRect _rect;
-	std::vector<std::shared_ptr<Anubis::Texture>> _textures;
-	std::vector<std::shared_ptr<Anubis::Texture>> _hoverTextures;
-	
-	CheckboxState _state;
-	std::function<void()> _hover_func;
-	std::function<void()> _onclick_func;
-	sf::Time _clickTime;
+	class Checkbox : public Anubis::Element {
+	public:
+		int _value;
+		sf::IntRect _rect;
+		std::vector<std::shared_ptr<Anubis::Texture>> _textures;
+		std::vector<std::shared_ptr<Anubis::Texture>> _hoverTextures;
 
-	Checkbox(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture);
-	~Checkbox();
+		CheckboxState _state;
+		std::function<void()> _hover_func;
+		std::function<void()> _onclick_func;
+		sf::Time _clickTime;
 
-	sf::Vector2i getSize();
-	void setPosition(sf::Vector2i position);
-	void setValue(int value);
-	void addValue(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture);
-	void nextValue();
-	void unclick();
-	void hover();
-	void click();
+		Checkbox(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture);
+		~Checkbox();
 
-	void cursorHover();
-	void handleEvent(const sf::Event& event);
-	void update();
-	void draw();
+		sf::Vector2i getSize();
+		void setPosition(sf::Vector2i position);
+		void setValue(int value);
+		void addValue(std::shared_ptr<Anubis::Texture> texture, std::shared_ptr<Anubis::Texture> hoverTexture);
+		void nextValue();
+		void unclick();
+		void hover();
+		void click();
 
-};
+		void cursorHover();
+		void handleEvent(const sf::Event& event);
+		void update();
+		void draw();
+
+	};
+
+}

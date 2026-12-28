@@ -6,7 +6,7 @@
 
 namespace Components {
 
-	class ListPanelItem : public Button {
+	class ListPanelItem : public Controls::Button {
 	public:
 		std::unique_ptr<sf::Text> _text;
 
@@ -31,7 +31,7 @@ namespace Components {
 		std::shared_ptr<ListPanelItem> _selectedItem;
 		int _selectedItemIndex = -1;
 
-		std::shared_ptr<Scrollbar> _scrollbar;
+		std::shared_ptr<Controls::Scrollbar> _scrollbar;
 
 		ListPanel(sf::Vector2i margin, sf::Vector2i size, sf::Vector2i position, int itemCount);
 		~ListPanel();

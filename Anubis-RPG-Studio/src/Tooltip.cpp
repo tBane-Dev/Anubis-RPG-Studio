@@ -132,8 +132,8 @@ namespace Main {
 		_title = L"";
 		_description = L"";
 
-		if (std::dynamic_pointer_cast<Button>(_element.lock())) {
-			std::shared_ptr<Button> button = std::dynamic_pointer_cast<Button>(_element.lock());
+		if (std::dynamic_pointer_cast<Controls::Button>(_element.lock())) {
+			std::shared_ptr<Controls::Button> button = std::dynamic_pointer_cast<Controls::Button>(_element.lock());
 			_title = button->_title;
 			_description = wrap_text(width, basicFont, small_text_size, button->_description);
 		}
@@ -166,8 +166,8 @@ namespace Main {
 		if (_element.expired()) return;
 
 
-		if (std::dynamic_pointer_cast<Button>(_element.lock())) {
-			if(!std::dynamic_pointer_cast<Button>(_element.lock())->_rect.contains(Cursors::cursor->_position)) {
+		if (std::dynamic_pointer_cast<Controls::Button>(_element.lock())) {
+			if(!std::dynamic_pointer_cast<Controls::Button>(_element.lock())->_rect.contains(Cursors::cursor->_position)) {
 				_element = std::weak_ptr<Anubis::Element>();
 			}
 		}
@@ -196,8 +196,8 @@ namespace Main {
 			rectSize.y = rectSize.y + padding;
 
 			sf::Vector2i pos;
-			if (std::dynamic_pointer_cast<Button>(_element.lock())) {
-				std::shared_ptr<Button> button = std::dynamic_pointer_cast<Button>(_element.lock());
+			if (std::dynamic_pointer_cast<Controls::Button>(_element.lock())) {
+				std::shared_ptr<Controls::Button> button = std::dynamic_pointer_cast<Controls::Button>(_element.lock());
 				pos.x = button->getPosition().x + button->getSize().x / 2;
 				pos.y = button->getPosition().y + button->getSize().y;
 			}

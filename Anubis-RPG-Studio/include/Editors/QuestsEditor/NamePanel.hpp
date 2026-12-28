@@ -8,8 +8,8 @@ namespace QuestsEditor {
 	public:
 
 		std::unique_ptr<sf::Text> _nameText;
-		std::shared_ptr<TextInput> _name;
-		std::shared_ptr<ButtonWithTextAndSprite> _loadBtn;
+		std::shared_ptr<Controls::TextInput> _name;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _loadBtn;
 
 		NamePanel(sf::Vector2i margin);
 		~NamePanel();

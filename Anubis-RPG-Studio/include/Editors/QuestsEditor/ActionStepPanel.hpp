@@ -10,8 +10,8 @@ namespace QuestsEditor {
 
 		std::unique_ptr<sf::Text> _title;
 		
-		std::shared_ptr<ButtonWithTextAndSprite> _add;
-		std::shared_ptr<ButtonWithTextAndSprite> _remove;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _add;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _remove;
 
 		ActionStepPanel(sf::Vector2i margin);
 		~ActionStepPanel();

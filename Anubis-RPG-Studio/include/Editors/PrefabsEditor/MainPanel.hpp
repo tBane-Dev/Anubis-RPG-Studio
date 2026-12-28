@@ -8,14 +8,14 @@ namespace PrefabsEditor {
 	public:
 
 		std::unique_ptr<sf::Text> _nameText;
-		std::shared_ptr<TextInput> _name;
+		std::shared_ptr<Controls::TextInput> _name;
 
 		std::unique_ptr<sf::Text> _typeText;
-		std::shared_ptr<TextInput> _type;
+		std::shared_ptr<Controls::TextInput> _type;
 
-		std::shared_ptr<ButtonWithTextAndSprite> _save_prefab;
-		std::shared_ptr<ButtonWithTextAndSprite> _add_prefab;
-		std::shared_ptr<ButtonWithTextAndSprite> _remove_prefab;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _save_prefab;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _add_prefab;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _remove_prefab;
 
 		MainPanel(sf::Vector2i margin);
 		~MainPanel();

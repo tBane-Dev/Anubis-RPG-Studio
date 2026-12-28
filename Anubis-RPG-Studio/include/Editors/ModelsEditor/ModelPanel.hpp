@@ -9,7 +9,7 @@ namespace ModelsEditor {
 	public:
 
 		std::unique_ptr<sf::Text> _title;
-		std::shared_ptr<ButtonWithTextAndSprite> _btn;
+		std::shared_ptr<Controls::ButtonWithTextAndSprite> _btn;
 		std::shared_ptr<Anubis::Model3D> _model;
 
 		ModelPanel(sf::Vector2i margin);

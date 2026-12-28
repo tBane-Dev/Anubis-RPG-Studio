@@ -12,23 +12,23 @@ namespace PrefabsEditor {
 		_title->setPosition(sf::Vector2f(_rect.position.x + 16, _rect.position.y + 16));
 
 		// text inputs
-		_type = std::make_shared<TextInput>(sf::Vector2i(256, 30), L"type", 24, 18);
+		_type = std::make_shared<Controls::TextInput>(sf::Vector2i(256, 30), L"type", 24, 18);
 		_type->setPosition(sf::Vector2i(_rect.position.x + 84, _rect.position.y + margin.y + 192 + 16));
 		_type->setText(L"Circular");
 
-		_x = std::make_shared<NumberInput>(sf::Vector2i(256, 30), L"x", 24, 18);
+		_x = std::make_shared<Controls::NumberInput>(sf::Vector2i(256, 30), L"x", 24, 18);
 		_x->setPosition(sf::Vector2i(_rect.position.x + 84, _type->getPosition().y + _type->getSize().y + 8));
 		_x->setText(L"0");
 		
-		_y = std::make_shared<NumberInput>(sf::Vector2i(256, 30), L"y", 24, 18);
+		_y = std::make_shared<Controls::NumberInput>(sf::Vector2i(256, 30), L"y", 24, 18);
 		_y->setPosition(sf::Vector2i(_rect.position.x + 84, _x->getPosition().y + _x->getSize().y + 8));
 		_y->setText(L"0");
 
-		_w = std::make_shared<NumberInput>(sf::Vector2i(256, 30), L"width", 24, 18);
+		_w = std::make_shared<Controls::NumberInput>(sf::Vector2i(256, 30), L"width", 24, 18);
 		_w->setPosition(sf::Vector2i(_rect.position.x + 84, _y->getPosition().y + _y->getSize().y + 8));
 		_w->setText(L"0");
 
-		_h = std::make_shared<NumberInput>(sf::Vector2i(256, 30), L"height", 24, 18);
+		_h = std::make_shared<Controls::NumberInput>(sf::Vector2i(256, 30), L"height", 24, 18);
 		_h->setPosition(sf::Vector2i(_rect.position.x + 84, _w->getPosition().y + _w->getSize().y + 8));
 		_h->setText(L"0");
 
@@ -37,7 +37,7 @@ namespace PrefabsEditor {
 			editor->_main_panel->setButtonsActivity();
 			editor->_main_panel->setTooltips();
 		};
-
+		
 		_y->_onEditedFunction = [this]() {
 			editor->_main_panel->setButtonsActivity();
 			editor->_main_panel->setTooltips();
