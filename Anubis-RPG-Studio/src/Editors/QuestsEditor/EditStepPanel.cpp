@@ -5,6 +5,8 @@
 #include "DebugLog.hpp"
 #include "Editors/QuestsEditor/Fields/StepName.hpp"
 #include "Editors/QuestsEditor/Fields/Option.hpp"
+#include "Editors/QuestsEditor/Fields/Conditions/Condition.hpp"
+#include "Editors/QuestsEditor/Fields/Conditions/IsOnPosition.hpp"
 
 namespace QuestsEditor {
 	
@@ -51,13 +53,23 @@ namespace QuestsEditor {
 				continue;
 			}
 
-			std::shared_ptr<QuestsEditor::Field> field = std::make_shared<QuestsEditor::Field>();
+			std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
 			field->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
 			field->setName(L"Option #" + std::to_wstring(i));
 			field->setPosition(position);
-			field->setBackgroundColor( i%2 == 0 ? color1 : color2);
+			field->setBackgroundColor(i % 2 == 0 ? color1 : color2);
+
+			std::shared_ptr<QuestsEditor::Condition> c1 = std::make_shared<IsOnPosition>();
+			c1->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
+			field->addCondition(c1);
+			
+			std::shared_ptr<QuestsEditor::Condition> c2 = std::make_shared<IsOnPosition>();
+			c2->setSize(sf::Vector2i(_fieldsRect.size.x - 32, 48)); // scrollbar has 32 px
+			field->addCondition(c2);
+
 			position += sf::Vector2i(0, field->getRect().size.y);
 			_fields.push_back(field);
+			return;
 		}
 	}
 

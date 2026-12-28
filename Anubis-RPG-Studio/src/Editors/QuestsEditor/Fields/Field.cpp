@@ -54,7 +54,7 @@ namespace QuestsEditor {
 
 	void Field::draw() {
 		int border = 1;
-		sf::RectangleShape rect(sf::Vector2f(_rect.size - sf::Vector2i(2*border, 2*border)));
+		sf::RectangleShape rect(sf::Vector2f(sf::Vector2i(_rect.size.x - 2*border, 48 - 2*border)));
 		rect.setPosition(sf::Vector2f(_rect.position + sf::Vector2i(border, border)));
 		rect.setFillColor(_backgroundColor);
 		rect.setOutlineColor(sf::Color(15, 15, 15, 255));
