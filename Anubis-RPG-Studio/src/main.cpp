@@ -127,7 +127,6 @@ int main() {
     //converter(L"C:\\Users\\tBane\\Desktop\\roofs\\0_mask.png", L"C:\\Users\\tBane\\Desktop\\roofs");
     //if (checkCharactersSets() != 0)
     //    exit(0);
-
     sf::ContextSettings settings;
     settings.depthBits = 32;
     settings.stencilBits = 8;
