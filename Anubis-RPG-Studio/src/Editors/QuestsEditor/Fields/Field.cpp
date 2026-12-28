@@ -5,7 +5,6 @@
 namespace QuestsEditor {
 	
 	Field::Field() : Element() {
-		_backgroundColor = sf::Color(63, 63, 63, 255);
 
 		static int id = 0;
 
@@ -19,10 +18,6 @@ namespace QuestsEditor {
 
 	}
 
-	void Field::setBackgroundColor(sf::Color color) {
-		_backgroundColor = color;
-	}
-
 	sf::IntRect Field::getRect() {
 		return _rect;
 	}
@@ -33,7 +28,7 @@ namespace QuestsEditor {
 
 	void Field::setPosition(sf::Vector2i position) {
 		_rect.position = position;
-		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (_rect.size.y - basicFont.getLineSpacing(17u)) / 2)));
+		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (48 - basicFont.getLineSpacing(17u)) / 2)));
 	}
 
 	void Field::setName(std::wstring name) {
@@ -56,7 +51,7 @@ namespace QuestsEditor {
 		int border = 1;
 		sf::RectangleShape rect(sf::Vector2f(sf::Vector2i(_rect.size.x - 2*border, 48 - 2*border)));
 		rect.setPosition(sf::Vector2f(_rect.position + sf::Vector2i(border, border)));
-		rect.setFillColor(_backgroundColor);
+		rect.setFillColor(sf::Color(55, 55, 55, 255));
 		rect.setOutlineColor(sf::Color(15, 15, 15, 255));
 		rect.setOutlineThickness(border);
 		Anubis::render_window->draw(rect);

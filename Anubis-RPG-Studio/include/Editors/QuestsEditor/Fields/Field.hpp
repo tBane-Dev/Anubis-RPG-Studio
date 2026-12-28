@@ -8,13 +8,11 @@ namespace QuestsEditor {
 	public:
 
 		sf::IntRect _rect;
-		sf::Color _backgroundColor;
 		std::unique_ptr<sf::Text> _name;
 
 		Field();
 		~Field();
 
-		void setBackgroundColor(sf::Color color);
 		sf::IntRect getRect();
 		void setSize(sf::Vector2i size);
 		virtual void setPosition(sf::Vector2i position);

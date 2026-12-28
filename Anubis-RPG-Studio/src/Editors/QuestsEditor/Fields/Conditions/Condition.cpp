@@ -27,7 +27,7 @@ namespace QuestsEditor {
 	void Condition::draw() {
 		sf::RectangleShape rect(sf::Vector2f(sf::Vector2i(_rect.size)));
 		rect.setPosition(sf::Vector2f(_rect.position));
-		rect.setFillColor(sf::Color(55, 55, 55, 255));
+		rect.setFillColor(sf::Color(39, 39, 39, 255));
 		Anubis::render_window->draw(rect);
 
 		Anubis::render_window->draw(*_name);

@@ -1,0 +1,48 @@
+﻿#include "Editors/QuestsEditor/Fields/Conditions/HasItems.hpp"
+#include "Theme.hpp"
+#include "RenderWindow.hpp"
+
+namespace QuestsEditor {
+	
+	HasItems::HasItems() : Condition() {
+		setName(L"Player has Items");
+
+		_item = std::make_shared<Controls::TextInput>(sf::Vector2i(192, 32), L"name", 9, 17u);
+		_count = std::make_shared<Controls::NumberInput>(sf::Vector2i(80, 32), L"count", 4, 17u);
+	}
+
+	HasItems::~HasItems() {
+
+	}
+
+	void HasItems::setPosition(sf::Vector2i position) {
+		Condition::setPosition(position);
+		_item->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 80 - 8 - 192 - 8, (_rect.size.y - _item->getSize().y)/2));
+		_count->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 80 - 8, (_rect.size.y - _count->getSize().y) / 2));
+	}
+
+	void HasItems::cursorHover() {
+		_item->cursorHover();
+		_count->cursorHover();
+	}
+
+	void HasItems::handleEvent(const sf::Event& event) {
+		_item->handleEvent(event);
+		_count->handleEvent(event);
+
+	}
+
+	void HasItems::update() {
+		_item->update();
+		_count->update();
+
+	}
+
+	void HasItems::draw() {
+	
+		Condition::draw();
+
+		_item->draw();
+		_count->draw();
+	}
+}

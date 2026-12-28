@@ -25,7 +25,7 @@ namespace QuestsEditor {
 		Field::setPosition(position);
 
 		for (int i = 0; i < _conditions.size(); i += 1) {
-			_conditions[i]->setPosition(_rect.position + sf::Vector2i(0, i * 48));
+			_conditions[i]->setPosition(_rect.position + sf::Vector2i(0, (i+1) * 48));
 		}
 	}
 
