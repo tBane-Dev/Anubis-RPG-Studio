@@ -8,6 +8,7 @@
 #include "Editors/QuestsEditor/Fields/Conditions/Condition.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/IsOnPosition.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasItems.hpp"
+#include "Editors/QuestsEditor/Fields/Conditions/HasLessItems.hpp"
 
 namespace QuestsEditor {
 	
@@ -66,6 +67,10 @@ namespace QuestsEditor {
 				std::shared_ptr<QuestsEditor::Condition> c2 = std::make_shared<HasItems>();
 				c2->setSize(size);
 				field->addCondition(c2);
+
+				std::shared_ptr<QuestsEditor::Condition> c3 = std::make_shared<HasLessItems>();
+				c3->setSize(size);
+				field->addCondition(c3);
 
 				position += sf::Vector2i(0, field->getRect().size.y);
 				_fields.push_back(field);

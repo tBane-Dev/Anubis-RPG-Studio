@@ -1,0 +1,49 @@
+﻿#include "Editors/QuestsEditor/Fields/Conditions/HasLessItems.hpp"
+#include "Theme.hpp"
+#include "RenderWindow.hpp"
+
+namespace QuestsEditor {
+	
+	HasLessItems::HasLessItems() : Condition() {
+		setName(L"Player has less");
+
+		_item = std::make_shared<Controls::TextInput>(sf::Vector2i(192, 32), L"item name", 9, 17u);
+		_count = std::make_shared<Controls::NumberInput>(sf::Vector2i(80, 32), L"count", 4, 17u);
+	}
+
+	HasLessItems::~HasLessItems() {
+
+	}
+
+	void HasLessItems::setPosition(sf::Vector2i position) {
+		Condition::setPosition(position);
+
+		_item->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 80 - 8 - 192 - 8, (_rect.size.y - _item->getSize().y) / 2));
+		_count->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 80 - 8, (_rect.size.y - _count->getSize().y) / 2));
+	}
+
+	void HasLessItems::cursorHover() {
+		_item->cursorHover();
+		_count->cursorHover();
+	}
+
+	void HasLessItems::handleEvent(const sf::Event& event) {
+		_item->handleEvent(event);
+		_count->handleEvent(event);
+
+	}
+
+	void HasLessItems::update() {
+		_item->update();
+		_count->update();
+
+	}
+
+	void HasLessItems::draw() {
+	
+		Condition::draw();
+
+		_item->draw();
+		_count->draw();
+	}
+}
