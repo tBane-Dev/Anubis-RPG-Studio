@@ -1,6 +1,8 @@
 ﻿#include "Editors/QuestsEditor/Fields/Option.hpp"
-#include "Editors/QuestsEditor/Fields/Conditions/IsOnPosition.hpp"
+#include "Editors/QuestsEditor/Editor.hpp"
+#include "Editors/QuestsEditor/EditStepPanel.hpp"
 #include "Theme.hpp"
+#include "Cursor.hpp"
 #include "RenderWindow.hpp"
 
 namespace QuestsEditor {
@@ -8,11 +10,44 @@ namespace QuestsEditor {
 	Option::Option() : Field() {
 		
 		setName(L"Option");
+		_checkbox = std::make_shared<Controls::Checkbox>(Anubis::textures_manager->getTexture(L"assets\\tex\\collapse.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\collapse_hover.png"));
+		_checkbox->addValue(Anubis::textures_manager->getTexture(L"assets\\tex\\expand.png"), Anubis::textures_manager->getTexture(L"assets\\tex\\expand_hover.png"));
+		_checkbox->setValue(0);
+		_checkbox->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 48, 8));
 		_conditions.clear();
+
+		_checkbox->_onclick_func = [this]() { // update fields and scrollbar
+
+			QuestsEditor::editor->_edit_step_panel->_scrollbar->setMax(QuestsEditor::editor->_edit_step_panel->getAllFieldsRect().y - QuestsEditor::editor->_edit_step_panel->_fieldsRect.size.y);
+			QuestsEditor::editor->_edit_step_panel->_scrollbar->setValue(std::clamp(QuestsEditor::editor->_edit_step_panel->_scrollbar->_value, 0, QuestsEditor::editor->_edit_step_panel->_scrollbar->_max_value));
+
+			sf::Vector2i position = QuestsEditor::editor->_edit_step_panel->_fieldsRect.position;
+
+			for (auto& field : QuestsEditor::editor->_edit_step_panel->_fields) {
+				field->setPosition(position - sf::Vector2i(0, QuestsEditor::editor->_edit_step_panel->_scrollbar->getValue()));
+				position += sf::Vector2i(0, field->getRect().size.y);
+			}
+		};
 	}
 
 	Option::~Option() {
 
+	}
+
+	sf::IntRect Option::getRect() {
+
+
+		sf::IntRect rect;
+		rect.position = _rect.position;
+
+		if (_checkbox->_value == 0) {
+			rect.size = _rect.size;
+		}
+		else {
+			rect.size = sf::Vector2i(_rect.size.x, 48);
+		}
+
+		return rect;
 	}
 
 	void Option::addCondition(std::shared_ptr<Condition> condition) {
@@ -24,6 +59,8 @@ namespace QuestsEditor {
 	void Option::setPosition(sf::Vector2i position) {
 		Field::setPosition(position);
 
+		_checkbox->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 48, 8));
+
 		for (int i = 0; i < _conditions.size(); i += 1) {
 			_conditions[i]->setPosition(_rect.position + sf::Vector2i(0, (i+1) * 48));
 		}
@@ -32,21 +69,37 @@ namespace QuestsEditor {
 	void Option::cursorHover() {
 		Field::cursorHover();
 
-		for (auto& condition : _conditions) {
-			condition->cursorHover();
+		if(!_conditions.empty())
+			_checkbox->cursorHover();
+
+		if (_checkbox->_value == 0) {
+			if (getRect().contains(Cursors::cursor->_position)) {
+				for (auto& condition : _conditions) {
+					condition->cursorHover();
+				}
+			}
 		}
+		
 	}
 
 	void Option::handleEvent(const sf::Event& event) {
 		Field::handleEvent(event);
+		
+		if (!_conditions.empty())
+			_checkbox->handleEvent(event);
 
-		for (auto& condition : _conditions) {
-			condition->handleEvent(event);
+		if (_checkbox->_value == 0) {
+			for (auto& condition : _conditions) {
+				condition->handleEvent(event);
+			}
 		}
+
 	}
 
 	void Option::update() {
 		Field::update();
+
+		_checkbox->update();
 
 		for (auto& condition : _conditions) {
 			condition->update();
@@ -56,8 +109,13 @@ namespace QuestsEditor {
 	void Option::draw() {
 		Field::draw();
 
-		for (auto& condition : _conditions) {
-			condition->draw();
+		if (!_conditions.empty())
+			_checkbox->draw();
+
+		if (_checkbox->_value == 0) {
+			for (auto& condition : _conditions) {
+				condition->draw();
+			}
 		}
 
 		int border = 1;

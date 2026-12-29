@@ -1,6 +1,7 @@
 ﻿#include "Editors/QuestsEditor/EditStepPanel.hpp"
 #include "Editors/QuestsEditor/Editor.hpp"
 #include "Theme.hpp"
+#include "Cursor.hpp"
 #include "RenderWindow.hpp"
 #include "DebugLog.hpp"
 #include "Editors/QuestsEditor/Fields/StepName.hpp"
@@ -9,6 +10,7 @@
 #include "Editors/QuestsEditor/Fields/Conditions/IsOnPosition.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasExperience.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasLessExperience.hpp"
+#include "Editors/QuestsEditor/Fields/Conditions/HasMoreExperience.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasItems.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasLessItems.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasMoreItems.hpp"
@@ -57,6 +59,7 @@ namespace QuestsEditor {
 				continue;
 			}
 
+			// TO-DO - to remove
 			if (i == 1) {
 				std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
 				field->setSize(size);
@@ -87,12 +90,17 @@ namespace QuestsEditor {
 				c6->setSize(size);
 				field->addCondition(c6);
 
+				std::shared_ptr<QuestsEditor::Condition> c7 = std::make_shared<HasMoreExperience>();
+				c7->setSize(size);
+				field->addCondition(c7);
+
 				position += sf::Vector2i(0, field->getRect().size.y);
 				_fields.push_back(field);
 				
 				continue;
 			}
 
+			// TO-DO - to remove
 			if (i == 2) {
 				std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
 				field->setSize(size);
@@ -109,6 +117,7 @@ namespace QuestsEditor {
 				continue;
 			}
 
+			// TO-DO - to remove
 			if (i == 3) {
 				std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
 				field->setSize(size);
@@ -124,7 +133,90 @@ namespace QuestsEditor {
 
 				continue;
 			}
+			
+			// TO-DO - to remove
+			if (i == 4) {
+				std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
+				field->setSize(size);
+				field->setName(L"Option #" + std::to_wstring(i));
+				field->setPosition(position);
 
+				std::shared_ptr<QuestsEditor::Condition> c1 = std::make_shared<IsOnPosition>();
+				c1->setSize(size);
+				field->addCondition(c1);
+
+				std::shared_ptr<QuestsEditor::Condition> c2 = std::make_shared<HasItems>();
+				c2->setSize(size);
+				field->addCondition(c2);
+
+				std::shared_ptr<QuestsEditor::Condition> c3 = std::make_shared<HasLessItems>();
+				c3->setSize(size);
+				field->addCondition(c3);
+
+				std::shared_ptr<QuestsEditor::Condition> c4 = std::make_shared<HasMoreItems>();
+				c4->setSize(size);
+				field->addCondition(c4);
+
+				std::shared_ptr<QuestsEditor::Condition> c5 = std::make_shared<HasExperience>();
+				c5->setSize(size);
+				field->addCondition(c5);
+
+				std::shared_ptr<QuestsEditor::Condition> c6 = std::make_shared<HasLessExperience>();
+				c6->setSize(size);
+				field->addCondition(c6);
+
+				std::shared_ptr<QuestsEditor::Condition> c7 = std::make_shared<HasMoreExperience>();
+				c7->setSize(size);
+				field->addCondition(c7);
+
+				position += sf::Vector2i(0, field->getRect().size.y);
+				_fields.push_back(field);
+
+				continue;
+			}
+
+			// TO-DO - to remove
+			if (i == 5) {
+				std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
+				field->setSize(size);
+				field->setName(L"Option #" + std::to_wstring(i));
+				field->setPosition(position);
+
+				std::shared_ptr<QuestsEditor::Condition> c1 = std::make_shared<IsOnPosition>();
+				c1->setSize(size);
+				field->addCondition(c1);
+
+				std::shared_ptr<QuestsEditor::Condition> c2 = std::make_shared<HasItems>();
+				c2->setSize(size);
+				field->addCondition(c2);
+
+				std::shared_ptr<QuestsEditor::Condition> c3 = std::make_shared<HasLessItems>();
+				c3->setSize(size);
+				field->addCondition(c3);
+
+				std::shared_ptr<QuestsEditor::Condition> c4 = std::make_shared<HasMoreItems>();
+				c4->setSize(size);
+				field->addCondition(c4);
+
+				std::shared_ptr<QuestsEditor::Condition> c5 = std::make_shared<HasExperience>();
+				c5->setSize(size);
+				field->addCondition(c5);
+
+				std::shared_ptr<QuestsEditor::Condition> c6 = std::make_shared<HasLessExperience>();
+				c6->setSize(size);
+				field->addCondition(c6);
+
+				std::shared_ptr<QuestsEditor::Condition> c7 = std::make_shared<HasMoreExperience>();
+				c7->setSize(size);
+				field->addCondition(c7);
+
+				position += sf::Vector2i(0, field->getRect().size.y);
+				_fields.push_back(field);
+
+				continue;
+			}
+
+			// TO-DO - to remove
 			std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
 			field->setSize(size);
 			field->setName(L"Option #" + std::to_wstring(i));
@@ -133,7 +225,7 @@ namespace QuestsEditor {
 			position += sf::Vector2i(0, field->getRect().size.y);
 			_fields.push_back(field);
 
-			continue;
+			return;
 		}
 	}
 
@@ -172,8 +264,10 @@ namespace QuestsEditor {
 		Components::Panel::cursorHover();
 		_scrollbar->cursorHover();
 
-		for (auto& field : _fields) {
-			field->cursorHover();
+		if (_fieldsRect.contains(Cursors::cursor->_position)) {
+			for (auto& field : _fields) {
+				field->cursorHover();
+			}
 		}
 	}
 
@@ -181,8 +275,10 @@ namespace QuestsEditor {
 		Components::Panel::handleEvent(event);
 		_scrollbar->handleEvent(event);
 
-		for (auto& field : _fields) {
-			field->handleEvent(event);
+		if (_fieldsRect.contains(Cursors::cursor->_position)) {
+			for (auto& field : _fields) {
+				field->handleEvent(event);
+			}
 		}
 
 	}

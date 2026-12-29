@@ -135,7 +135,6 @@ namespace Anubis {
         texturePaths.push_back(L"assets\\tex\\windows\\cancel_press.png");
 
         // file dialog
-
         texturePaths.push_back(L"assets\\tex\\windows\\file_dialog\\back.png");
         texturePaths.push_back(L"assets\\tex\\windows\\file_dialog\\back_hover.png");
         texturePaths.push_back(L"assets\\tex\\windows\\file_dialog\\back_press.png");
@@ -292,6 +291,12 @@ namespace Anubis {
         texturePaths.push_back(L"assets\\tex\\palette\\slots\\selected_240_press.png");
 
         texturePaths.push_back(L"assets\\tex\\palette\\none.png");
+
+        // quest editor
+        texturePaths.push_back(L"assets\\tex\\expand.png");
+        texturePaths.push_back(L"assets\\tex\\expand_hover.png");
+        texturePaths.push_back(L"assets\\tex\\collapse.png");
+        texturePaths.push_back(L"assets\\tex\\collapse_hover.png");
 
         // preview panel
         texturePaths.push_back(L"assets\\tex\\editors_ui\\first.png");

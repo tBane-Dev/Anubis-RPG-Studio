@@ -13,7 +13,7 @@ namespace QuestsEditor {
 		Field();
 		~Field();
 
-		sf::IntRect getRect();
+		virtual sf::IntRect getRect();
 		void setSize(sf::Vector2i size);
 		virtual void setPosition(sf::Vector2i position);
 		void setName(std::wstring name);
