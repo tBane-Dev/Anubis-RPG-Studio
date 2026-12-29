@@ -9,7 +9,7 @@
 #include "Editors/QuestsEditor/Fields/Conditions/IsOnPosition.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasItems.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasLessItems.hpp"
-
+#include "Editors/QuestsEditor/Fields/Conditions/HasMoreItems.hpp"
 namespace QuestsEditor {
 	
 	EditStepPanel::EditStepPanel(sf::Vector2i margin) : Panel(sf::Vector2i(520, 900 - 192), sf::Vector2i(1332 + margin.x, QuestsEditor::editor->_main_menu->getSize().y + margin.y + 192)) {
@@ -71,6 +71,10 @@ namespace QuestsEditor {
 				std::shared_ptr<QuestsEditor::Condition> c3 = std::make_shared<HasLessItems>();
 				c3->setSize(size);
 				field->addCondition(c3);
+
+				std::shared_ptr<QuestsEditor::Condition> c4 = std::make_shared<HasMoreItems>();
+				c4->setSize(size);
+				field->addCondition(c4);
 
 				position += sf::Vector2i(0, field->getRect().size.y);
 				_fields.push_back(field);

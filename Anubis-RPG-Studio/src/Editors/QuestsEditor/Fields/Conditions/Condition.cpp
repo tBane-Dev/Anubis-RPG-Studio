@@ -12,6 +12,12 @@ namespace QuestsEditor {
 
 	}
 
+	void Condition::setPosition(sf::Vector2i position) {
+		_rect.position = position;
+		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8 + padding, (48 - basicFont.getLineSpacing(17u)) / 2)));
+	}
+
+
 	void Condition::cursorHover() {
 	
 	}

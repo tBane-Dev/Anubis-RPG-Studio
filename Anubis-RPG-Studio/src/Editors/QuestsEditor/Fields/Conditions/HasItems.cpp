@@ -5,7 +5,7 @@
 namespace QuestsEditor {
 	
 	HasItems::HasItems() : Condition() {
-		setName(L"Player has Items");
+		setName(L"Player has items");
 
 		_item = std::make_shared<Controls::TextInput>(sf::Vector2i(192, 32), L"item name", 9, 17u);
 		_count = std::make_shared<Controls::NumberInput>(sf::Vector2i(80, 32), L"count", 4, 17u);

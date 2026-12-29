@@ -8,8 +8,12 @@ namespace QuestsEditor {
 	class Condition : public Field {
 	public:
 
+		const static int padding = 8;
+
 		Condition();
 		~Condition();
+
+		virtual void setPosition(sf::Vector2i position);
 
 		virtual void cursorHover();
 		virtual void handleEvent(const sf::Event& event);
