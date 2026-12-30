@@ -216,7 +216,7 @@ namespace QuestsEditor {
 				continue;
 			}
 
-			// TO-DO - to remove
+			// TO-DO - to removecro
 			std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
 			field->setSize(size);
 			field->setName(L"Option #" + std::to_wstring(i));
