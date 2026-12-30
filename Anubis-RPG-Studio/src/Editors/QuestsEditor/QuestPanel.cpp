@@ -36,6 +36,42 @@ namespace QuestsEditor {
 		_textID->setFillColor(basic_text_color);
 	}
 
+	void QuestStep::updateStatsAndRect() {
+		_texts.clear();
+		_values.clear();
+
+		int textSize = 10;
+		int padding = 8;
+		int topPadding = padding + 4;
+		int lineHeight = 14;
+
+		for (auto& field : _fields) {
+			std::shared_ptr<sf::Text> text = std::make_shared<sf::Text>(basicFont, field->_name->getString(), textSize);
+			_texts.push_back(text);
+			text->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(padding, topPadding + lineHeight * _texts.size())));
+
+			std::shared_ptr<sf::Text> value = std::make_shared<sf::Text>(basicFont, field->getValue(), textSize);
+			_values.push_back(value);
+
+			value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPadding + lineHeight * _values.size())));
+
+
+			std::shared_ptr<Option> option = std::dynamic_pointer_cast<Option>(field);
+			if (option) {
+				for (auto& condition : option->_conditions) {
+					std::shared_ptr<sf::Text> text = std::make_shared<sf::Text>(basicFont, condition->_name->getString(), textSize);
+					_texts.push_back(text);
+					text->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(2 * padding, topPadding + lineHeight * _texts.size())));
+
+					std::shared_ptr<sf::Text> value = std::make_shared<sf::Text>(basicFont, condition->getValue(), textSize);
+					_values.push_back(value);
+					value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPadding + lineHeight * _values.size())));
+				}
+			}
+		}
+
+		_rect.size.y = 20 + lineHeight * _texts.size() + topPadding + padding; // 20 for ID_text
+	}
 
 	void QuestStep::cursorHover() {
 		if (_rect.contains(Cursors::cursor->_position)) {
@@ -74,48 +110,12 @@ namespace QuestsEditor {
 			}
 		}
 	}
-	
+
 	void QuestStep::update() {
 		if (_isDragging) {
 			setPosition(Cursors::cursor->_position - _offset);
+			updateStatsAndRect();
 		}
-
-
-		_texts.clear();
-		_values.clear();
-
-		int textSize = 10;
-		int padding = 8;
-		int topPdding = padding + 4;
-		int lineHeight = 14;
-
-		for (auto& field : _fields) {
-			std::shared_ptr<sf::Text> text = std::make_shared<sf::Text>(basicFont, field->_name->getString(), textSize);
-			_texts.push_back(text);
-			text->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(padding, topPdding + lineHeight * _texts.size())));
-
-			std::shared_ptr<sf::Text> value = std::make_shared<sf::Text>(basicFont, field->getValue(), textSize);
-			_values.push_back(value);
-			
-			value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPdding + lineHeight * _values.size())));
-
-
-			std::shared_ptr<Option> option = std::dynamic_pointer_cast<Option>(field);
-			if (option) {
-				for (auto& condition : option->_conditions) {
-					std::shared_ptr<sf::Text> text = std::make_shared<sf::Text>(basicFont, condition->_name->getString(), textSize);
-					_texts.push_back(text);
-					text->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(2 * padding, topPdding + lineHeight * _texts.size())));
-
-					std::shared_ptr<sf::Text> value = std::make_shared<sf::Text>(basicFont, condition->getValue(), textSize);
-					_values.push_back(value);
-					value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPdding + lineHeight * _values.size())));
-				}
-			}
-		}
-
-		_rect.size.y = 20 + lineHeight * _texts.size() + topPdding + padding; // 20 for ID_text
-
 	}
 
 

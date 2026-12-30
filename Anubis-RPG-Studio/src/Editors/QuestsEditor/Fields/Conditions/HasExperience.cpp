@@ -1,4 +1,6 @@
 ﻿#include "Editors/QuestsEditor/Fields/Conditions/HasExperience.hpp"
+#include "Editors/QuestsEditor/Editor.hpp"
+#include "Editors/QuestsEditor/QuestPanel.hpp"
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 
@@ -8,6 +10,9 @@ namespace QuestsEditor {
 		setName(L"Player has experience");
 
 		_count = std::make_shared<Controls::NumberInput>(sf::Vector2i(160, 32), L"count", 4, 17u);
+		_count->_onEditedFunction = [this]() {
+			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			};
 	}
 
 	HasExperience::~HasExperience() {

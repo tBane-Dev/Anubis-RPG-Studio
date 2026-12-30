@@ -222,6 +222,7 @@ namespace QuestsEditor {
 
 			}
 
+			quest_step->updateStatsAndRect();
 			QuestsEditor::editor->_edit_step_panel->createScrollbar();
 		};
 

@@ -1,4 +1,6 @@
 ﻿#include "Editors/QuestsEditor/Fields/Conditions/IsOnPosition.hpp"
+#include "Editors/QuestsEditor/Editor.hpp"
+#include "Editors/QuestsEditor/QuestPanel.hpp"
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 
@@ -10,6 +12,18 @@ namespace QuestsEditor {
 		_x = std::make_shared<Controls::NumberInput>(sf::Vector2i(80, 32), L"x", 9, 17u);
 		_z = std::make_shared<Controls::NumberInput>(sf::Vector2i(80, 32), L"z", 9, 17u);
 		_r = std::make_shared<Controls::NumberInput>(sf::Vector2i(80, 32), L"radius", 9, 17u);
+
+		_x->_onEditedFunction = [this]() {
+			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			};
+
+		_z->_onEditedFunction = [this]() {
+			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			};
+
+		_r->_onEditedFunction = [this]() {
+			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			};
 	}
 
 	IsOnPosition::~IsOnPosition() {

@@ -1,4 +1,6 @@
 ﻿#include "Editors/QuestsEditor/Fields/StepName.hpp"
+#include "Editors/QuestsEditor/Editor.hpp"
+#include "Editors/QuestsEditor/QuestPanel.hpp"
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 
@@ -10,6 +12,10 @@ namespace QuestsEditor {
 
 		_input = std::make_shared<Controls::TextInput>(sf::Vector2i(320, 32), L"type here ..", 24, 17u);
 		_input->setPosition(_rect.position + sf::Vector2i(_rect.size.x - _input->getSize().x - 8, _rect.size.y / 2 - _input->getSize().y / 2));
+
+		_input->_onEditedFunction = [this]() {
+			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			};
 	}
 
 	StepName::~StepName() {

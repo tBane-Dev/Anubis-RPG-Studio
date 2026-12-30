@@ -23,6 +23,7 @@ namespace QuestsEditor {
 
 		void setPosition(sf::Vector2i position);
 		void setID(int id);
+		void updateStatsAndRect();
 
 		void cursorHover();
 		void handleEvent(const sf::Event& event);
