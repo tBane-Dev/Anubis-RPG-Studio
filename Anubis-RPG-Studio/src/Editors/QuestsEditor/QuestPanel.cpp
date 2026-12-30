@@ -1,5 +1,6 @@
 ﻿#include "Editors/QuestsEditor/QuestPanel.hpp"
 #include "Editors/QuestsEditor/Editor.hpp"
+#include "Editors/QuestsEditor/Fields/Option.hpp"
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
 #include "ShadersManager.hpp"
@@ -8,7 +9,7 @@
 namespace QuestsEditor {
 
 	QuestStep::QuestStep(int id) {
-		_rect = sf::IntRect(sf::Vector2i(0, 0), sf::Vector2i(192, 256));
+		_rect = sf::IntRect(sf::Vector2i(0, 0), sf::Vector2i(256, 256));
 		
 		_isSelected = false;
 
@@ -25,13 +26,13 @@ namespace QuestsEditor {
 	void QuestStep::setPosition(sf::Vector2i position) {
 		_rect.position = position;
 
-		_textID->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(4, 4)));
+		_textID->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, 4)));
 	}
 
 	void QuestStep::setID(int id) {
 		_id = id;
 
-		_textID = std::make_unique<sf::Text>(basicFont, std::to_wstring(_id), 17u);
+		_textID = std::make_unique<sf::Text>(basicFont, L"ID: " + std::to_wstring(_id), 17u);
 		_textID->setFillColor(basic_text_color);
 	}
 
@@ -47,7 +48,7 @@ namespace QuestsEditor {
 		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Left && !_rect.contains(Cursors::cursor->_position)) {
 			
 			if (QuestsEditor::editor->_quest_panel->_selected.get() == this) {
-				QuestsEditor::editor->_quest_panel->_selected = nullptr;
+				QuestsEditor::editor->_quest_panel->unselect();
 			}
 			_isSelected = false;
 			return;
@@ -78,7 +79,45 @@ namespace QuestsEditor {
 		if (_isDragging) {
 			setPosition(Cursors::cursor->_position - _offset);
 		}
+
+
+		_texts.clear();
+		_values.clear();
+
+		int textSize = 10;
+		int padding = 8;
+		int topPdding = padding + 4;
+		int lineHeight = 14;
+
+		for (auto& field : _fields) {
+			std::shared_ptr<sf::Text> text = std::make_shared<sf::Text>(basicFont, field->_name->getString(), textSize);
+			_texts.push_back(text);
+			text->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(padding, topPdding + lineHeight * _texts.size())));
+
+			std::shared_ptr<sf::Text> value = std::make_shared<sf::Text>(basicFont, field->getValue(), textSize);
+			_values.push_back(value);
+			
+			value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPdding + lineHeight * _values.size())));
+
+
+			std::shared_ptr<Option> option = std::dynamic_pointer_cast<Option>(field);
+			if (option) {
+				for (auto& condition : option->_conditions) {
+					std::shared_ptr<sf::Text> text = std::make_shared<sf::Text>(basicFont, condition->_name->getString(), textSize);
+					_texts.push_back(text);
+					text->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(2 * padding, topPdding + lineHeight * _texts.size())));
+
+					std::shared_ptr<sf::Text> value = std::make_shared<sf::Text>(basicFont, condition->getValue(), textSize);
+					_values.push_back(value);
+					value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPdding + lineHeight * _values.size())));
+				}
+			}
+		}
+
+		_rect.size.y = 20 + lineHeight * _texts.size() + topPdding + padding; // 20 for ID_text
+
 	}
+
 
 	void QuestStep::draw() {
 
@@ -102,6 +141,14 @@ namespace QuestsEditor {
 
 		// stats
 		Anubis::render_window->draw(*_textID);
+
+		for (auto& text : _texts) {
+			Anubis::render_window->draw(*text);
+		}
+
+		for (auto& value : _values) {
+			Anubis::render_window->draw(*value);
+		}
 	}
 
 	QuestPanel::QuestPanel(sf::Vector2i margin) : Components::Panel(
@@ -123,13 +170,22 @@ namespace QuestsEditor {
 		if (_selected) {
 			_selected->_isSelected = false;
 		}
+
+		_selected = nullptr;
+		QuestsEditor::editor->_edit_step_panel->_step = _selected;
+		QuestsEditor::editor->_edit_step_panel->createScrollbar();
+
 	}
 
 	void QuestPanel::select(std::shared_ptr<QuestStep> step) {
-		if (step) {
-			step->_isSelected = true;
-			_selected = step;
-		}
+
+		if (!step)
+			return;
+
+		step->_isSelected = true;
+		_selected = step;
+		QuestsEditor::editor->_edit_step_panel->_step = _selected;
+		QuestsEditor::editor->_edit_step_panel->createScrollbar();
 	}
 
 	void QuestPanel::updateStepsID() {

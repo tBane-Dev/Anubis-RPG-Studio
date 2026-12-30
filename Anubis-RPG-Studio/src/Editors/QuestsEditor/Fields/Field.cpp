@@ -26,13 +26,17 @@ namespace QuestsEditor {
 		_rect.size = size;
 	}
 
+	void Field::setName(std::wstring name) {
+		_name->setString(name);
+	}
+
 	void Field::setPosition(sf::Vector2i position) {
 		_rect.position = position;
 		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8, (48 - basicFont.getLineSpacing(17u)) / 2)));
 	}
 
-	void Field::setName(std::wstring name) {
-		_name->setString(name);
+	std::wstring Field::getValue() {
+		return L"";
 	}
 
 	void Field::cursorHover() {

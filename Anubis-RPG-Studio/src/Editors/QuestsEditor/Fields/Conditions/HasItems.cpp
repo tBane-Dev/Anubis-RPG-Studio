@@ -21,6 +21,12 @@ namespace QuestsEditor {
 		_count->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 80 - 8, (_rect.size.y - _count->getSize().y) / 2));
 	}
 
+	std::wstring HasItems::getValue() {
+		std::wstring itemName = _item->getText();
+		if (itemName.empty()) itemName = L"item";
+		return itemName + L" = " + std::to_wstring(_count->getNumber());
+	}
+
 	void HasItems::cursorHover() {
 		_item->cursorHover();
 		_count->cursorHover();

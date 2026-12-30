@@ -19,6 +19,10 @@ namespace QuestsEditor {
 		_count->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 160 - 8, (_rect.size.y - _count->getSize().y) / 2));
 	}
 
+	std::wstring HasMoreExperience::getValue() {
+		return std::to_wstring(_count->getNumber());
+	}
+
 	void HasMoreExperience::cursorHover() {
 		_count->cursorHover();
 	}

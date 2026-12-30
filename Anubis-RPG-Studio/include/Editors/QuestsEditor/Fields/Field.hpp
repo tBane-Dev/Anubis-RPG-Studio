@@ -15,8 +15,9 @@ namespace QuestsEditor {
 
 		virtual sf::IntRect getRect();
 		void setSize(sf::Vector2i size);
-		virtual void setPosition(sf::Vector2i position);
 		void setName(std::wstring name);
+		virtual void setPosition(sf::Vector2i position);
+		virtual std::wstring getValue();
 
 		virtual void cursorHover();
 		virtual void handleEvent(const sf::Event& event);

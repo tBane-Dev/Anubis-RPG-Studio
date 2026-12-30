@@ -23,7 +23,7 @@ namespace QuestsEditor {
 
 			sf::Vector2i position = QuestsEditor::editor->_edit_step_panel->_fieldsRect.position;
 
-			for (auto& field : QuestsEditor::editor->_edit_step_panel->_fields) {
+			for (auto& field : QuestsEditor::editor->_edit_step_panel->_step->_fields) {
 				field->setPosition(position - sf::Vector2i(0, QuestsEditor::editor->_edit_step_panel->_scrollbar->getValue()));
 				position += sf::Vector2i(0, field->getRect().size.y);
 			}
@@ -118,9 +118,10 @@ namespace QuestsEditor {
 			}
 		}
 
+		
 		int border = 1;
-		sf::RectangleShape rect(sf::Vector2f(sf::Vector2i(_rect.size.x - 2 * border, _rect.size.y - 2 * border)));
-		rect.setPosition(sf::Vector2f(_rect.position + sf::Vector2i(border, border)));
+		sf::RectangleShape rect(sf::Vector2f(sf::Vector2i(getRect().size.x - 2 * border, getRect().size.y - 2 * border)));
+		rect.setPosition(sf::Vector2f(getRect().position + sf::Vector2i(border, border)));
 		rect.setFillColor(sf::Color::Transparent);
 		rect.setOutlineColor(sf::Color(15, 15, 15, 255));
 		rect.setOutlineThickness(border);

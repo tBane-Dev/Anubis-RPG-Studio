@@ -21,6 +21,12 @@ namespace QuestsEditor {
 		_input->setPosition(_rect.position + sf::Vector2i(_rect.size.x - _input->getSize().x - 8, _rect.size.y / 2 - _input->getSize().y / 2));
 	}
 
+	std::wstring StepName::getValue() {
+		std::wstring text = _input->getText();
+		if (text.empty()) text = L"without name";
+		return text;
+	}
+
 	void StepName::cursorHover() {
 		Field::cursorHover();
 		_input->cursorHover();

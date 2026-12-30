@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include "GUIManager.hpp"
 #include "Components/Panel.hpp"
+#include "Editors/QuestsEditor/Fields/Field.hpp"
 
 namespace QuestsEditor {
 
@@ -10,6 +11,9 @@ namespace QuestsEditor {
 		bool _isSelected = false;
 		bool _isDragging = false;
 		sf::Vector2i _offset;
+		std::vector<std::shared_ptr<Field>> _fields;
+		std::vector<std::shared_ptr<sf::Text>> _texts;
+		std::vector<std::shared_ptr<sf::Text>> _values;
 
 		int _id = -1;
 		std::unique_ptr<sf::Text> _textID;

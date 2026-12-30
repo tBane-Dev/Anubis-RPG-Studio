@@ -23,6 +23,10 @@ namespace QuestsEditor {
 		_r->setPosition(_rect.position + sf::Vector2i(_rect.size.x - 80 - 8, (_rect.size.y - _r->getSize().y) / 2));
 	}
 
+	std::wstring IsOnPosition::getValue() {
+		return L"x=" + std::to_wstring(_x->getNumber()) + L" z=" + std::to_wstring(_z->getNumber()) + L" r=" + std::to_wstring(_r->getNumber());
+	}
+
 	void IsOnPosition::cursorHover() {
 		_x->cursorHover();
 		_z->cursorHover();

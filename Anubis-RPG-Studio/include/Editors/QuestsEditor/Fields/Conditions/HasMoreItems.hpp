@@ -17,6 +17,7 @@ namespace QuestsEditor {
 		~HasMoreItems();
 
 		virtual void setPosition(sf::Vector2i position);
+		virtual std::wstring getValue();
 
 		virtual void cursorHover();
 		virtual void handleEvent(const sf::Event& event);

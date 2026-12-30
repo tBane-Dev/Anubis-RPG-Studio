@@ -17,6 +17,9 @@ namespace QuestsEditor {
 		_name->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(8 + padding, (48 - basicFont.getLineSpacing(17u)) / 2)));
 	}
 
+	std::wstring Condition::getValue() {
+		return L"";
+	}
 
 	void Condition::cursorHover() {
 	
