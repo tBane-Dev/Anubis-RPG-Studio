@@ -206,8 +206,10 @@ namespace QuestsEditor {
 	void QuestPanel::cursorHover() {
 		Components::Panel::cursorHover();
 
-		for (auto& step : _steps) {
-			step->cursorHover();
+		if (Anubis::GUI_manager->Element_pressed == nullptr) {
+			for (auto& step : _steps) {
+				step->cursorHover();
+			}
 		}
 	}
 
