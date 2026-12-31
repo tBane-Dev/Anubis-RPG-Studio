@@ -26,8 +26,9 @@ namespace QuestsEditor {
 			
 		int m = 16;									// margin
 		int mt = basicFont.getLineSpacing(20) + 8;	// margin top
-		_fieldsRect.size = getSize() - sf::Vector2i(2 * m, 2 * m + mt);
-		_fieldsRect.position = getPosition() + sf::Vector2i(m, m + mt);
+		_fieldsRect = std::make_shared<sf::IntRect>();
+		_fieldsRect->size = getSize() - sf::Vector2i(2 * m, 2 * m + mt);
+		_fieldsRect->position = getPosition() + sf::Vector2i(m, m + mt);
 
 		_step = nullptr;
 
@@ -42,7 +43,7 @@ namespace QuestsEditor {
 		if (!_step)
 			return sf::Vector2i(0, 0);
 
-		sf::Vector2i size = sf::Vector2i(_fieldsRect.size.x, 0);
+		sf::Vector2i size = sf::Vector2i(_fieldsRect->size.x, 0);
 
 		for (auto& field : _step->_fields) {
 			size.y += field->getRect().size.y;
@@ -53,16 +54,16 @@ namespace QuestsEditor {
 
 	void EditStepPanel::createScrollbar() {
 		int w = 32;
-		int h = _fieldsRect.size.y;
-		int x = _fieldsRect.position.x + _fieldsRect.size.x - w;
-		int y = _fieldsRect.position.y;
+		int h = _fieldsRect->size.y;
+		int x = _fieldsRect->position.x + _fieldsRect->size.x - w;
+		int y = _fieldsRect->position.y;
 		int min = 0;
-		int max = getAllFieldsRect().y - _fieldsRect.size.y;
-		int ss = _fieldsRect.size.y;
+		int max = getAllFieldsRect().y - _fieldsRect->size.y;
+		int ss = _fieldsRect->size.y;
 
 		_scrollbar = std::make_shared<Controls::Scrollbar>(x, y, w, h, min, max, ss, 0);
 		_scrollbar->_func = [this]() {
-			sf::Vector2i position = _fieldsRect.position;
+			sf::Vector2i position = _fieldsRect->position;
 
 			if (_step != nullptr) {
 				for (auto& field : _step->_fields) {
@@ -71,6 +72,7 @@ namespace QuestsEditor {
 				}
 			}
 		};
+		_scrollbar->setScrollArea(_fieldsRect, 16);
 	}
 
 	void EditStepPanel::cursorHover() {
@@ -78,7 +80,7 @@ namespace QuestsEditor {
 		_scrollbar->cursorHover();
 
 		if (_step != nullptr) {
-			if (_fieldsRect.contains(Cursors::cursor->_position)) {
+			if (_fieldsRect->contains(Cursors::cursor->_position)) {
 				for (auto& field : _step->_fields) {
 					field->cursorHover();
 				}
@@ -114,13 +116,13 @@ namespace QuestsEditor {
 
 		Anubis::render_window->draw(*_title);
 
-		sf::RectangleShape rect(sf::Vector2f(_fieldsRect.size));
-		rect.setPosition(sf::Vector2f(_fieldsRect.position));
+		sf::RectangleShape rect(sf::Vector2f(_fieldsRect->size));
+		rect.setPosition(sf::Vector2f(_fieldsRect->position));
 		rect.setFillColor(sf::Color(47, 47, 47, 255));
 		Anubis::render_window->draw(rect);
 
 		// fields
-		sf::FloatRect viewRect = sf::FloatRect(_fieldsRect);
+		sf::FloatRect viewRect = sf::FloatRect(*_fieldsRect);
 		sf::View view(viewRect);
 
 		sf::FloatRect vp(

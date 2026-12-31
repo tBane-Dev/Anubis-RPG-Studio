@@ -14,10 +14,14 @@ namespace QuestsEditor {
 
 		_item->_onEditedFunction = [this]() {
 			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			updateScrollbar();
+			setPosition(_rect.position);
 			};
 
 		_count->_onEditedFunction = [this]() {
 			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			updateScrollbar();
+			setPosition(_rect.position);
 			};
 	}
 

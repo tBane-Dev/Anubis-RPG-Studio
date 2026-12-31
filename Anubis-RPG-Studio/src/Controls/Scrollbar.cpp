@@ -21,7 +21,7 @@ namespace Controls {
 		_slider = sf::IntRect(sf::Vector2i(0, width), sf::Vector2i(width, width));
 
 		_min_value = min_value;
-		_max_value = max_value;
+		_max_value = std::max(min_value, max_value);
 		_slider_size = slider_size;
 		_value = value;
 
@@ -51,9 +51,7 @@ namespace Controls {
 	}
 
 	void Scrollbar::setMax(int max_value) {
-		_max_value = max_value;
-		if (_max_value < _min_value)
-			_max_value = _min_value;
+		_max_value = std::max(_min_value, max_value);
 		updateSliderSize();
 	}
 

@@ -18,10 +18,10 @@ namespace QuestsEditor {
 
 		_checkbox->_onclick_func = [this]() { // update fields and scrollbar
 
-			QuestsEditor::editor->_edit_step_panel->_scrollbar->setMax(QuestsEditor::editor->_edit_step_panel->getAllFieldsRect().y - QuestsEditor::editor->_edit_step_panel->_fieldsRect.size.y);
+			QuestsEditor::editor->_edit_step_panel->_scrollbar->setMax(QuestsEditor::editor->_edit_step_panel->getAllFieldsRect().y - QuestsEditor::editor->_edit_step_panel->_fieldsRect->size.y);
 			QuestsEditor::editor->_edit_step_panel->_scrollbar->setValue(std::clamp(QuestsEditor::editor->_edit_step_panel->_scrollbar->_value, 0, QuestsEditor::editor->_edit_step_panel->_scrollbar->_max_value));
 
-			sf::Vector2i position = QuestsEditor::editor->_edit_step_panel->_fieldsRect.position;
+			sf::Vector2i position = QuestsEditor::editor->_edit_step_panel->_fieldsRect->position;
 
 			for (auto& field : QuestsEditor::editor->_edit_step_panel->_step->_fields) {
 				field->setPosition(position - sf::Vector2i(0, QuestsEditor::editor->_edit_step_panel->_scrollbar->getValue()));

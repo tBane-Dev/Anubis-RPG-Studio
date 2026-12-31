@@ -11,7 +11,7 @@ namespace QuestsEditor {
 
 		std::unique_ptr<sf::Text> _title;
 		std::shared_ptr<QuestStep> _step;
-		sf::IntRect _fieldsRect;
+		std::shared_ptr<sf::IntRect> _fieldsRect;
 		std::shared_ptr<Controls::Scrollbar> _scrollbar;
 
 		EditStepPanel(sf::Vector2i margin);

@@ -15,7 +15,8 @@ namespace QuestsEditor {
 
 		_input->_onEditedFunction = [this]() {
 			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
-			};
+			updateScrollbar();
+		};
 	}
 
 	StepName::~StepName() {

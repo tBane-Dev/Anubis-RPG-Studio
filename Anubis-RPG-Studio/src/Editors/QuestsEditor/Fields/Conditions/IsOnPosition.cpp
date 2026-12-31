@@ -15,14 +15,20 @@ namespace QuestsEditor {
 
 		_x->_onEditedFunction = [this]() {
 			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			updateScrollbar();
+			setPosition(_rect.position);
 			};
 
 		_z->_onEditedFunction = [this]() {
 			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			updateScrollbar();
+			setPosition(_rect.position);
 			};
 
 		_r->_onEditedFunction = [this]() {
 			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			updateScrollbar();
+			setPosition(_rect.position);
 			};
 	}
 

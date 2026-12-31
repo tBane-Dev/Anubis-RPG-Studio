@@ -12,6 +12,8 @@ namespace QuestsEditor {
 		_count = std::make_shared<Controls::NumberInput>(sf::Vector2i(160, 32), L"count", 4, 17u);
 		_count->_onEditedFunction = [this]() {
 			QuestsEditor::editor->_quest_panel->_selected->updateStatsAndRect();
+			updateScrollbar();
+			setPosition(_rect.position);
 			};
 	}
 

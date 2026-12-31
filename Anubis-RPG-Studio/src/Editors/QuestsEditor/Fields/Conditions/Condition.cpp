@@ -1,6 +1,9 @@
 ﻿#include "Editors/QuestsEditor/Fields/Conditions/Condition.hpp"
+#include "Controls/Scrollbar.hpp"
+#include "Editors/QuestsEditor/Editor.hpp"
 #include "Theme.hpp"
 #include "RenderWindow.hpp"
+
 
 namespace QuestsEditor {
 	
@@ -19,6 +22,20 @@ namespace QuestsEditor {
 
 	std::wstring Condition::getValue() {
 		return L"";
+	}
+
+	void Condition::updateScrollbar() {
+
+		std::shared_ptr<Controls::Scrollbar> scrollbar = QuestsEditor::editor->_edit_step_panel->_scrollbar;
+
+		std::shared_ptr<sf::IntRect> fieldsRect = QuestsEditor::editor->_edit_step_panel->_fieldsRect;
+
+		int y = _rect.position.y - fieldsRect->position.y + scrollbar->getValue();
+		int minValue = std::max(0, y + _rect.size.y - fieldsRect->size.y);
+		int maxValue = std::max(minValue, std::min(y, scrollbar->_max_value));
+
+		scrollbar->setValue(std::clamp(scrollbar->getValue(), minValue, maxValue));
+		scrollbar->_func();
 	}
 
 	void Condition::cursorHover() {

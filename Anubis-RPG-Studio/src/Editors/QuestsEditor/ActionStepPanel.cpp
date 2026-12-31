@@ -57,8 +57,8 @@ namespace QuestsEditor {
 			QuestsEditor::editor->_quest_panel->_steps.push_back(quest_step);
 
 
-			sf::Vector2i position = QuestsEditor::editor->_edit_step_panel->_fieldsRect.position;
-			sf::Vector2i size = sf::Vector2i(QuestsEditor::editor->_edit_step_panel->_fieldsRect.size.x - 32, 48);
+			sf::Vector2i position = QuestsEditor::editor->_edit_step_panel->_fieldsRect->position;
+			sf::Vector2i size = sf::Vector2i(QuestsEditor::editor->_edit_step_panel->_fieldsRect->size.x - 32, 48);
 
 			// step name field
 
@@ -103,6 +103,34 @@ namespace QuestsEditor {
 				std::shared_ptr<QuestsEditor::Condition> c7 = std::make_shared<HasMoreExperience>();
 				c7->setSize(size);
 				field->addCondition(c7);
+
+				std::shared_ptr<QuestsEditor::Condition> c8 = std::make_shared<IsOnPosition>();
+				c8->setSize(size);
+				field->addCondition(c8);
+
+				std::shared_ptr<QuestsEditor::Condition> c9 = std::make_shared<HasItems>();
+				c9->setSize(size);
+				field->addCondition(c9);
+
+				std::shared_ptr<QuestsEditor::Condition> c10 = std::make_shared<HasLessItems>();
+				c10->setSize(size);
+				field->addCondition(c10);
+
+				std::shared_ptr<QuestsEditor::Condition> c11 = std::make_shared<HasMoreItems>();
+				c11->setSize(size);
+				field->addCondition(c11);
+
+				std::shared_ptr<QuestsEditor::Condition> c12 = std::make_shared<HasExperience>();
+				c12->setSize(size);
+				field->addCondition(c12);
+
+				std::shared_ptr<QuestsEditor::Condition> c13 = std::make_shared<HasLessExperience>();
+				c13->setSize(size);
+				field->addCondition(c13);
+
+				std::shared_ptr<QuestsEditor::Condition> c14 = std::make_shared<HasMoreExperience>();
+				c14->setSize(size);
+				field->addCondition(c14);
 
 				position += sf::Vector2i(0, field->getRect().size.y);
 				quest_step->_fields.push_back(field);

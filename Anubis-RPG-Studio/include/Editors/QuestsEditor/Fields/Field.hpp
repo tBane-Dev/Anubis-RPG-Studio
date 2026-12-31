@@ -18,6 +18,7 @@ namespace QuestsEditor {
 		void setName(std::wstring name);
 		virtual void setPosition(sf::Vector2i position);
 		virtual std::wstring getValue();
+		virtual void updateScrollbar();
 
 		virtual void cursorHover();
 		virtual void handleEvent(const sf::Event& event);
