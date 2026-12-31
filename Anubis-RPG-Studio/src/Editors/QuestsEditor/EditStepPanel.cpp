@@ -79,15 +79,14 @@ namespace QuestsEditor {
 		Components::Panel::cursorHover();
 		_scrollbar->cursorHover();
 
-		if (Anubis::GUI_manager->Element_pressed == nullptr) {
-			if (_step != nullptr) {
-				if (_fieldsRect->contains(Cursors::cursor->_position)) {
-					for (auto& field : _step->_fields) {
-						field->cursorHover();
-					}
+		if (_step != nullptr) {
+			if (_fieldsRect->contains(Cursors::cursor->_position)) {
+				for (auto& field : _step->_fields) {
+					field->cursorHover();
 				}
 			}
 		}
+
 	}
 
 	void EditStepPanel::handleEvent(const sf::Event& event) {

@@ -43,8 +43,12 @@ namespace QuestsEditor {
 	}
 
 	void HasLessItems::cursorHover() {
-		_item->cursorHover();
-		_count->cursorHover();
+
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _item)
+			_item->cursorHover();
+		
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _count)
+			_count->cursorHover();
 	}
 
 	void HasLessItems::handleEvent(const sf::Event& event) {

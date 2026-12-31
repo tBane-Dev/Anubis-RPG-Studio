@@ -48,9 +48,15 @@ namespace QuestsEditor {
 	}
 
 	void IsOnPosition::cursorHover() {
-		_x->cursorHover();
-		_z->cursorHover();
-		_r->cursorHover();
+
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _x)
+			_x->cursorHover();
+		
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _z)
+			_z->cursorHover();
+		
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _r)
+			_r->cursorHover();
 	}
 
 	void IsOnPosition::handleEvent(const sf::Event& event) {

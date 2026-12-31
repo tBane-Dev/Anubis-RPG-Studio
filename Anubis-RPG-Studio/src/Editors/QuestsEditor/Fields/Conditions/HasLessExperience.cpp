@@ -33,6 +33,8 @@ namespace QuestsEditor {
 	}
 
 	void HasLessExperience::cursorHover() {
+
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _count)
 		_count->cursorHover();
 	}
 

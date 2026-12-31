@@ -32,7 +32,9 @@ namespace QuestsEditor {
 	}
 
 	void HasMoreExperience::cursorHover() {
-		_count->cursorHover();
+
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _count)
+			_count->cursorHover();
 	}
 
 	void HasMoreExperience::handleEvent(const sf::Event& event) {

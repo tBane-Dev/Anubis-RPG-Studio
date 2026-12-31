@@ -42,7 +42,10 @@ namespace QuestsEditor {
 	}
 
 	void HasItems::cursorHover() {
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _item)
 		_item->cursorHover();
+
+		if (Anubis::GUI_manager->Element_pressed == nullptr || Anubis::GUI_manager->Element_pressed == _count)
 		_count->cursorHover();
 	}
 
