@@ -67,6 +67,14 @@ namespace QuestsEditor {
 					_values.push_back(value);
 					value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPadding + lineHeight * _values.size())));
 				}
+
+				std::shared_ptr<sf::Text> text = std::make_shared<sf::Text>(basicFont, option->_nextStep->_name->getString(), textSize);
+				_texts.push_back(text);
+				text->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(2 * padding, topPadding + lineHeight * _texts.size())));
+
+				std::shared_ptr<sf::Text> value = std::make_shared<sf::Text>(basicFont, option->_nextStep->getValue(), textSize);
+				_values.push_back(value);
+				value->setPosition(sf::Vector2f(_rect.position + sf::Vector2i(_rect.size.x - value->getGlobalBounds().size.x - padding, topPadding + lineHeight * _values.size())));
 			}
 		}
 
@@ -81,8 +89,30 @@ namespace QuestsEditor {
 
 	void QuestStep::handleEvent(const sf::Event& event) {
 
+		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Left) {
+			std::shared_ptr<QuestStep> selected = QuestsEditor::editor->_quest_panel->_selected;
+			bool editedNextStepID = false;
+
+			if (selected) {
+				for (auto& field : selected->_fields) {
+					std::shared_ptr<Option> option = std::dynamic_pointer_cast<Option>(field);
+					if (option && option->_nextStep->_input->_editState != Controls::NumberInputEditState::None) {
+						editedNextStepID = true;
+
+						if (selected.get() != this && _rect.contains(Cursors::cursor->_position)) {
+							option->_nextStep->_input->setValidatedText(std::to_wstring(_id));
+							selected->updateStatsAndRect();
+						}
+					}
+				}
+			}
+
+			if (editedNextStepID)
+				return;
+		}
+
 		if (const auto* mp = event.getIf<sf::Event::MouseButtonPressed>(); mp && mp->button == sf::Mouse::Button::Left && !_rect.contains(Cursors::cursor->_position)) {
-			
+
 			if (QuestsEditor::editor->_quest_panel->_selected.get() == this) {
 				QuestsEditor::editor->_quest_panel->unselect();
 			}

@@ -65,10 +65,11 @@ namespace QuestsEditor {
 		
 		_list_panel->handleEvent(event);
 		_actions_panel->handleEvent(event);
+		_quest_panel->handleEvent(event);
 		_edit_step_panel->handleEvent(event);
 		_action_step_panel->handleEvent(event);
 		_name_panel->handleEvent(event);
-		_quest_panel->handleEvent(event);
+		
 		
 
 	}

@@ -3,6 +3,7 @@
 #include "Editors/QuestsEditor/Fields/Field.hpp"
 #include "Editors/QuestsEditor/Fields/StepName.hpp"
 #include "Editors/QuestsEditor/Fields/Option.hpp"
+#include "Editors/QuestsEditor/Fields/NextStep.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/Condition.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/IsOnPosition.hpp"
 #include "Editors/QuestsEditor/Fields/Conditions/HasItems.hpp"
@@ -248,6 +249,15 @@ namespace QuestsEditor {
 				position += sf::Vector2i(0, field->getRect().size.y);
 				quest_step->_fields.push_back(field);
 
+			}
+			else {
+				std::shared_ptr<QuestsEditor::Option> field = std::make_shared<QuestsEditor::Option>();
+				field->setSize(size);
+				field->setName(L"Option #" + std::to_wstring(quest_step->_fields.size()));
+				field->setPosition(position);
+
+				position += sf::Vector2i(0, field->getRect().size.y);
+				quest_step->_fields.push_back(field);
 			}
 
 			quest_step->updateStatsAndRect();

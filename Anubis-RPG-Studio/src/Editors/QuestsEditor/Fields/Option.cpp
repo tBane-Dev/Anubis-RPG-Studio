@@ -28,6 +28,8 @@ namespace QuestsEditor {
 				position += sf::Vector2i(0, field->getRect().size.y);
 			}
 		};
+
+		_nextStep = std::make_shared<NextStep>();
 	}
 
 	Option::~Option() {
@@ -50,10 +52,16 @@ namespace QuestsEditor {
 		return rect;
 	}
 
+	void Option::setSize(sf::Vector2i size) {
+		Field::setSize(sf::Vector2i(size.x, ((int)_conditions.size() + 2) * 48));
+		_nextStep->setSize(sf::Vector2i(size.x, 48));
+	}
+
 	void Option::addCondition(std::shared_ptr<Condition> condition) {
 		_conditions.push_back(condition);
-		condition->setPosition(_rect.position + sf::Vector2i(0, _rect.size.y));
+		condition->setPosition(_rect.position + sf::Vector2i(0, _rect.size.y - 48));
 		_rect.size.y += 48;
+		_nextStep->setPosition(_rect.position + sf::Vector2i(0, _rect.size.y - 48));
 	}
 
 	void Option::setPosition(sf::Vector2i position) {
@@ -64,19 +72,21 @@ namespace QuestsEditor {
 		for (int i = 0; i < _conditions.size(); i += 1) {
 			_conditions[i]->setPosition(_rect.position + sf::Vector2i(0, (i+1) * 48));
 		}
+
+		_nextStep->setPosition(_rect.position + sf::Vector2i(0, (_conditions.size() + 1) * 48));
 	}
 
 	void Option::cursorHover() {
 		Field::cursorHover();
 
-		if(!_conditions.empty())
-			_checkbox->cursorHover();
-
+		_checkbox->cursorHover();
+			
 		if (_checkbox->_value == 0) {
 			if (getRect().contains(Cursors::cursor->_position)) {
 				for (auto& condition : _conditions) {
 					condition->cursorHover();
 				}
+				_nextStep->cursorHover();
 			}
 		}
 		
@@ -85,13 +95,13 @@ namespace QuestsEditor {
 	void Option::handleEvent(const sf::Event& event) {
 		Field::handleEvent(event);
 		
-		if (!_conditions.empty())
-			_checkbox->handleEvent(event);
+		_checkbox->handleEvent(event);
 
 		if (_checkbox->_value == 0) {
 			for (auto& condition : _conditions) {
 				condition->handleEvent(event);
 			}
+			_nextStep->handleEvent(event);
 		}
 
 	}
@@ -104,21 +114,23 @@ namespace QuestsEditor {
 		for (auto& condition : _conditions) {
 			condition->update();
 		}
+
+		_nextStep->update();
 	}
 
 	void Option::draw() {
 		Field::draw();
 
-		if (!_conditions.empty())
-			_checkbox->draw();
+		_checkbox->draw();
 
 		if (_checkbox->_value == 0) {
 			for (auto& condition : _conditions) {
 				condition->draw();
 			}
+
+			_nextStep->draw();
 		}
 
-		
 		int border = 1;
 		sf::RectangleShape rect(sf::Vector2f(sf::Vector2i(getRect().size.x - 2 * border, getRect().size.y - 2 * border)));
 		rect.setPosition(sf::Vector2f(getRect().position + sf::Vector2i(border, border)));
